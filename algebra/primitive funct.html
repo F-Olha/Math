@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Первісна та сімейство первісних</title>
+<style>
+:root{--bg:#f1f5f9;--fg:#0f172a;--mut:#64748b;--card:#fff;--bd:#cbd5e1;--acc:#1d4ed8;--grid:rgba(110,180,225,.32);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--fg:#f1f5f9;--mut:#94a3b8;--card:#162033;--bd:#2b3a55;--acc:#60a5fa;--grid:rgba(96,165,250,.14)}}
+:root[data-theme="dark"]{--bg:#0b1220;--fg:#f1f5f9;--mut:#94a3b8;--card:#162033;--bd:#2b3a55;--acc:#60a5fa;--grid:rgba(96,165,250,.14)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px}
+#w{max-width:960px;margin:0 auto}h1{font-size:19px;margin:2px 0 10px;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+button{font:inherit;font-weight:600;padding:7px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0}
+canvas{width:100%;display:block;touch-action:pan-y;cursor:grab;border-radius:10px}
+#cap{margin-top:8px;background:#1e293b;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px;min-height:5.4em}
+label{font-size:14px;color:var(--mut)}input[type=range]{min-width:140px}
+.q button{display:block;width:100%;text-align:left;margin:4px 0}.q small{color:var(--mut)}.ok{background:#16a34a!important;color:#fff}.no{background:#dc2626!important;color:#fff}
+body.j{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+body.j h1{text-transform:uppercase}body.j .card{border:2px solid #8fcdf3;border-radius:16px}body.j #cap{background:#1d6fd8}
+body.j canvas{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+
+canvas{background:none!important}
+select,input[type=number]{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--bd,#cbd5e1);background:var(--card,#fff);color:var(--fg,#0f172a)}
+details.st{margin:6px 0;padding:6px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:10px}details.st summary{cursor:pointer;font-weight:600}
+#props li{margin:6px 0}#res2{font-size:19px;margin:8px 0}
+body.j h1::before{content:"✏️ "}body.j h1::after{content:" 💡"}
+body.basic .adv{display:none!important}#po button{display:block;width:100%;text-align:left;margin:4px 0}.bow{display:inline-block;transform:rotate(-14deg)}.rf{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}.rf td,.rf th{border:1px solid var(--bd);padding:4px 8px;text-align:left}
+body.start #app{display:none}#lvl{justify-content:center}.big{font-size:20px;padding:14px 26px}body.start #lvl{margin:40px 0 12px}#hi{text-align:center;color:var(--mut);margin:0}body:not(.start) #hi{display:none}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}.fr>span{padding:0 3px}.fr>span:first-child{border-bottom:1.5px solid currentColor}.rt{display:inline-block;border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px;line-height:1.1}.rf td{vertical-align:middle}#vr li{margin:4px 0}
+</style></head><body><div id="w"><h1>Первісна та сімейство первісних</h1>
+
+<div class="row" id="lvl"><button class="big" id="l0" onclick="setLvl(0)">📘 Основне</button><button class="big" id="l1" onclick="setLvl(1)">Докладно 📝</button></div>
+<p id="hi">Оберіть, як вам зручніше: «Основне» — лише головне, «Докладно» — усі можливості.</p>
+<div id="app"><div class="row"><b>Стиль:</b><button id="s0" onclick="setStyle(0)">🎓 Серйозно</button><button id="s1b" onclick="setStyle(1)">😄 Жартома</button></div>
+<div class="row"><b>Режим:</b><button id="m1" onclick="setMode(0)">Сімейство первісних</button><button id="m2" onclick="setMode(1)">Первісна через точку M</button><button id="m3" class="adv" onclick="setMode(2)">✍️ Практика</button></div>
+<div class="row" id="fnrow"><b>Функція:</b><span id="fns" class="row" style="margin:0"></span><label class="adv"><input type="checkbox" id="showf"> Показати функцію <span id="fl"></span></label></div>
+<div class="card" id="cvc"><canvas id="cv"></canvas></div>
+<div id="pan1">
+<div class="row"><button id="add">Додати наступну первісну</button><button id="res">Скинути</button><button id="conc" class="adv">Висновки</button></div>
+<div class="row adv"><label><input type="checkbox" id="fr"> Довільна первісна, C =</label><input type="range" id="cr" min="-6" max="6" step="0.1" value="1" style="flex:1;min-width:120px"><input type="number" id="cn" min="-6" max="6" step="0.1" value="1" style="width:5.5em"></div>
+<div class="row adv"><label><input type="checkbox" id="dif" disabled> Показати різницю між двома кривими:</label><select id="sa"></select><span>і</span><select id="sb"></select><label>при x = <input type="range" id="dx" min="-4" max="4" step="0.5" value="1"></label></div>
+<div class="row adv"><label><input type="checkbox" id="tg"> Дотичні в точці x (усі паралельні, бо F′ = f):</label><input type="range" id="tx" step="0.5" value="1" style="flex:1;min-width:120px"><b id="tgi"></b></div>
+<div class="card" id="props" style="display:none"><b>Властивості</b><ol>
+<li id="p0">Кожна неперервна функція має безліч первісних.</li>
+<li id="p1">Графіки будь-яких двох первісних однієї функції отримуються один з одного паралельним перенесенням уздовж осі Oy.</li>
+<li id="p2">Дві довільні первісні однієї функції відрізняються на сталу: F₂(x) − F₁(x) = const.</li></ol></div>
+</div>
+<div id="pan2" style="display:none">
+<div class="card"><p style="margin:0 0 8px;color:var(--mut)">Тягни точку M по малюнку або введи її координати у віконечка (Enter): спершу ставиться точка, а потім графік зсувається до неї вздовж осі Oy (зміниться C).</p><div class="row"><label>x₀ = <input type="text" inputmode="decimal" id="mx" value="1" style="width:5.5em"></label><label>y₀ = <input type="text" inputmode="decimal" id="my" value="3" style="width:5.5em"></label><span id="vx" hidden></span><span id="vy" hidden></span><button id="setp">Поставити точку</button></div>
+<div class="row" id="quick"></div>
+<div id="res2">Знайдене значення: <b id="c2"></b> &nbsp;·&nbsp; Шукана первісна: <b id="eq2"></b></div>
+<div class="row"><button id="exp">Розкрити розв’язання</button><button id="col">Сховати розв’язання</button></div>
+<details class="st"><summary>Крок 1. Загальний вигляд первісної</summary><div id="s1"></div></details>
+<details class="st"><summary>Крок 2. Підстановка координат точки M</summary><div id="s2"></div></details>
+<details class="st"><summary>Крок 3. Знаходимо C і записуємо відповідь</summary><div id="s3"></div></details></div>
+</div>
+<div id="pan3" style="display:none"><div class="card"><div class="row"><label>Тип: <select id="pt"></select></label><span id="pcnt" style="margin-left:auto"><b>0 / 0</b></span><button id="prs">Скинути лічильник</button></div>
+<div id="pq" style="font-size:18px;margin:8px 0"></div><canvas id="pc" style="display:none;max-width:280px"></canvas><div id="po"></div>
+<div class="row" id="pn"><input type="text" inputmode="decimal" id="pa" placeholder="Відповідь" style="width:9em"><button id="pchk">Перевірити</button></div><div id="pf" style="margin:8px 0"></div><button id="pnx">Наступне завдання</button></div></div>
+<div class="card" id="info"></div>
+<details class="card adv"><summary><b>Довідка: первісні та правила</b></summary><table class="rf"><tr><th>f(x)</th><th>F(x) + C</th></tr><tr><td>k</td><td>kx</td></tr><tr><td>xⁿ (n ≠ −1)</td><td><span class="fr"><span>xⁿ⁺¹</span><span>n + 1</span></span></td></tr><tr><td><span class="fr"><span>1</span><span>x</span></span></td><td>ln|x|</td></tr><tr><td><span class="fr"><span>1</span><span>x²</span></span></td><td>−<span class="fr"><span>1</span><span>x</span></span></td></tr><tr><td><span class="fr"><span>1</span><span>2√<span class="rt">x</span></span></span></td><td>√<span class="rt">x</span></td></tr><tr><td>eˣ</td><td>eˣ</td></tr><tr><td>sin x</td><td>−cos x</td></tr><tr><td>cos x</td><td>sin x</td></tr><tr><th colspan="2">Правила</th></tr><tr><td>f + g</td><td>F + G</td></tr><tr><td>k·f(x)</td><td>k·F(x)</td></tr><tr><td>f(kx + b)</td><td><span class="fr"><span>1</span><span>k</span></span>·F(kx + b)</td></tr></table><div id="vr" style="margin-top:10px"><b>Як утворити первісну (словесно):</b><ol><li>Для степеня xⁿ збільшуємо показник на 1 і ділимо на новий показник.</li><li>Сталий множник виносимо: первісна від k·f дорівнює k·F.</li><li>Первісну суми знаходимо почленно.</li><li>Для f(kx + b) беремо первісну F, підставляємо замість x вираз kx + b і ділимо на k.</li><li>У кінці додаємо довільну сталу C.</li><li>Перевірка: похідна знайденої функції має дорівнювати f(x).</li></ol></div></details>
+<details class="card adv"><summary><b>Перевір себе</b></summary><div id="qz"></div></details></div></div>
+<script>
+const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`,RT=x=>`√<span class="rt">${x}</span>`;// =====================================================================
+// НАЛАШТУВАННЯ — тут легко змінювати набір функцій і значень C
+// =====================================================================
+// Кожна функція: f(x) і первісна F(x) (при C = 0), текстові записи та вікно перегляду.
+//  t  — запис F(x) для підписів;  ft — запис f(x);
+//  sub(s) — запис F, коли замість x підставлено рядок s (для кроку «підстановка»);
+//  view — межі осей (діапазони x0 і y0 у повзунках беруться звідси);
+//  quick — «зручні» точки M(x0; y0) для швидкого вибору.
+const FUNCS=[
+  {ft:'2x',  t:'x²', f:x=>2*x,     F:x=>x*x,    sub:s=>s+'²', view:{x:[-4,4],  y:[-5,9]},   quick:[[0,2],[1,3],[2,1],[-1,-2]]},
+  {ft:'3x²', t:'x³', f:x=>3*x*x,   F:x=>x**3,   sub:s=>s+'³', view:{x:[-3,3],  y:[-9,9]},   quick:[[0,2],[1,3],[2,1],[-1,2]]},
+  {ft:'4x³', t:'x⁴', f:x=>4*x**3,  F:x=>x**4,   sub:s=>s+'⁴', view:{x:[-2.5,2.5],y:[-6,16]}, quick:[[0,2],[1,3],[-1,-1],[2,-4]]},
+  {ft:'cos x',t:'sin x',f:Math.cos,F:Math.sin,sub:s=>'sin '+s,view:{x:[-6.5,6.5],y:[-4,4]},quick:[[0,1],[3,0],[-3,-1]]},
+  {ft:'sin x',t:'−cos x',f:Math.sin,F:x=>-Math.cos(x),sub:s=>'−cos '+s,view:{x:[-6.5,6.5],y:[-4,4]},quick:[[0,1],[3,2],[-3,-1]]},
+  {ft:'eˣ',t:'eˣ',f:Math.exp,F:Math.exp,sub:s=>'e<sup>'+s+'</sup>',view:{x:[-3,3],y:[-3,12]},quick:[[0,2],[1,3],[-1,0]]},
+  {ft:'cos 2x',t:'½ sin 2x',th:FR(1,2)+' sin 2x',f:x=>Math.cos(2*x),F:x=>Math.sin(2*x)/2,sub:s=>FR(1,2)+' sin(2·'+s+')',view:{x:[-6.5,6.5],y:[-3,3]},quick:[[0,1],[2,0]]},
+  // Щоб додати свою функцію, скопіюйте рядок вище, наприклад:
+  // {ft:'1', t:'x', f:x=>1, F:x=>x, sub:s=>s, view:{x:[-5,5],y:[-5,5]}, quick:[[0,2],[2,3]]},
+];
+// Значення C, які по черзі виводить кнопка «Додати наступну первісну»:
+const CLIST=[1,-0.5,2,-2];
+// Кольори кривих
+const COLORS=['#dc2626','#16a34a','#d97706','#9333ea','#0891b2','#be185d'];
+// =====================================================================
+
+const $=id=>document.getElementById(id),cl=(x,a,b)=>Math.min(b,Math.max(a,x)),PI=Math.PI;
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',').replace('-','−');     // 0.5 → «0,5», -2 → «−2»
+const par=n=>n<0?`(${fmt(n)})`:fmt(n);                                              // від’ємні — у дужках
+const cs=C=>C===0?'':(C>0?' + '+fmt(C):' − '+fmt(-C));                              // « + 1» / « − 0,5»
+const FN=()=>FUNCS[fi],eq=C=>`y = ${FN().t}${cs(C)}`;
+
+const cv=$('cv'),g=cv.getContext('2d');
+let J=false,mode=0,fi=0,W=0,H=0,FG='#0f172a',CD='#fff',clock=0,last=0;
+let curves=[{C:0,t:1}],nextIdx=0,free={on:false,C:1},diff={on:false,a:0,b:1,x:1},showAll=false,showF=false;
+let M={x:1,y:3},Cv=0,Ct=0,GV=null,Cg=0,cbSide=-1,dragM=false;
+
+// ---------- допоміжне: усі видимі криві (для вибору пар) ----------
+const items=()=>curves.map(c=>({C:c.C,txt:'C = '+fmt(c.C)})).concat(free.on?[{C:free.C,txt:'довільна C = '+fmt(free.C)}]:[]);
+function refreshSel(){const it=items(),o=it.map((v,i)=>`<option value="${i}">${v.txt}</option>`).join('');
+  $('sa').innerHTML=o;$('sb').innerHTML=o;if(diff.a>=it.length)diff.a=0;if(diff.b>=it.length)diff.b=Math.min(1,it.length-1);
+  $('sa').value=diff.a;$('sb').value=diff.b;$('dif').disabled=it.length<2;if(it.length<2&&diff.on){diff.on=false;$('dif').checked=false}}
+function updProps(){const n=curves.length+(free.on?1:0),v=[n>=2||showAll,n>=3||showAll,diff.on||showAll];
+  [0,1,2].forEach(i=>$('p'+i).style.display=v[i]?'':'none');$('props').style.display=v.some(x=>x)?'':'none'}
+
+// ---------- режим 1: дії ----------
+function addNext(){if(nextIdx>=CLIST.length)return;curves.push({C:CLIST[nextIdx++],t:0});$('add').disabled=nextIdx>=CLIST.length;
+  $('add').textContent=nextIdx>=CLIST.length?'Усі первісні додано':'Додати наступну первісну';refreshSel();updProps()}
+function reset1(){curves=[{C:0,t:1}];nextIdx=0;free.on=false;$('fr').checked=false;diff.on=false;$('dif').checked=false;showAll=false;
+  $('add').disabled=false;$('add').textContent='Додати наступну первісну';refreshSel();updProps()}
+function setFree(v){free.C=cl(+v||0,-6,6);$('cr').value=free.C;$('cn').value=free.C;if(!free.on){free.on=true;$('fr').checked=true}refreshSel();updProps()}
+
+// ---------- режим 2: точка M ----------
+function setM(x,y){const V=(GV&&GV.V)||FN().view;M.x=cl(x,V.x[0],V.x[1]);M.y=cl(y,V.y[0],V.y[1]);$('mx').min=V.x[0];$('mx').max=V.x[1];$('my').min=V.y[0];$('my').max=V.y[1];$('mx').value=fmt(M.x);$('my').value=fmt(M.y);upd2()}
+function upd2(){const fn=FN(),C=M.y-fn.F(M.x);Ct=C;$('vx').textContent=fmt(M.x);$('vy').textContent=fmt(M.y);
+  $('c2').textContent='C = '+fmt(C);$('eq2').textContent=eq(C);
+  $('s1').innerHTML=`Шукана первісна має вигляд <b>y = ${fn.th||fn.t} + C</b>.`;
+  $('s2').innerHTML=`Графік проходить через M(${fmt(M.x)}; ${fmt(M.y)}), тож підставляємо x = ${fmt(M.x)}, y = ${fmt(M.y)}:<br><b>${fmt(M.y)} = ${fn.sub(par(M.x))} + C</b>, тобто <b>${fmt(M.y)} = ${fmt(fn.F(M.x))} + C</b>.`;
+  $('s3').innerHTML=`<b>C = ${fmt(M.y)} − ${par(fn.F(M.x))} = ${fmt(C)}</b>.<br>Відповідь: <b>${eq(C)}</b>.`}
+function buildQuick(){const fn=FN();$('quick').innerHTML=fn.quick.map(([x,y],i)=>`<button onclick="setM(${x},${y})">M(${fmt(x)}; ${fmt(y)})${x===0?' (на осі Oy)':''} → C = ${fmt(y-fn.F(x))}</button>`).join('')}
+function steps(open){document.querySelectorAll('details.st').forEach(d=>d.open=open)}
+
+// ---------- вибір функції та режиму ----------
+function setFn(i){fi=i;GV=null;size();[...$('fns').children].forEach((b,k)=>b.classList.toggle('on',k==i));const V=FN().view;
+  $('mx').min=V.x[0];$('mx').max=V.x[1];$('my').min=V.y[0];$('my').max=V.y[1];buildQuick();
+  $('tx').min=V.x[0];$('tx').max=V.x[1];if(+$('tx').value<V.x[0]||+$('tx').value>V.x[1])$('tx').value=0;$('dx').min=V.x[0];$('dx').max=V.x[1];diff.x=cl(diff.x,V.x[0],V.x[1]);$('dx').value=diff.x;setM(FN().quick[0][0],FN().quick[0][1]);Cv=Ct;Cg=Ct;$('fl').textContent=`f(x) = ${FN().ft}`;refreshInfo()}
+function setMode(m){mode=m;['m1','m2','m3'].forEach((id,i)=>$(id).classList.toggle('on',m==i));$('pan1').style.display=m==0?'':'none';$('pan2').style.display=m==1?'':'none';$('pan3').style.display=m==2?'':'none';$('cvc').style.display=m<2?'':'none';cv.style.touchAction=m==1?'none':'pan-y';cv.style.cursor=m==1?'crosshair':'';$('fnrow').style.display=m<2?'':'none';if(m==2&&!pr.cur)nextT();refreshInfo()}
+function setStyle(j){J=!!j;document.body.classList.toggle('j',J);$('s0').classList.toggle('on',!J);$('s1b').classList.toggle('on',J)}
+function refreshInfo(){const fn=FN();$('info').style.display=mode==2?'none':'';$('info').innerHTML=mode==0
+ ?`<b>Первісна.</b> Функція <b>F</b> називається первісною функції <b>f</b>, якщо F′(x) = f(x). Для f(x) = ${fn.ft} однією з первісних є F(x) = ${fn.th||fn.t}, а загальний вигляд усіх первісних: <b>F(x) = ${fn.th||fn.t} + C</b>, де C — довільна стала.`
+ :`<b>Задача.</b> Для f(x) = ${fn.ft} знайти первісну, графік якої проходить через точку M(x₀; y₀). З умови C = y₀ − F(x₀), де F(x) = ${fn.th||fn.t}.`}
+
+// ---------- малювання ----------
+const PAD=34;
+function render(){const st=getComputedStyle(document.documentElement);FG=st.getPropertyValue('--fg').trim()||'#0f172a';CD=st.getPropertyValue('--card').trim()||'#fff';
+  const fn=FN(),V0=fn.view,aw=W-PAD-14,ah=H-PAD-14,u=Math.min(aw/(V0.x[1]-V0.x[0]),ah/(V0.y[1]-V0.y[0])),mxc=(V0.x[0]+V0.x[1])/2,myc=(V0.y[0]+V0.y[1])/2,V={x:[mxc-aw/(2*u),mxc+aw/(2*u)],y:[myc-ah/(2*u),myc+ah/(2*u)]},xr=V.x[1]-V.x[0],yr=V.y[1]-V.y[0],px=x=>PAD+(x-V.x[0])*u,py=y=>H-PAD-(y-V.y[0])*u;GV={V,u};
+  g.clearRect(0,0,W,H);
+  // сітка та осі
+  const gy=u>=18?1:2;g.lineWidth=1;g.strokeStyle=J?'rgba(110,180,225,.55)':'rgba(100,116,139,.25)';g.beginPath();
+  for(let x=Math.ceil(V.x[0]/gy)*gy;x<=V.x[1];x+=gy){g.moveTo(px(x),py(V.y[0]));g.lineTo(px(x),py(V.y[1]))}
+  for(let y=Math.ceil(V.y[0]/gy)*gy;y<=V.y[1];y+=gy){g.moveTo(px(V.x[0]),py(y));g.lineTo(px(V.x[1]),py(y))}g.stroke();
+  g.strokeStyle=FG;g.lineWidth=2;g.beginPath();g.moveTo(px(V.x[0]),py(0));g.lineTo(px(V.x[1]),py(0));g.moveTo(px(0),py(V.y[0]));g.lineTo(px(0),py(V.y[1]));g.stroke();
+  g.fillStyle=FG;g.font='12px system-ui,sans-serif';g.textAlign='center';
+  for(let x=Math.ceil(V.x[0]/gy)*gy;x<=V.x[1];x+=gy)if(x)g.fillText(fmt(x),px(x),py(0)+14);
+  g.textAlign='right';for(let y=Math.ceil(V.y[0]/gy)*gy;y<=V.y[1];y+=gy)if(y)g.fillText(fmt(y),px(0)-5,py(y)+4);
+  g.font='italic bold 15px "Times New Roman",serif';g.textAlign='left';g.fillText('x',px(V.x[1])-10,py(0)-8);g.fillText('y',px(0)+8,py(V.y[1])+12);g.fillText('O',px(0)-14,py(0)+14);
+  // допоміжні
+  const lab=(fun,text,col)=>{let xl=null;for(let x=V.x[1];x>=V.x[0];x-=.05){const y=fun(x);if(y>=V.y[0]+.4&&y<=V.y[1]-.4){xl=x;break}}if(xl===null)return;
+    const X=px(xl),Y=py(fun(xl));g.font=(J?'italic bold ':'italic ')+'15px "Times New Roman",serif';g.textAlign='right';g.lineWidth=4;g.strokeStyle=CD;g.strokeText(text,X-6,Y-8);g.fillStyle=col;g.fillText(text,X-6,Y-8)};
+  const plot=(fun,col,w,dash)=>{g.save();g.beginPath();g.rect(px(V.x[0]),py(V.y[1]),px(V.x[1])-px(V.x[0]),py(V.y[0])-py(V.y[1]));g.clip();g.beginPath();
+    for(let i=0;i<=260;i++){const x=V.x[0]+xr*i/260,y=fun(x);i?g.lineTo(px(x),py(y)):g.moveTo(px(x),py(y))}g.lineJoin='round';g.lineCap='round';g.setLineDash(dash||[]);
+    if(J&&!dash){g.strokeStyle='rgba(15,23,42,.85)';g.lineWidth=w+3;g.stroke()}g.strokeStyle=col;g.lineWidth=w;g.stroke();g.restore()};
+  if(showF){plot(fn.f,'#64748b',2.5,[7,5]);lab(fn.f,`y = f(x) = ${fn.ft}`,'#475569')}
+  if(mode==0){
+    curves.forEach((c,i)=>{const yo=c.C*(c.t*c.t*(3-2*c.t)),col=i==0?'#2563eb':COLORS[(i-1)%COLORS.length];plot(x=>fn.F(x)+yo,col,i==0?4:3);if(c.t>.9)lab(x=>fn.F(x)+c.C,i==0?`y = ${fn.t}  (C = 0)`:eq(c.C),col)});
+    if(free.on){plot(x=>fn.F(x)+free.C,'#f97316',3,[9,6]);lab(x=>fn.F(x)+free.C,eq(free.C),'#ea580c')}
+    if($('tg').checked){const x0=+$('tx').value,k=fn.f(x0),dd=xr/7,cs0=curves.map(c=>c.C).concat(free.on?[free.C]:[]);g.save();g.beginPath();g.rect(px(V.x[0]),py(V.y[1]),px(V.x[1])-px(V.x[0]),py(V.y[0])-py(V.y[1]));g.clip();g.setLineDash([3,4]);g.strokeStyle='rgba(220,38,38,.5)';g.lineWidth=1.5;g.beginPath();g.moveTo(px(x0),py(V.y[0]));g.lineTo(px(x0),py(V.y[1]));g.stroke();g.setLineDash([]);
+    cs0.forEach(C=>{const y0=fn.F(x0)+C;g.strokeStyle='#dc2626';g.lineWidth=3;g.beginPath();g.moveTo(px(x0-dd),py(y0-k*dd));g.lineTo(px(x0+dd),py(y0+k*dd));g.stroke();g.beginPath();g.arc(px(x0),py(y0),5,0,7);g.fillStyle='#dc2626';g.fill()});g.restore();$('tgi').textContent='нахил = f('+fmt(x0)+') = '+fmt(k)}else $('tgi').textContent='';
+    if(diff.on){const it=items(),a=it[diff.a],b=it[diff.b];if(a&&b){
+      g.save();g.setLineDash([3,4]);g.strokeStyle='rgba(220,38,38,.35)';g.lineWidth=1.5;
+      for(let x=Math.ceil(V.x[0]);x<=V.x[1];x++){const y1=fn.F(x)+a.C,y2=fn.F(x)+b.C;if(Math.max(y1,y2)<=V.y[1]&&Math.min(y1,y2)>=V.y[0]){g.beginPath();g.moveTo(px(x),py(y1));g.lineTo(px(x),py(y2));g.stroke()}}g.restore();
+      const x=diff.x,y1=fn.F(x)+a.C,y2=fn.F(x)+b.C;g.strokeStyle='#dc2626';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(px(x),py(y1));g.lineTo(px(x),py(y2));g.stroke();
+      for(const y of[y1,y2]){g.beginPath();g.arc(px(x),py(y),5,0,7);g.fillStyle='#dc2626';g.fill();g.strokeStyle=FG;g.lineWidth=1.5;g.stroke()}
+      g.font='bold 15px system-ui,sans-serif';g.textAlign='left';g.lineWidth=4;g.strokeStyle=CD;const t='Δ = '+fmt(Math.abs(b.C-a.C)),ty=py((y1+y2)/2);g.strokeText(t,px(x)+8,ty);g.fillStyle='#dc2626';g.fillText(t,px(x)+8,ty)}}
+  }else{
+    const dc=Cv-Cg;
+    if(Math.abs(dc)>.04){plot(x=>fn.F(x)+Cg,'#94a3b8',2.5,[7,5]);g.save();g.strokeStyle='#d97706';g.fillStyle='#d97706';g.lineWidth=2.5;
+      for(let i=1;i<=5;i++){const x=V.x[0]+xr*i/6,y1=fn.F(x)+Cg,y2=fn.F(x)+Cv;if(Math.max(y1,y2)>V.y[1]||Math.min(y1,y2)<V.y[0])continue;const a=py(y1),b=py(y2),sg=Math.sign(b-a)||1;g.beginPath();g.moveTo(px(x),a);g.lineTo(px(x),b);g.stroke();g.beginPath();g.moveTo(px(x),b);g.lineTo(px(x)-5,b-sg*9);g.lineTo(px(x)+5,b-sg*9);g.fill()}
+      g.font='bold 15px system-ui,sans-serif';g.textAlign='left';g.lineWidth=4;g.strokeStyle=CD;const tt='Паралельне перенесення вздовж Oy: ΔC = '+(dc>0?'+':'')+fmt(dc);g.strokeText(tt,PAD+8,22);g.fillText(tt,PAD+8,22);g.restore()}
+    if(Math.abs(Ct-Cv)>.04){const gx=px(M.x),gy=py(fn.F(M.x)+Cv);g.save();g.setLineDash([3,4]);g.strokeStyle='#dc2626';g.lineWidth=2;g.beginPath();g.moveTo(gx,gy);g.lineTo(gx,py(M.y));g.stroke();g.setLineDash([]);g.beginPath();g.arc(gx,gy,5,0,7);g.stroke();g.restore()}
+    plot(x=>fn.F(x)+Cv,'#2563eb',4);lab(x=>fn.F(x)+Cv,eq(dragM?Cg:Ct),'#2563eb');
+    const X=px(M.x),Y=py(M.y);g.save();g.setLineDash([4,4]);g.strokeStyle='rgba(220,38,38,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(X,Y);g.lineTo(X,py(0));g.moveTo(X,Y);g.lineTo(px(0),Y);g.stroke();g.restore();
+    g.beginPath();g.arc(X,Y,7,0,7);g.fillStyle='#dc2626';g.fill();g.strokeStyle=J?'#111':FG;g.lineWidth=J?2.5:1.5;g.stroke();
+    const t=`M(${fmt(M.x)}; ${fmt(M.y)})`;g.font='bold 15px system-ui,sans-serif';g.textAlign=X>W*.7?'right':'left';g.lineWidth=4;g.strokeStyle=CD;g.strokeText(t,X+(X>W*.7?-12:12),Y-12);g.fillStyle='#dc2626';g.fillText(t,X+(X>W*.7?-12:12),Y-12)}
+  if(J){if(mode==1)cowboy(px,py,V,fn);else host(hostMsg())}}
+function cowboy(px,py,V,fn){const pull=!dragM&&Math.abs(Ct-Cv)>.05,sw=Math.sin(clock*(pull?12:3));if(Ct-Cv>.04)cbSide=-1;else if(Ct-Cv<-.04)cbSide=1;
+ const X=px(0),kn=Math.max(py(V.y[1])+8,Math.min(py(V.y[0])-8,py(fn.F(0)+Cv))),top=cbSide<0,Yf=top?py(V.y[1])+64:py(V.y[0])-3,osc=(pull?Math.abs(sw)*9:Math.sin(clock*2)*2)*(top?-1:1),hx=X+10,hy=Yf-44+osc,cx=X+(pull?0:8+sw*10),cy=(hy+kn)/2;
+ g.save();g.lineCap='round';g.lineJoin='round';if(top){g.strokeStyle='#b45309';g.lineWidth=4;g.beginPath();g.moveTo(X-26,Yf+1);g.lineTo(X+26,Yf+1);g.stroke()}
+ g.strokeStyle='#b45309';g.lineWidth=pull?3:2.2;g.beginPath();g.moveTo(hx,hy);g.quadraticCurveTo(cx,cy,X,kn);g.stroke();g.beginPath();g.ellipse(X,kn,13,7,0,0,7);g.stroke();
+ g.strokeStyle=FG;g.lineWidth=3;g.beginPath();g.moveTo(X,Yf-18);g.lineTo(X,Yf-44);g.moveTo(X,Yf-18);g.lineTo(X-8,Yf);g.moveTo(X,Yf-18);g.lineTo(X+8,Yf);g.moveTo(X,Yf-40);g.lineTo(hx,hy);g.moveTo(X,Yf-40);g.lineTo(X-10,Yf-30);g.stroke();
+ g.beginPath();g.arc(X,Yf-54,9,0,7);g.fillStyle='#fff';g.fill();g.stroke();g.fillStyle='#111';g.fillRect(X+2,Yf-56,2.5,2.5);
+ g.fillStyle='#92400e';g.beginPath();g.ellipse(X,Yf-62,15,4,0,0,7);g.fill();g.fillRect(X-8,Yf-71,16,9);g.restore();bub(hostMsg(),X,Yf,1)}
+function hostMsg(){if(mode==1)return `${dragM?'Став точку, куди треба. Відпустиш — я підтягну графік.':Math.abs(Ct-Cv)>.05?(Ct>Cv?'Хух, тягну графік вгору!':'Хух, тягну графік вниз!')+' Він ковзає вздовж осі Oy.':'Зловив! Крива підтягнута, C = '+fmt(Ct)+'.'}${dragM?'':' Тягни точку M по малюнку — графік її наздожене!'}`;
+  if(diff.on)return 'Бачиш? Відстань між кривими скрізь однакова — це різниця сталих!';
+  const n=curves.length;return n==1?'Це графік y = F(x). Натисни «Додати наступну первісну»!':n<4?'Нова крива — той самий графік, лише зсунутий угору чи вниз.':'Первісних безліч: для кожної сталої C — своя!'}
+function host(m,hx,hy){const x=hx??W-30,y=hy??H-12,w=Math.sin(clock*4)*.5+.5;g.save();g.strokeStyle=FG;g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x,y-45);g.lineTo(x,y-22);g.lineTo(x-9,y);g.moveTo(x,y-22);g.lineTo(x+9,y);g.moveTo(x,y-40);g.lineTo(x+13,y-28);g.moveTo(x,y-40);g.lineTo(x-13,y-52+w*7);g.stroke();
+  g.beginPath();g.arc(x,y-54,10,0,7);g.fillStyle='#fff';g.fill();g.stroke();g.fillStyle='#111';for(const o of[-3.5,3.5]){g.beginPath();g.arc(x+o,y-55,1.8,0,7);g.fill()}g.beginPath();g.arc(x,y-52,3.5,.2,PI-.2);g.lineWidth=1.6;g.stroke();
+  g.restore();bub(m,x,y)}
+function bub(m,x,y,dr){g.save();g.font='13px system-ui,sans-serif';const mw=Math.min(190,W*.5),ls=[];let cur='';for(const s of m.split(' ')){const t=cur?cur+' '+s:s;if(g.measureText(t).width>mw-14&&cur){ls.push(cur);cur=s}else cur=t}ls.push(cur);
+  const bh=ls.length*16+10,bx=Math.max(4,Math.min(W-mw-4,dr===0?x-mw/2:(dr>0?x+26:x-26-mw))),by=Math.max(4,dr===0?y-62-bh:y-54-bh/2);g.fillStyle='#fff';g.strokeStyle='#2b7fd8';g.lineWidth=2;g.beginPath();g.roundRect(bx,by,mw,bh,10);g.fill();g.stroke();g.fillStyle='#0f172a';g.textAlign='left';ls.forEach((l,i)=>g.fillText(l,bx+7,by+17+i*16));g.restore()}
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;{const V=FN().view,need=(W-PAD-14)*(V.y[1]-V.y[0])/(V.x[1]-V.x[0])+PAD+14;H=Math.round(Math.max(260,Math.min(W*(W<640?.95:.62),need)))}cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);
+function mvM(e){const r=cv.getBoundingClientRect(),{V,u}=GV,s=.1;setM(Math.round((V.x[0]+(e.clientX-r.left-PAD)/u)/s)*s,Math.round((V.y[0]+(H-PAD-(e.clientY-r.top))/u)/s)*s)}
+cv.addEventListener('pointerdown',e=>{if(mode!=1||!GV)return;dragM=true;cv.setPointerCapture(e.pointerId);mvM(e)});
+cv.addEventListener('pointermove',e=>{if(dragM)mvM(e)});cv.addEventListener('pointerup',()=>{dragM=false});cv.addEventListener('pointercancel',()=>{dragM=false});
+
+function frame(n){if(Math.abs(cv.clientWidth-W)>.5)size();const d=Math.min(.05,(n-last)/1000);last=n;clock+=d;curves.forEach(c=>{if(c.t<1)c.t=Math.min(1,c.t+d/.9)});if(!dragM)Cv+=(Ct-Cv)*Math.min(1,d*(J?3:4));if(!dragM&&Math.abs(Ct-Cv)<.02)Cg=Ct;if(mode<2)render();requestAnimationFrame(frame)}
+
+// ---------- тест ----------
+const Qz=[['Скільки первісних має функція f(x) = 2x?',['Одну','Дві','Безліч'],2,'Безліч: F(x) = x² + C для будь-якої сталої C.'],
+['Як із графіка y = x² отримати графік y = x² + 3?',['Зсунути вздовж Oy на 3 вгору','Зсунути вздовж Ox на 3','Розтягнути в 3 рази'],0,'Додавання сталої — це паралельне перенесення вздовж осі Oy.'],
+['F₁ і F₂ — первісні однієї функції. Чому дорівнює різниця F₂(x) − F₁(x)?',['Змінній величині','Сталій','Завжди нулю'],1,'Дві первісні однієї функції відрізняються на сталу.'],
+['Графік первісної F(x) = x³ + C проходить через M(1; 3). Знайдіть C.',['C = 2','C = 3','C = 4'],0,'C = 3 − 1³ = 2.']];
+$('qz').innerHTML=Qz.map((x,i)=>`<div class="q"><b>${i+1}. ${x[0]}</b>${x[1].map((o,j)=>`<button onclick="ans(this,${i},${j})">${o}</button>`).join('')}<small></small></div>`).join('');
+function ans(b,i,j){const ok=j==Qz[i][2];b.classList.add(ok?'ok':'no');b.parentNode.querySelector('small').textContent=(ok?'Так. ':'Ні. ')+Qz[i][3]}
+
+// ---------- підключення елементів ----------
+$('fns').innerHTML=FUNCS.map((f,i)=>`<button class="${i>2?'adv':''}" onclick="setFn(${i})">f(x) = ${f.ft}</button>`).join('');
+$('add').onclick=addNext;$('res').onclick=reset1;$('conc').onclick=()=>{showAll=!showAll;$('conc').classList.toggle('on',showAll);updProps()};
+$('fr').onchange=e=>{free.on=e.target.checked;refreshSel();updProps()};$('cr').oninput=e=>setFree(e.target.value);$('cn').oninput=e=>setFree(e.target.value);
+$('dif').onchange=e=>{diff.on=e.target.checked;refreshSel();updProps()};$('sa').onchange=e=>diff.a=+e.target.value;$('sb').onchange=e=>diff.b=+e.target.value;$('dx').oninput=e=>diff.x=+e.target.value;
+$('showf').onchange=e=>showF=e.target.checked;const pv=v=>{const n=parseFloat(String(v).replace(',','.').replace('−','-'));return isNaN(n)?null:n},applyM=()=>{const x=pv($('mx').value),y=pv($('my').value);if(x!==null&&y!==null)setM(x,y);else setM(M.x,M.y)};$('mx').onchange=applyM;$('my').onchange=applyM;$('setp').onclick=applyM;
+$('exp').onclick=()=>steps(true);$('col').onclick=()=>steps(false);
+// ---------- ПРАКТИКА ----------
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]),SU='⁰¹²³⁴⁵⁶⁷⁸⁹',sp=n=>String(n).split('').map(d=>SU[d]).join(''),LT='АБВГД';
+let lvl=0,pr={ok:0,n:0,cur:null,done:false};
+const mcq=(f,c,d,ex)=>({q:`Знайдіть усі первісні функції f(x) = ${f}.`,o:sh([c,...d].map((t,i)=>({t:t+' + C',r:i==0}))),exp:`Правильно: F(x) = ${c} + C. ${ex}`});
+const TAB=[['sin x','−cos x',['cos x','−sin x','sin x','x sin x']],['cos x','sin x',['cos x','−cos x','−sin x','x cos x']],['eˣ','eˣ',['xeˣ⁻¹','eˣ⁺¹','ln x','xeˣ']],[FR(1,'x²'),'−'+FR(1,'x'),[FR(1,'x'),'−'+FR(2,'x³'),'ln x²',FR(1,'3x³')]],[FR(1,'x'),'ln|x|',['−'+FR(1,'x²'),'x','eˣ',FR(1,'x²')]],['x⁴',FR('x⁵',5),['4x³','x⁵','5x⁵',FR('x⁴',4)]],[RT('x'),FR(2,3)+'x'+RT('x'),[FR(1,'2'+RT('x')),'x'+RT('x'),FR(1,2)+'x'+RT('x'),'2'+RT('x')]],[FR(1,'2'+RT('x')),RT('x'),[FR(1,RT('x')),'2'+RT('x'),'x'+RT('x'),FR(1,'4'+RT('x'))]]];
+const gTab=()=>{const[f,c,d]=pick(TAB);return mcq(f,c,d,`Перевірка: (${c})′ = ${f}.`)};
+function gLin(){const k=R(2,5),b=R(1,3),n=R(3,5),a=R(1,4),e=R(1,4),t=R(0,3),K=k+'x',m=`(${k}x + ${b})`,E=`e<sup>${K}</sup>`,S=`sin ${K}`;
+ if(t==0)return mcq(`cos ${K}`,FR(S,k),[S,`${k} ${S}`,'−'+FR(S,k),FR(S,k*k)],`Правило: f(kx) → ${FR('F(kx)','k')}, k = ${k}.`);
+ if(t==1){const P=`${m}${sp(n+1)}`;return mcq(`${m}${sp(n)}`,FR(P,k*(n+1)),[FR(P,n+1),k+FR(P,n+1),FR(P,k),P],`Правило: f(kx+b) → ${FR('F(kx+b)','k')}; ділимо на k = ${k} і на n+1 = ${n+1}.`)}
+ if(t==2)return mcq(E,FR(E,k),[E,k+E,FR(E,k*k),`${K}·${E}`],`Ділимо на k = ${k}.`);
+ return mcq(`${3*a}x² + ${2*e}x`,`${a}x³ + ${e}x²`,[`${6*a}x + ${2*e}`,`${3*a}x³ + ${2*e}x²`,`${a}x³ + ${2*e}x²`,`${3*a}x³ + ${e}x²`],`Первісну суми знаходимо почленно.`)}
+const PL=[['2x','x²',x=>x*x],['3x²','x³',x=>x**3],['4x³','x⁴',x=>x**4],['2x + 1','x² + x',x=>x*x+x],['3x² − 2','x³ − 2x',x=>x**3-2*x],['6x² + 4x','2x³ + 2x²',x=>2*x**3+2*x*x]];
+function gC(){const[p,Ft,F]=pick(PL),x=R(-2,3),y=R(-6,9);return{a:y-F(x),q:`Графік первісної F(x) = ${Ft} + C функції f(x) = ${p} проходить через точку M(${fmt(x)}; ${fmt(y)}). Знайдіть C.`,exp:`${fmt(y)} = ${par(F(x))} + C, тому C = ${fmt(y-F(x))}.`}}
+function gG(){const[p,Ft,F]=pick(PL.slice(0,5));let x,C,y;do{x=R(-2,2);C=R(-4,4);y=F(x)+C}while(y<-5||y>9);return{a:C,draw:{F,C,x,y},q:`На малюнку — графік первісної F(x) = ${Ft} + C функції f(x) = ${p}. Позначена точка лежить на графіку. Знайдіть C.`,exp:`Точка (${fmt(x)}; ${fmt(y)}): ${fmt(y)} = ${par(F(x))} + C, тому C = ${fmt(y-F(x))}.`}}
+function gV(){const[p,Ft,F]=pick(PL),x0=R(-2,3);let x1;do{x1=R(-3,4)}while(x1==x0);const y0=R(-5,9),c=y0-F(x0),a=F(x1)+c;return{a,q:`F — первісна функції f(x) = ${p}, F(${fmt(x0)}) = ${fmt(y0)}. Знайдіть F(${fmt(x1)}).`,exp:`F(x) = ${Ft} + C; C = ${fmt(y0)} − ${par(F(x0))} = ${fmt(c)}; F(${fmt(x1)}) = ${par(F(x1))} + ${par(c)} = ${fmt(a)}.`}}
+const LB=[['2x',x=>2*x,x=>x*x,'x²'],['4x',x=>4*x,x=>2*x*x,'2x²']],RB=[['3x²',x=>3*x*x,x=>x**3,'x³'],['4x³',x=>4*x**3,x=>x**4,'x⁴']];
+function gB(){const L=pick(LB),Q=pick(RB),c0=R(-3,3),f=x=>x<0?L[1](x):Q[1](x),Fn=x=>(x<0?L[2](x):Q[2](x))+c0,ng=pick([-1,-2,-3]),ps=pick([1,2,3]),sw=R(0,1),a=sw?ps:ng,b=sw?ng:ps,v=R(0,2),A=fmt(a),B=fmt(b),e=[`f(${A}) + F(${B})`,`F′(${A}) + F(${B})`,`F(${A}) + F′(${B})`][v],ans=v==2?Fn(a)+f(b):f(a)+Fn(b);
+ return{a:ans,q:`f(x) = ${L[0]} при x < 0 і f(x) = ${Q[0]} при x ≥ 0. F — первісна f на ℝ, F(0) = ${fmt(c0)}. Обчисліть ${e}.`,exp:`F(x) = ${L[3]}${cs(c0)} при x < 0 і F(x) = ${Q[3]}${cs(c0)} при x ≥ 0 (неперервність у 0). ${v?'F′(x) = f(x). ':''}Результат: ${fmt(ans)}.`}}
+const GEN=[gTab,gLin,gC,gG,gV,gB],NMT=['Табличні первісні (А–Д)','Правила й лінійна заміна (А–Д)','C за точкою M','Графік: знайти C','Значення F(x₁)','Двогілкова функція'];
+$('pt').innerHTML='<option value="">Випадковий тип</option>'+NMT.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+function nextT(){const v=$('pt').value,t=v===''?pick(lvl?[0,1,2,3,4,5]:[0,2,4]):+v;pr.cur=GEN[t]();pr.done=false;const c=pr.cur;$('pq').innerHTML=c.q;$('pf').innerHTML='';$('pa').value='';
+ $('po').innerHTML=c.o?c.o.map((x,i)=>`<button onclick="ch(${i})">${LT[i]}) ${x.t}</button>`).join(''):'';$('pn').style.display=c.o?'none':'';$('pc').style.display=c.draw?'block':'none';if(c.draw)drawG(c.draw)}
+function fin(ok,right){if(pr.done)return;pr.done=true;pr.n++;if(ok)pr.ok++;$('pcnt').innerHTML=`<b>${pr.ok} / ${pr.n}</b>`;const f=$('pf');f.style.color=ok?'#16a34a':'#dc2626';f.innerHTML=(ok?'✓ Правильно. ':`✗ Неправильно. Правильна відповідь: <b>${right}</b>. `)+pr.cur.exp}
+function ch(i){const c=pr.cur;if(pr.done)return;const j=c.o.findIndex(x=>x.r);fin(i==j,LT[j]+') '+c.o[j].t);[...$('po').children].forEach((b,k)=>{if(k==j)b.classList.add('ok');else if(k==i)b.classList.add('no')})}
+$('pchk').onclick=()=>{const c=pr.cur;if(!c||c.o||pr.done)return;const v=parseFloat($('pa').value.replace(',','.').replace('−','-'));if(isNaN(v))return;fin(Math.abs(v-c.a)<.01,fmt(c.a))};
+$('pnx').onclick=nextT;$('pt').onchange=nextT;$('prs').onclick=()=>{pr.ok=pr.n=0;$('pcnt').innerHTML='<b>0 / 0</b>';nextT()};
+function drawG(d){const c=$('pc'),x=c.getContext('2d'),W=280,H=370,U=24;c.width=W;c.height=H;const fg=getComputedStyle(document.documentElement).getPropertyValue('--fg').trim(),px=t=>20+(t+5)*U,py=y=>H-16-(y+5)*U;
+ x.strokeStyle='rgba(100,116,139,.3)';x.lineWidth=1;x.beginPath();for(let t=-5;t<=5;t++){x.moveTo(px(t),py(-5));x.lineTo(px(t),py(9))}for(let y=-5;y<=9;y++){x.moveTo(px(-5),py(y));x.lineTo(px(5),py(y))}x.stroke();
+ x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.moveTo(px(-5),py(0));x.lineTo(px(5),py(0));x.moveTo(px(0),py(-5));x.lineTo(px(0),py(9));x.stroke();x.fillStyle=fg;x.font='11px system-ui';x.textAlign='center';for(let t=-5;t<=5;t++)if(t)x.fillText(fmt(t),px(t),py(0)+13);x.textAlign='right';for(let y=-5;y<=9;y++)if(y)x.fillText(fmt(y),px(0)-4,py(y)+4);
+ x.save();x.beginPath();x.rect(px(-5),py(9),px(5)-px(-5),py(-5)-py(9));x.clip();x.strokeStyle='#2563eb';x.lineWidth=3;x.beginPath();for(let i=0;i<=200;i++){const t=-5+10*i/200,y=d.F(t)+d.C;i?x.lineTo(px(t),py(y)):x.moveTo(px(t),py(y))}x.stroke();x.restore();x.beginPath();x.arc(px(d.x),py(d.y),6,0,7);x.fillStyle='#dc2626';x.fill();x.strokeStyle=fg;x.lineWidth=1.5;x.stroke()}
+function setLvl(l){lvl=l;document.body.classList.remove('start');document.body.classList.toggle('basic',!l);$('l0').classList.toggle('on',!l);$('l1').classList.toggle('on',!!l);[...$('pt').options].forEach(o=>o.disabled=!l&&['1','3','5'].includes(o.value));if(!l){if(['1','3','5'].includes($('pt').value))$('pt').value='';free.on=false;$('fr').checked=false;diff.on=false;$('dif').checked=false;$('tg').checked=false;showF=false;$('showf').checked=false;showAll=false;$('conc').classList.remove('on');if(fi>2)setFn(0);if(mode==2)setMode(0);refreshSel();updProps()}}
+size();refreshSel();updProps();setStyle(0);setFn(0);setMode(0);setLvl(0);document.body.classList.add('start');$('l0').classList.remove('on');requestAnimationFrame(frame);
+</script></body></html>
