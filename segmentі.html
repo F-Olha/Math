@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Відрізки: сума частин</title><style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#111827;--mut:#4b5563;--bd:#1a1f36;--blue:#6485b8;--soft:#eef2fa;--line:#cdd3e6;--item:#f4f5f7;--ok:#1b7a3a;--okbg:#e3f3e6;--okbd:#9bd3a8;--bad:#b3261e;--badbg:#fbe9e7;--badbd:#f0b4ab;--on:#fff;
+--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;--sans:"Segoe UI",Roboto,Arial,"Liberation Sans",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--card:#181c29;--ink:#e8ecf5;--mut:#a3adc2;--bd:#aab6d3;--soft:#1e2536;--line:#38415a;--item:#1f2435;--ok:#6fd08a;--okbg:#17301f;--okbd:#2f6b40;--bad:#ff8f86;--badbg:#3a1d1b;--badbd:#7a3a35;--on:#10131c;}}
+:root[data-theme="dark"]{--bg:#10131c;--card:#181c29;--ink:#e8ecf5;--mut:#a3adc2;--bd:#aab6d3;--soft:#1e2536;--line:#38415a;--item:#1f2435;--ok:#6fd08a;--okbg:#17301f;--okbd:#2f6b40;--bad:#ff8f86;--badbg:#3a1d1b;--badbd:#7a3a35;--on:#10131c;}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding:34px 20px 6px;text-align:center}
+h1{margin:0 0 10px;font:700 34px/1.2 var(--mono)}
+.sub{font:16px var(--mono);color:var(--mut);margin-bottom:24px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tab{font:600 16px var(--sans);padding:10px 16px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.tab .n{font-size:13px;opacity:.7;margin-left:6px}
+.tab.active{background:var(--blue);color:#111;box-shadow:3px 3px 0 var(--bd)}
+main{padding:20px}
+.layout{display:block}
+.side{margin-top:24px}
+.side-h{display:none}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.prog{flex:1;min-width:180px;height:14px;border:2px solid var(--bd);border-radius:8px;background:var(--card);overflow:hidden}
+.prog>div{height:100%;background:var(--blue);width:0;transition:width .25s}
+.stat{font-size:16px;white-space:nowrap}
+.stat b.ok{color:var(--ok)}.stat b.bad{color:var(--bad)}
+.card,.side{background:var(--card);border:2px solid var(--bd);border-radius:18px;box-shadow:5px 5px 0 var(--blue)}
+.card-h,.side-h{align-items:center;gap:12px;margin:0 22px;padding:20px 0 16px;border-bottom:2px dashed var(--line);font:700 22px var(--mono)}
+.card-h{display:flex}
+.card-h .cn{margin-left:auto;font:400 14px var(--mono);color:var(--mut)}
+.ic{width:42px;height:42px;flex:none;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.ic svg{width:28px;height:28px;stroke:#111;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card-b{padding:22px}
+.q{font:700 15px var(--mono);color:var(--mut);margin-bottom:12px}
+.ctx{display:flex;gap:16px;align-items:center;background:var(--soft);border-left:5px solid var(--blue);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.ctx-t{flex:1}
+.ask{margin:18px 0 2px}
+.fig{width:230px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig text{font:italic 17px "Liberation Serif","Times New Roman",serif;fill:var(--ink)}
+.fl{fill:none;stroke:var(--ink);stroke-width:2}
+.fh{stroke:var(--blue);stroke-width:2.2}
+.fd{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:5 4}
+.fp{fill:var(--ink)}
+.fra,.fa{fill:none;stroke:var(--ink);stroke-width:1.4}
+.ftk{stroke:var(--ink);stroke-width:1.6}
+.st{font-size:22px;margin:8px 0 20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{flex:1;min-width:150px;display:flex;justify-content:space-between;text-align:left;font:600 18px var(--sans);padding:16px 18px;border:1px solid var(--bd);border-radius:10px;background:var(--item);color:var(--ink);cursor:pointer}
+.btn:not(:disabled)::after{content:"→"}
+.btn:hover:not(:disabled){background:var(--card);box-shadow:3px 3px 0 var(--blue);transform:translate(-1px,-1px)}
+.btn:disabled{cursor:default}
+.tk.y{color:var(--ok)}.tk.x{color:var(--bad)}
+.btn.right .tk,.btn.wrong .tk{color:inherit}
+.btn.right{background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.btn.wrong{background:var(--badbg);border:2px solid var(--bad);color:var(--bad);font-weight:700}
+.fb{display:none;margin-top:18px;padding:14px 18px;border-radius:10px;font-size:18px}
+.fb.ok{display:block;background:var(--okbg);border:1px solid var(--okbd)}
+.fb.bad{display:block;background:var(--badbg);border:1px solid var(--badbd)}
+.fb .v{font-weight:700;margin-right:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.nb{font:600 16px var(--sans);padding:10px 18px;border:2px solid var(--bd);border-radius:10px;background:var(--blue);color:#111;cursor:pointer;box-shadow:3px 3px 0 var(--bd)}
+.nb.ghost{background:var(--item);color:var(--ink);box-shadow:none}
+.nb:disabled{opacity:.4;cursor:default;box-shadow:none}
+.nb:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bd)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;padding:14px}
+.dot{width:24px;height:24px;border-radius:6px;border:1px solid var(--bd);background:var(--item);font:11px var(--sans);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.dot.bad{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.dot.cur{outline:2px solid var(--blue);outline-offset:2px}
+.done{text-align:center;padding:28px 22px}
+.done h2{margin:0 0 8px;font:700 24px var(--mono)}
+.big{font:700 44px var(--mono)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 34px;font:13px/1.5 var(--mono);color:var(--mut);text-align:center}
+mjx-container{font-size:100% !important}
+@media (min-width:1100px){
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.side{position:sticky;top:14px;margin-top:0}
+.side-h{display:flex;font-size:18px;padding:16px 0 12px}
+.side .dots{max-height:calc(100vh - 120px);overflow-y:auto;padding:14px 12px 16px}
+.side .dot{width:30px;height:30px;font-size:12px}}
+@media (max-width:560px){body{font-size:17px}.st{font-size:20px}h1{font-size:24px}.ctx{flex-direction:column}.fig{width:100%;max-width:280px}.card-h{margin:0 16px}.card-b{padding:18px 16px}}
+
+.inp{font:600 17px var(--sans);padding:8px 10px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink)}.inp:focus{outline:3px solid var(--blue)}.w1{width:58px;text-align:center}.w2{width:88px;text-align:center}.w3{width:110px}
+.inp.okc{border-color:var(--ok);background:var(--okbg)}.inp.badc{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}input[type=range]{accent-color:var(--blue);min-width:160px}
+#svg{width:100%;height:auto;display:block;touch-action:pan-y;background:var(--soft);border-radius:12px}#svg text{font:italic 600 26px "Liberation Serif","Times New Roman",serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:5px;stroke-linejoin:round}#svg .nt{font:700 24px var(--sans);font-style:normal}
+#eq{font:italic 21px "Liberation Serif","Times New Roman",serif;margin:12px 2px;line-height:1.7}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}.fr>span{padding:0 3px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.chip{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--bd);border-radius:10px;padding:4px 8px;background:var(--item);cursor:pointer;margin:4px;font:600 15px var(--sans);color:var(--ink)}.chip.cur{background:var(--blue);color:#111}.chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:16px}
+.ol{margin:12px 0 0;padding-left:22px}.ol li{margin:6px 0}.hint{margin-top:10px;color:var(--mut)}
+.seg button{margin:0 6px 6px 0}</style></head><body>
+<header><div class="wrap"><h1>Відрізки: довжина всього дорівнює сумі частин</h1><div class="sub">Будуйте, діліть, шукайте відстані</div><div class="tabs" id="tabs"></div></div></header>
+<main><div class="wrap"><div class="layout"><div class="mainc">
+<div class="bar" id="bar" style="display:none"><div class="prog"><div id="pf"></div></div><div class="stat" id="stat"></div></div>
+<div class="card"><div class="card-h"><span class="ic"><svg viewBox="0 0 28 28"><path d="M3 18h22M3 14v8M25 14v8M12 14v8"/></svg></span><span id="ttl"></span><span class="cn" id="cn"></span></div><div class="card-b">
+<svg id="svg" viewBox="0 0 1000 320" aria-label="Відрізок із точками"></svg><div id="eq"></div>
+<div id="ctl">
+<div class="row"><b>Відрізок</b><input class="inp w1" id="ia" value="A" maxlength="3"><input class="inp w1" id="ib" value="B" maxlength="3"><input class="inp w2" id="iL" value="12" inputmode="decimal"><span>од.</span><button class="nb ghost" id="mk">Створити</button><button class="nb ghost" id="undo">↶ Скасувати</button></div>
+<div class="row"><button class="nb" id="add">+ точка</button><button class="nb ghost" id="del">Видалити точку</button><input class="inp w1" id="iN" value="3" inputmode="numeric"><button class="nb ghost" id="dEq">Поділити на рівні</button><input class="inp w3" id="iR" value="2:3:1"><button class="nb ghost" id="dRt">У відношенні</button></div>
+<div class="row" id="sr"><b>Точка <span id="act"></span></b><input type="range" id="sld" step="0.1" style="flex:1"><span id="alab"></span><input class="inp w2" id="alen" inputmode="decimal"><span id="arest"></span></div>
+<div class="row"><label><input type="checkbox" id="tP" checked> довжини частин</label><label><input type="checkbox" id="tM"> середини частин</label></div>
+</div></div></div>
+<div class="card" style="margin-top:22px"><div class="card-h"><span>Завдання</span></div><div class="card-b">
+<div class="seg" id="tsel"></div><div class="row" id="tsub"></div><div class="st" id="q"></div><div class="row" id="ans"></div>
+<div class="tools"><button class="nb" id="chk">Перевірити</button><button class="nb ghost" id="hint" disabled>Підказка</button><button class="nb ghost" id="sol" disabled>Розв’язання</button><button class="nb ghost" id="newt">Нове завдання</button></div>
+<div class="fb" id="fb" aria-live="polite"></div><div class="hint" id="hintt"></div><ol class="ol" id="steps"></ol></div></div>
+</div><aside class="side"><div class="side-h" id="sideh"></div><div class="dots" id="dots"></div></aside></div></div></main>
+<footer>Підказка й розв’язання з’являються після першої спроби. Результати тренажера зберігаються в цьому браузері.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const F=v=>(+v.toFixed(2)).toString().replace('.',',').replace('-','−'),PV=v=>parseFloat(String(v).replace(',','.').replace('−','-')),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`,NM='CDEFGHKLMNPQRST',COL=['#4f7fc4','#2f9e6b','#d1873a','#8a6bb8','#c95d7a','#3d8fa6'];
+const st={L:12,a:'A',b:'B',pts:[],hw:null,act:-1};
+const ui={tab:'c',type:'free',unk:0,pa:[0,1],pb:[1,2],sp:true,mid:false,tries:0,done:false,sol:-1,ok:0,n:0,rec:[]};
+let T=null,hist=[],dragI=null,hlNow=null,saved=null;
+try{const d=JSON.parse(localStorage.getItem('seg-v1')||'null');if(d){ui.ok=d.ok|0;ui.n=d.n|0;ui.rec=d.rec||[];}}catch(e){}
+const save=()=>{try{localStorage.setItem('seg-v1',JSON.stringify({ok:ui.ok,n:ui.n,rec:ui.rec.slice(-30)}));}catch(e){}};
+const nums=()=>[0,...st.pts.map(p=>p.p),st.L],names=()=>[st.a,...st.pts.map(p=>p.l),st.b],xp=p=>50+p/st.L*900;
+const lbl=()=>{const u=new Set([st.a,st.b,...st.pts.map(p=>p.l)]);for(const c of NM)if(!u.has(c))return c;return'P';};
+const snap=()=>{hist.push(JSON.stringify({L:st.L,a:st.a,b:st.b,pts:st.pts,hw:st.hw,act:st.act}));if(hist.length>60)hist.shift();};
+function how(){const n=nums(),nm=names(),k=n.length-2,ix=[...Array(k+1).keys()],pn=i=>nm[i]+nm[i+1];
+ if(st.hw&&st.hw.t=='eq')return`точки ${nm.slice(1,-1).join(', ')} ділять відрізок на ${st.hw.n} ${st.hw.n<5?'рівні частини':'рівних частин'}`;
+ if(st.hw)return`${ix.map(pn).join(' : ')} = ${st.hw.r.join(' : ')}`;return ix.map(i=>pn(i)+' = '+F(n[i+1]-n[i])).join(', ');}
+function build(type){const n=nums(),nm=names(),k=n.length-2;if(type=='free')return null;if(k<1)return{msg:'Постав хоча б одну точку на відрізку.'};
+ const pn=i=>nm[i]+nm[i+1],pl=i=>n[i+1]-n[i],AB=nm[0]+nm[k+1],ix=[...Array(k+1).keys()],L=st.L,V=x=>F(x);
+ const dist=(a,b)=>{const ii=ix.filter(i=>i>=a&&i<b),N=nm[a]+nm[b],v=n[b]-n[a];return{lab:N,ans:v,iv:[n[a],n[b]],steps:[{t:`${N} складається з частин ${ii.map(pn).join(', ')}.`,hl:ii.map(i=>[n[i],n[i+1]])},{t:`${N} = ${ii.map(pn).join(' + ')} = ${ii.map(i=>V(pl(i))).join(' + ')} = ${V(v)}.`,hl:[[n[a],n[b]]]}]};};
+ const pr=p=>{let a=Math.min(p[0],k+1),b=Math.min(p[1],k+1);return a<b?[a,b]:[b,a];};
+ let o={type,hint:'',asks:[]};
+ if(type=='part'){const u=Math.min(ui.unk,k),r=ix.filter(i=>i!=u);o.u=u;o.hint='Запишіть, що весь відрізок дорівнює сумі частин, і виразіть невідому частину.';
+  o.q=`Дано: ${AB} = ${V(L)}; ${r.map(i=>pn(i)+' = '+V(pl(i))).join(', ')}. Знайдіть ${pn(u)}.`;
+  o.asks=[{lab:pn(u),ans:pl(u),steps:[{t:`${AB} = ${ix.map(pn).join(' + ')}.`,hl:[[0,L]]},{t:`${pn(u)} = ${AB}${r.map(i=>' − '+pn(i)).join('')}.`,hl:r.map(i=>[n[i],n[i+1]])},{t:`${pn(u)} = ${V(L)}${r.map(i=>' − '+V(pl(i))).join('')} = ${V(pl(u))}.`,hl:[[n[u],n[u+1]]]}]}];}
+ else if(type=='whole'){o.hint='Додайте довжини всіх частин.';o.q=`Дано: ${ix.map(i=>pn(i)+' = '+V(pl(i))).join(', ')}. Знайдіть ${AB}.`;o.asks=[{lab:AB,ans:L,steps:[{t:`${AB} = ${ix.map(pn).join(' + ')} = ${ix.map(i=>V(pl(i))).join(' + ')} = ${V(L)}.`,hl:[[0,L]]}]}];}
+ else if(type=='dist'||type=='multi'){const ps=type=='dist'?[pr(ui.pa)]:[pr(ui.pa),pr(ui.pb)];if(ps.some(p=>p[0]==p[1]))return{msg:'Оберіть різні точки.'};if(ps.some(p=>p[0]==0&&p[1]==k+1))return{msg:'Це весь відрізок — оберіть інші точки.'};
+  o.asks=ps.map(p=>dist(p[0],p[1]));o.hint='Знайдіть, з яких частин складається відстань, і додайте їх. '+(type=='multi'?'Кожну відстань шукайте окремо.':'');
+  o.q=`Дано: ${AB} = ${V(L)}; ${how()}. Знайдіть ${o.asks.map(a=>a.lab).join(' і ')}.`;}
+ else{const f=pn(0),l=pn(k),m1=pl(0)/2,m2=n[k]+pl(k)/2,A=nm[0],B=nm[k+1];o.hint='Знайдіть половину першої й половину останньої частини, потім відніміть їх від усього відрізка.';
+  o.q=`Дано: ${AB} = ${V(L)}; ${how()}. M — середина ${f}, N — середина ${l}. Знайдіть MN.`;o.m=[m1,m2];
+  o.asks=[{lab:'MN',ans:m2-m1,iv:[m1,m2],steps:[{t:`M — середина ${f}: ${A}M = ${FR(f,2)} = ${V(m1)}.`,hl:[[0,m1]]},{t:`N — середина ${l}: N${B} = ${FR(l,2)} = ${V(pl(k)/2)}.`,hl:[[m2,L]]},{t:`MN = ${AB} − ${A}M − N${B} = ${V(L)} − ${V(m1)} − ${V(pl(k)/2)} = ${V(m2-m1)}.`,hl:[[m1,m2]]}]}];}
+ o.steps=o.asks.flatMap(a=>a.steps);return o;}
+const showLen=()=>ui.tab=='t'?!st.hw:ui.sp;
+function render(){const n=nums(),nm=names(),k=n.length-2,Y=200,ok=T&&!T.msg?T:null;let g='';
+ (hlNow||[]).forEach(([p,q])=>g+=`<rect x="${xp(p)}" y="${Y-26}" width="${Math.max(3,xp(q)-xp(p))}" height="52" rx="10" fill="var(--blue)" opacity=".32"/>`);
+ g+=`<line data-act="line" x1="${xp(0)}" y1="${Y}" x2="${xp(st.L)}" y2="${Y}" stroke="transparent" stroke-width="44"/>`;
+ for(let i=0;i<=k;i++){const x1=xp(n[i]),x2=xp(n[i+1]),c=COL[i%6],len=n[i+1]-n[i],pt=ok&&ok.type=='part',un=pt&&ok.u===i&&!ui.done,sh=pt?(ok.u!==i||ui.done):showLen();
+  g+=`<line x1="${x1}" y1="${Y}" x2="${x2}" y2="${Y}" stroke="${c}" stroke-width="10" pointer-events="none"/><path d="M${x1+2} ${Y-34}v-10H${x2-2}v10" fill="none" stroke="${c}" stroke-width="3" pointer-events="none"/>`;
+  if(sh||un)g+=`<text class="nt" text-anchor="middle" x="${(x1+x2)/2}" y="${Y-62}" style="font-size:${Math.min(26,Math.max(13,(x2-x1)/3.4))}px;${un?'fill:var(--bad)':''}">${un?'x':F(len)}</text>`;}
+ n.forEach((v,i)=>{const x=xp(v),e=i==0||i==k+1,a=ui.tab=='c'&&i-1==st.act;g+=`<line x1="${x}" y1="${Y-16}" x2="${x}" y2="${Y+16}" stroke="var(--ink)" stroke-width="3" pointer-events="none"/><circle cx="${x}" cy="${Y}" r="${e?8:11}" fill="${e?'var(--ink)':'var(--card)'}" stroke="${a?'var(--blue)':'var(--ink)'}" stroke-width="${a?5:3}" pointer-events="none"/><text text-anchor="middle" x="${x}" y="${Y+56}">${nm[i]}</text>`;});
+ const wl=ok&&ok.type=='whole'&&!ui.done?'?':F(st.L);g+=`<path d="M${xp(0)} ${Y+74}v12H${xp(st.L)}v-12" fill="none" stroke="var(--mut)" stroke-width="3" pointer-events="none"/><text class="nt" text-anchor="middle" x="${(xp(0)+xp(st.L))/2}" y="${Y+116}">${nm[0]+nm[k+1]} = ${wl}</text>`;
+ if(ok&&ok.type!='part'&&ok.type!='whole')ok.asks.forEach((a,j)=>{const y=Y-120-j*46;g+=`<path d="M${xp(a.iv[0])} ${Y-8}V${y}H${xp(a.iv[1])}V${Y-8}" fill="none" stroke="#c49a3a" stroke-width="3" stroke-dasharray="7 5" pointer-events="none"/><text class="nt" text-anchor="middle" x="${(xp(a.iv[0])+xp(a.iv[1]))/2}" y="${y-10}" style="fill:#9a741f">${a.lab} = ${ui.done?F(a.ans):'?'}</text>`;});
+ const ms=ok&&ok.m?[[ok.m[0],'M'],[ok.m[1],'N']]:(ui.mid&&ui.tab=='c'?[...Array(k+1).keys()].map(i=>[(n[i]+n[i+1])/2,'']):[]);
+ ms.forEach(([p,l])=>g+=`<path d="M${xp(p)} ${Y-11}l9 11-9 11-9-11z" fill="#c49a3a" stroke="var(--ink)" stroke-width="2" pointer-events="none"/>`+(l?`<text text-anchor="middle" x="${xp(p)}" y="${Y+30}" style="font-size:22px;fill:#9a741f">${l}</text>`:''));
+ $('#svg').innerHTML=g;
+ const v=[...Array(k+1).keys()].map(i=>n[i+1]-n[i]),ns=[...Array(k+1).keys()].map(i=>nm[i]+nm[i+1]);
+ const isP=ok&&ok.type=='part',isW=ok&&ok.type=='whole',vis=i=>isP?(ok.u!==i||ui.done):(isW||showLen());
+ $('#eq').innerHTML=`${nm[0]+nm[k+1]} = ${ns.join(' + ')}<br>${isW&&!ui.done?'?':F(st.L)} = ${v.map((x,i)=>isP&&ok.u===i&&!ui.done?'<b style="color:var(--bad)">x</b>':vis(i)?F(x):'?').join(' + ')}`;
+ $('#cn').textContent=ui.tab=='c'?'AB = '+F(st.L):'';sideUI();ctlUI();}
+function ctlUI(){if(ui.tab!='c')return;const n=nums(),nm=names(),k=n.length-2,a=st.act;$('#sr').style.display=a>=0&&a<k?'':'none';
+ if(a>=0&&a<k){$('#act').textContent=nm[a+1];$('#sld').min=0;$('#sld').max=st.L;$('#sld').value=n[a+1];$('#alab').textContent=nm[0]+nm[a+1]+' =';if(document.activeElement!==$('#alen'))$('#alen').value=F(n[a+1]);$('#arest').textContent=nm[a+1]+nm[k+1]+' = '+F(st.L-n[a+1]);}}
+function sideUI(){if(ui.tab=='c'){$('#sideh').innerHTML='<span>Точки</span>';$('#dots').innerHTML=st.pts.length?st.pts.map((p,i)=>`<span class="chip${i==st.act?' cur':''}" data-i="${i}">${p.l} · ${F(p.p)}<button data-d="${i}" title="Видалити">×</button></span>`).join(''):'<span class="hint" style="padding:4px 8px">Точок немає</span>';}
+ else{$('#sideh').innerHTML='<span>Результати</span>';$('#dots').innerHTML=ui.rec.slice(-30).map((r,i)=>`<div class="dot ${r?'ok':'bad'}">${r?'✔':'✘'}</div>`).join('')||'<span class="hint" style="padding:4px 8px">Ще немає відповідей</span>';
+  $('#stat').innerHTML=`Правильно з першої спроби: <b class="ok">${ui.ok}</b> / ${ui.n}`;$('#pf').style.width=(ui.n?100*ui.ok/ui.n:0)+'%';}}
+function rebuild(){T=build(ui.type);ui.tries=0;ui.done=false;ui.sol=-1;hlNow=null;$('#fb').className='fb';$('#hintt').textContent='';$('#steps').innerHTML='';$('#hint').disabled=true;$('#sol').disabled=true;$('#sol').textContent='Розв’язання';
+ $('#q').innerHTML=T?(T.msg||T.q):(ui.tab=='c'?'Оберіть тип завдання або просто будуйте та діліть відрізок.':'');
+ $('#ans').innerHTML=T&&!T.msg?T.asks.map((a,i)=>`<label>${a.lab} = <input class="inp w2" data-i="${i}" inputmode="decimal"></label>`).join(''):'';
+ $('#chk').disabled=!(T&&!T.msg);const k=nums().length-2,nm=names(),opt=(arr,c)=>arr.map((t,i)=>`<option value="${i}"${i==c?' selected':''}>${t}</option>`).join(''),pp=[...Array(k+1).keys()].map(i=>nm[i]+nm[i+1]);
+ $('#tsub').innerHTML=ui.tab!='c'?'':ui.type=='part'?`<span>Невідомо:</span><select class="inp" id="su">${opt(pp,Math.min(ui.unk,k))}</select>`:ui.type=='dist'||ui.type=='multi'?`<span>Від</span><select class="inp" data-p="a0">${opt(nm,Math.min(ui.pa[0],k+1))}</select><span>до</span><select class="inp" data-p="a1">${opt(nm,Math.min(ui.pa[1],k+1))}</select>`+(ui.type=='multi'?`<span>і від</span><select class="inp" data-p="b0">${opt(nm,Math.min(ui.pb[0],k+1))}</select><span>до</span><select class="inp" data-p="b1">${opt(nm,Math.min(ui.pb[1],k+1))}</select>`:''):'';
+ $$('#tsub select').forEach(s=>s.onchange=()=>{if(s.id=='su')ui.unk=+s.value;else{const d=s.dataset.p;(d[0]=='a'?ui.pa:ui.pb)[+d[1]]=+s.value;}rebuild();});render();}
+function chk(){if(!T||T.msg)return;let all=true;$$('#ans input').forEach((el,i)=>{const v=PV(el.value),ok=!isNaN(v)&&Math.abs(v-T.asks[i].ans)<.01;el.classList.toggle('okc',ok);el.classList.toggle('badc',!ok);if(!ok)all=false;});
+ ui.tries++;if(ui.tries==1&&ui.tab=='t'){ui.n++;if(all)ui.ok++;ui.rec.push(all);save();}
+ const fb=$('#fb');fb.className='fb '+(all?'ok':'bad');fb.innerHTML=all?'<span class="v">✓</span>Правильно! Відрізок дорівнює сумі своїх частин.':'<span class="v">✗</span>Поки не так. Перевірте, які частини входять у відстань.';
+ if(all)ui.done=true;$('#hint').disabled=all;$('#sol').disabled=false;render();}
+function sol(){if(!T||T.msg)return;ui.sol=Math.min(ui.sol+1,T.steps.length-1);$('#steps').innerHTML=T.steps.slice(0,ui.sol+1).map(s=>`<li>${s.t}</li>`).join('');hlNow=T.steps[ui.sol].hl;const last=ui.sol==T.steps.length-1;if(last){ui.done=true;$('#sol').disabled=true;}$('#sol').textContent=last?'Розв’язання':`Далі (крок ${ui.sol+2} з ${T.steps.length})`;render();}
+function randState(){const kind=pick(['eq','ratio','parts']);let r,hw=null;
+ if(kind=='eq'){const m=R(3,6);r=Array(m).fill(2*R(1,3));hw={t:'eq',n:m};}
+ else if(kind=='ratio'){const q=[R(1,4),R(1,4),R(1,4)].concat(Math.random()<.4?[R(1,3)]:[]),m=2*R(1,2);r=q.map(x=>x*m);hw={t:'r',r:q.map(String)};}
+ else r=Array.from({length:R(3,4)},()=>2*R(1,5));
+ st.L=r.reduce((a,b)=>a+b);st.a='A';st.b='B';st.pts=[];st.hw=hw;let c=0;r.slice(0,-1).forEach(x=>{c+=x;st.pts.push({p:c,l:lbl()});});st.act=-1;}
+function newTask(){randState();let t=pick(['part','dist','mids','multi','dist','part','whole']);if(t=='whole'&&st.hw)t='part';const k=st.pts.length,pair=()=>{let a,b;do{a=R(0,k+1);b=R(0,k+1);}while(b-a<2||(a==0&&b==k+1));return[a,b];};
+ ui.type=t;ui.unk=R(0,k);ui.pa=pair();ui.pb=pair();if(ui.pa[0]==ui.pb[0]&&ui.pa[1]==ui.pb[1])ui.pb=ui.pa[0]==0?[1,k+1]:[0,k];rebuild();}
+function setPos(i,p){const n=nums();p=Math.max(n[i]+.05,Math.min(n[i+2]-.05,Math.round(p*100)/100));if(isNaN(p))return;st.pts[i].p=p;st.hw=null;rebuild();}
+function addPt(p){if(p<=.05||p>=st.L-.05||st.pts.some(q=>Math.abs(q.p-p)<.05))return;snap();st.pts.push({p,l:lbl()});st.pts.sort((a,b)=>a.p-b.p);st.act=st.pts.findIndex(q=>q.p==p);st.hw=null;rebuild();}
+const X2P=e=>{const r=$('#svg').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,p=(x-50)/900*st.L;return st.L<=6?Math.round(p*10)/10:Math.round(p*2)/2;};
+const near=e=>{const r=$('#svg').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000;let j=-1,bd=30;nums().forEach((v,i)=>{const d=Math.abs(xp(v)-x);if(i>0&&i<=st.pts.length&&d<bd){bd=d;j=i-1;}});return{j,x};};
+const sv=$('#svg');
+sv.addEventListener('pointerdown',e=>{if(ui.tab!='c')return;const{j,x}=near(e);if(j>=0){snap();dragI=j;st.act=j;sv.setPointerCapture(e.pointerId);render();}else if(e.target.dataset.act=='line'&&nums().every(v=>Math.abs(xp(v)-x)>=30))addPt(X2P(e));});
+sv.addEventListener('pointermove',e=>{if(dragI!=null)setPos(dragI,X2P(e));});
+const up=()=>{dragI=null;};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+$('#dots').addEventListener('click',e=>{if(ui.tab!='c')return;if(e.target.dataset.d!=null){snap();st.pts.splice(+e.target.dataset.d,1);st.act=Math.min(st.act,st.pts.length-1);st.hw=null;rebuild();}else{const c=e.target.closest('[data-i]');if(c){st.act=+c.dataset.i;render();}}});
+$('#sld').onpointerdown=snap;$('#sld').oninput=e=>{if(st.act>=0)setPos(st.act,+e.target.value);};
+$('#alen').onchange=e=>{const v=PV(e.target.value);if(st.act>=0&&!isNaN(v)){snap();setPos(st.act,v);}else render();};
+$('#add').onclick=()=>{const n=nums();let b=0;for(let i=1;i<n.length;i++)if(n[i]-n[i-1]>n[b+1]-n[b])b=i-1;addPt(Math.round((n[b]+n[b+1])*5)/10);};
+$('#del').onclick=()=>{if(st.act<0||!st.pts.length)return;snap();st.pts.splice(st.act,1);st.act=Math.min(st.act,st.pts.length-1);st.hw=null;rebuild();};
+$('#mk').onclick=()=>{snap();st.L=Math.max(1,PV($('#iL').value)||12);st.a=$('#ia').value||'A';st.b=$('#ib').value||'B';st.pts=[];st.act=-1;st.hw=null;rebuild();};
+$('#dEq').onclick=()=>{const m=Math.max(2,Math.min(12,Math.round(PV($('#iN').value))||3));snap();st.pts=[];for(let i=1;i<m;i++)st.pts.push({p:st.L*i/m,l:lbl()});st.hw={t:'eq',n:m};st.act=0;rebuild();};
+$('#dRt').onclick=()=>{const r=$('#iR').value.split(/[^0-9.,]+/).filter(Boolean).map(x=>PV(x)).filter(x=>x>0).slice(0,12);if(r.length<2)return;snap();const s=r.reduce((a,b)=>a+b);let c=0;st.pts=[];r.slice(0,-1).forEach(x=>{c+=x;st.pts.push({p:st.L*c/s,l:lbl()});});st.hw={t:'r',r:r.map(F)};st.act=0;rebuild();};
+$('#undo').onclick=()=>{const h=hist.pop();if(!h)return;Object.assign(st,JSON.parse(h));$('#iL').value=F(st.L);$('#ia').value=st.a;$('#ib').value=st.b;rebuild();};
+$('#tP').onchange=e=>{ui.sp=e.target.checked;render();};$('#tM').onchange=e=>{ui.mid=e.target.checked;render();};
+$('#chk').onclick=chk;$('#sol').onclick=sol;$('#hint').onclick=()=>{if(T&&T.hint)$('#hintt').textContent='Підказка: '+T.hint;};$('#newt').onclick=newTask;
+$('#ans').addEventListener('keydown',e=>{if(e.key==='Enter')chk();});
+const TYPES=[['free','Без завдання'],['part','Знайти частину'],['dist','Відстань між точками'],['mids','Між серединами крайніх частин'],['multi','Кілька відстаней']];
+$('#tsel').innerHTML=TYPES.map(([k,n])=>`<button class="nb ghost" data-t="${k}">${n}</button>`).join('');
+$('#tsel').onclick=e=>{const t=e.target.dataset.t;if(!t)return;ui.type=t;$$('#tsel button').forEach(b=>b.style.outline=b.dataset.t==t?'3px solid var(--blue)':'');rebuild();};
+function setTab(t){if(ui.tab=='c')saved={st:JSON.stringify(st),type:ui.type};ui.tab=t;hist=[];$$('#tabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.k==t));$('#ttl').textContent=t=='c'?'Конструктор':'Тренажер';
+ $('#ctl').style.display=t=='c'?'':'none';$('#tsel').style.display=t=='c'?'':'none';$('#newt').style.display=t=='t'?'':'none';$('#bar').style.display=t=='t'?'':'none';
+ if(t=='t')newTask();else{if(saved){Object.assign(st,JSON.parse(saved.st));ui.type=saved.type;}else{ui.type='free';st.L=12;st.a='A';st.b='B';st.pts=[];st.hw=null;st.act=-1;}$('#iL').value=F(st.L);$('#ia').value=st.a;$('#ib').value=st.b;$$('#tsel button').forEach(b=>b.style.outline=b.dataset.t==ui.type?'3px solid var(--blue)':'');rebuild();}}
+$('#tabs').innerHTML=[['c','Конструктор'],['t','Тренажер']].map(([k,n])=>`<button class="tab" data-k="${k}">${n}</button>`).join('');
+$('#tabs').onclick=e=>{if(e.target.dataset.k)setTab(e.target.dataset.k);};
+setTab('c');
+</script></body></html>
