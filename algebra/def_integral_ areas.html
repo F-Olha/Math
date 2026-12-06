@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Визначений інтеграл: властивості та площі фігур</title>
+<style>
+:root{--bg:#f3f4f6;--ink:#1e293b;--blue:#3b5998;--act:#4f6d9a;--ok:#1b7a3a;--bad:#b3261e;--mut:#475569;--soft:#e8f0fb;--line:#94a3b8;
+--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;--sans:"Segoe UI",Roboto,Arial,"Liberation Sans",sans-serif;
+--math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman","Liberation Serif",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{padding:30px 0 6px;text-align:center}
+h1{margin:0 0 8px;font:700 30px/1.2 var(--mono)}
+.sub{font:15px var(--mono);color:var(--mut);margin-bottom:20px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tab{font:600 15px var(--sans);padding:10px 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:8px}
+.tab:hover{background:var(--soft)}
+.tab.active{background:var(--act);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.card{background:#fff;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--blue);margin:24px 0}
+.card-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:1.5px dashed var(--line);font:700 20px var(--mono)}
+.card-h .cn{margin-left:auto;font:400 13px var(--mono);color:var(--mut)}
+.card-b{padding:20px 22px}
+.hint{background:var(--soft);border-left:4px solid var(--blue);padding:12px 16px;margin:14px 0;line-height:1.9}
+[hidden]{display:none!important}
+#exChoices{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}#exChoices .btn{display:flex;align-items:center;justify-content:flex-start;min-width:0;padding:10px 8px;overflow-x:auto}#exChoices[hidden]{display:none!important}
+#exChoices.col{grid-template-columns:1fr}@media(max-width:820px){#exChoices{grid-template-columns:1fr}}
+#res,#cap,.info,.card-b{overflow-x:auto}
+#exFig{display:block;margin:12px auto 6px;max-width:100%;background:#fff}#exFig[hidden]{display:none}.lt{display:inline-block;min-width:28px;margin-right:8px;font-family:var(--mono);color:var(--blue)}.tb{display:block;overflow-x:auto}
+#cv{display:block;margin:0 auto;max-width:100%;border:0;background:#fff;touch-action:pan-y;cursor:default}
+.leg{display:flex;flex-wrap:wrap;gap:4px 24px;min-height:36px;padding:2px 2px 8px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:20px;height:5px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 24px;margin-top:14px;align-items:end}
+.rl{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mut)}
+.rl b{color:var(--ink)}
+.rl.ck{justify-content:center}
+input[type=range]{accent-color:var(--act);width:100%}
+select{font:16px var(--sans);padding:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px}
+.nb{font:600 15px var(--sans);padding:9px 15px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:8px}
+.nb:hover:not(:disabled){background:var(--soft)}
+.ti{font:600 15px var(--sans);padding:8px 10px;border:1.5px solid var(--ink);border-radius:8px;width:150px}#practice.flash{box-shadow:0 0 0 4px var(--blue),4px 4px 0 var(--ink)}#practice{transition:box-shadow .3s}.tab.more{border-color:var(--blue);color:var(--blue);background:var(--soft)}.tab.more.active{background:var(--act);color:#fff}.exfig{display:block;margin:6px auto 12px;max-width:100%}.mbody{margin-top:14px;line-height:1.9}.mbody canvas{display:block;margin:10px auto;max-width:100%}.mbody ul{padding-left:22px}details.dq{border:1.5px solid var(--ink);border-radius:8px;margin:10px 0;padding:10px 14px;background:#fff}details.dq summary{cursor:pointer;line-height:1.8}details.dq .dqa{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ink);line-height:1.9}
+.an-row{margin:8px 0;line-height:2}.an-row .nb{padding:5px 10px;font-size:13px;margin-left:4px}
+.nb.pri{background:var(--act);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.nb:disabled{opacity:.4;cursor:default}
+.nb:active:not(:disabled){transform:translate(2px,2px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;border:1.5px solid var(--ink);border-left:4px solid var(--ok);padding:10px 16px;background:#fbfcfe}
+.res .ln{margin:2px 0;line-height:2.1;overflow-x:auto;overflow-y:hidden}
+.big{font:700 22px var(--mono);color:var(--ok);margin-top:6px}
+.big .m{font-size:1.15em}
+.neg{color:var(--bad)}.pos{color:var(--blue)}.okc{color:var(--ok)}
+table.tb{border-collapse:collapse;margin:6px 0;max-width:100%;display:block;overflow-x:auto}
+.tb td,.tb th{border:1.5px solid var(--ink);padding:4px 12px;text-align:left;line-height:2}
+.tb th{background:var(--soft);font-family:var(--mono);font-size:14px}
+.info p{margin:8px 0;line-height:1.9}.info ul{margin:6px 0 6px 20px;padding:0}.info li{margin:6px 0;line-height:1.9}
+.frm{display:block;font-size:20px;margin:10px 0;padding:8px 14px;background:#f8fafc;border:1.5px solid var(--ink);width:fit-content;max-width:100%;overflow-x:auto}
+.q{font:700 14px var(--mono);color:var(--mut);margin-bottom:8px}
+.st{font-size:19px;margin:6px 0 16px;line-height:2}
+.prog{flex:1;min-width:160px;height:14px;border:1.5px solid var(--ink);background:#fff}
+.prog>div{height:100%;background:var(--act);width:0;transition:width .25s}
+.bar{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.nw{white-space:nowrap}.btn .ot{flex:1;min-width:0}.btn{flex:1;min-width:170px;text-align:left;font:600 17px var(--sans);padding:12px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:8px}
+.btn:hover:not(:disabled){background:var(--soft);box-shadow:3px 3px 0 var(--blue)}
+.btn.right{background:#e3f3e6;border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:#fbe9e7;border-color:var(--bad);color:var(--bad)}
+.fb{display:none;margin-top:14px;padding:10px 16px;border:1.5px solid var(--ink);line-height:2;overflow-x:auto}
+.fb.ok{display:block;background:#e3f3e6;border-color:var(--ok)}
+.fb.bad{display:block;background:#fbe9e7;border-color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.done{text-align:center;padding:22px}
+.done .sub{font-size:13px;color:var(--mut,#64748b);margin-bottom:10px}.an{text-align:left;max-width:760px;margin:12px auto 16px}.an .anh{margin:0 0 8px}.an-g{background:#eef7f0;border-left:4px solid #1b7a3a;padding:10px 12px;margin:8px 0}.an-w{margin:12px 0 4px;color:#b3261e}.an-t{border:1.5px solid #1e293b;background:#fff;padding:10px 12px;margin:8px 0}.an-n{font-weight:700;margin-bottom:4px}.an-p{margin-bottom:8px}.an-b{display:flex;flex-wrap:wrap;gap:8px}.share{max-width:760px;margin:14px auto;text-align:left;border:1.5px dashed var(--ink);padding:12px 14px;background:#fff}.share label{font-weight:700}.share input[type=text]{font:16px var(--sans);padding:7px 9px;border:1.5px solid var(--ink);margin:0 8px 8px 8px;min-width:200px}.share textarea,.tcls textarea{width:100%;box-sizing:border-box;font:13px var(--mono);border:1.5px solid var(--ink);padding:8px;margin:6px 0;resize:vertical}.share .sm{font-size:13px;color:var(--mut)}
+details.teach summary{cursor:pointer;font:700 18px var(--mono);padding:16px 22px}.tcls table{border-collapse:collapse;margin:10px 0;width:100%;font-size:14px}.tcls th,.tcls td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}.tcls th{background:#e8eefb}.tcls .bar2{display:inline-block;height:10px;background:#3b5998;vertical-align:middle;margin-right:6px}.tcls .rd{color:#b3261e;font-weight:700}.tcls .gd{color:#1b7a3a;font-weight:700}.tcls .wrap{overflow-x:auto}
+.done h2{margin:0 0 8px;font:700 22px var(--mono)}
+input.ans{font:18px var(--sans);padding:10px;border:1.5px solid var(--ink);width:260px;background:#fff;border-radius:8px}
+footer{text-align:center;color:var(--mut);font:13px var(--mono);padding:0 0 30px}
+
+/* ---- верстка формул у стилі LaTeX ---- */
+.m{font-family:var(--math);font-size:1.14em;white-space:nowrap;font-weight:400}
+.m i{font-style:normal}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.2}
+.m .fr>.nu{border-bottom:1.3px solid currentColor;padding:0 .2em .08em}
+.m .fr>.de{padding:.1em .2em 0}
+.m sup{font-size:.72em;vertical-align:.5em;line-height:0}
+.m sub{font-size:.72em;vertical-align:-.28em;line-height:0}
+.m .ud{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.72em;line-height:1.15;margin-left:.04em}
+.m .sq{position:relative;display:inline-block;padding-left:.95em;line-height:1.15}
+.m .sq svg{position:absolute;left:0;top:0;width:.95em;height:100%;overflow:visible}
+.m .rr{display:block;border-top:1.4px solid currentColor;padding:.1em .22em 0 .05em;margin-left:.02em}
+.m .ii{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .15em}
+.m .ii .s{font-size:1.9em;line-height:1;font-weight:300}
+.m .l{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.7em;line-height:1.1;height:2.9em;margin-left:.02em;margin-right:.3em;text-align:left}
+.m .ev{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .1em}
+.m .ev .vb{display:inline-block;height:2.1em;border-right:1.4px solid currentColor;margin-right:.08em}
+.m .br{display:inline-block;transform:scale(1,1.75);margin:0 .06em;font-weight:300}
+.m .bo{margin:0 .22em}.m .mr{margin:0 .32em}
+.m .th{display:inline-block;width:.18em}.m .ms{display:inline-block;width:.3em}.m .qd{display:inline-block;width:1.3em}
+.m .fn{font-style:normal}
+.m .tt{font-family:var(--sans);font-size:.85em}
+.m .sum{font-size:1.4em;vertical-align:-.1em}
+@media(max-width:560px){h1{font-size:22px}body{font-size:16px}.card-b{padding:16px 14px}.card-h{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Визначений інтеграл: властивості та площі фігур</h1>
+<div class="sub">Геометричне застосування · тягніть межі, щоб побачити, як змінюється площа</div>
+<div class="tabs" id="tabs"></div>
+</div></header>
+<main><div class="wrap">
+<div class="card">
+ <div class="card-h"><span id="ttl"></span><span class="cn" id="tag"></span></div>
+ <div class="card-b">
+  <div class="leg" id="leg"></div>
+  <canvas id="cv"></canvas>
+  <div class="hint" id="cap"></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="res" id="res"></div>
+ </div>
+</div>
+<div class="card"><div class="card-h"><span>Означення та властивості</span></div><div class="card-b info" id="info"></div><div class="card-b" id="moreWrap" style="padding-top:0"></div></div>
+
+<section class="card" id="practice">
+ <div class="card-h"><span>Тренувальні вправи</span><span class="cn" id="pcn">5 завдань · нові числа щоразу</span></div>
+ <div class="card-b">
+  <div class="hint">
+   <b>Рівень складності</b>
+   <div class="row" id="levelPicker" style="margin-top:8px">
+    <button class="nb pri" data-level="basic" type="button">Базовий</button>
+    <button class="nb" data-level="medium" type="button">Середній</button>
+    <button class="nb" data-level="challenge" type="button">Трохи подумати</button>
+    <button class="nb" data-level="nmt" type="button">Тест НМТ</button>
+   </div>
+   <div id="levelDesc" style="font-size:14px;color:var(--mut);margin-top:6px"></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span id="saved" style="font-size:13px;color:var(--mut)">Прогрес зберігається в цьому браузері</span><button class="nb" id="clearP" type="button">Скинути прогрес</button></div>
+  <div class="bar"><div class="prog"><div id="exProg"></div></div><div id="exCount" style="font-size:15px"></div></div>
+  <div id="exBody">
+   <div class="q" id="exTopic"></div>
+   <div class="st" id="exQ"></div>
+   <canvas id="exFig" hidden></canvas>
+   <div class="row" id="exInRow"><label for="exAns">Відповідь:</label><input class="ans" id="exAns" type="text" inputmode="text" autocomplete="off" placeholder="число або дріб, напр. 9/2"><span id="exUnit"></span></div>
+   <div class="btns" id="exChoices" hidden></div>
+   <div class="row" style="margin-top:12px"><button class="nb pri" id="exCheck" type="button">Перевірити</button><button class="nb" id="exHint" type="button">Підказка</button><button class="nb pri" id="exSkip" type="button" hidden>Показати розв’язання й перейти далі</button></div>
+   <div class="fb" id="exFb" aria-live="polite"></div>
+   <div class="hint" id="exHintBox" hidden></div>
+   <div class="nav"><button class="nb" id="exRestart" type="button">Нові завдання</button><button class="nb pri" id="exNext" type="button" disabled>Наступне →</button></div>
+  </div>
+  <div class="done" id="exDone" hidden><h2>Усі вправи виконано!</h2><div class="big" id="exScore"></div><div class="sub">правильно з першої спроби</div><div id="exReview"></div><div class="share" id="exShare"></div><p>Можна обрати інший рівень або отримати новий набір завдань.</p><button class="nb pri" id="exAgain" type="button">Новий набір</button></div>
+ </div>
+</section>
+<section class="card"><details class="teach" id="teacherBox"><summary>Для вчителя: зведення результатів класу</summary><div class="card-b tcls">
+ <p>Учні надсилають вам повідомлення з кнопки «Скопіювати результат для вчителя». Вставте сюди одне або кілька отриманих повідомлень (кожен код починається з <b>INT1:</b>) і натисніть «Додати до таблиці». Результати накопичуються в цьому браузері: нові додаються до попередніх, однакові не дублюються. Ім’я береться з першого рядка повідомлення, тож його можна виправити вручну перед вставкою.</p>
+ <textarea id="tIn" rows="6" placeholder="Вставте повідомлення учнів тут…"></textarea>
+ <div class="row"><button class="nb pri" id="tBuild" type="button">Додати до таблиці</button><button class="nb" id="tCsv" type="button" disabled>Завантажити таблицю (CSV для Excel)</button><button class="nb" id="tClr" type="button">Очистити таблицю</button></div>
+ <div class="row" style="gap:10px;margin:8px 0"><label for="tView">Показувати:</label><select id="tView"><option value="flat">усі разом</option><option value="level">за рівнями</option><option value="class">за класами</option><option value="student">за учнями</option></select><select id="tFLv"><option value="">Усі рівні</option><option value="basic">Базовий</option><option value="medium">Середній</option><option value="challenge">Трохи подумати</option><option value="nmt">Тест НМТ</option></select><select id="tFCl"><option value="">Усі класи</option></select></div><div class="sm" id="tMsg" style="font-size:13px;color:var(--mut);margin:6px 0"></div><div id="tOut"></div></div></details></section>
+</div></main>
+
+<script>
+const $=id=>document.getElementById(id),PI=Math.PI,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const MONO='ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
+const INK='#1e293b',BL='#3b5998',ST='#4f6d9a',GR='#1b7a3a',RD='#b3261e';
+const L=String.raw;
+const fmt=(v,d=2)=>{const n=Math.abs(v)<5e-9?0:+v.toFixed(d);return String(n).replace('.',',').replace('-','−')};
+const snap=(v,s)=>+(Math.round(v/s)*s).toFixed(6);
+
+/* ================= Верстка формул (міні-LaTeX без бібліотек) ================= */
+const SQSVG='<svg viewBox="0 0 12 30" preserveAspectRatio="none"><path d="M0.6 19 L3.2 16 L6.6 28.6 L11.4 0.9 L12 0.9" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+const SYM={pi:'π',alpha:'α',beta:'β',lambda:'λ',Delta:'Δ',infty:'∞',dots:'…',ldots:'…'};
+const RELS={le:'≤',ge:'≥',ne:'≠',approx:'≈',Rightarrow:'⇒',to:'→',in:'∈'};
+const BINS={cdot:'·',times:'×',pm:'±'};
+const FNS=['sin','cos','tg','ctg','ln','log','max','min'];
+function M(src){src=String(src).replace(/(^|[^\d.,])1\\cdot\s*/g,'$1').replace(/\\cdot\s*1(?![\d.,^_\\{a-zA-Z(])/g,'');
+ let i=0;const n=src.length;
+ const skip=()=>{while(i<n&&src[i]===' ')i++};
+ function group(){skip();if(src[i]==='{'){i++;const r=seq(true);if(src[i]==='}')i++;return r.h}return unit('').h}
+ function scripts(){let up=null,dn=null;for(;;){skip();if(src[i]==='^'){i++;up=group()}else if(src[i]==='_'){i++;dn=group()}else break}return[up,dn]}
+ function unit(prev){
+  const c=src[i];
+  if(c==='\\'){
+   const m=/^[a-zA-Z]+/.exec(src.slice(i+1));const name=m?m[0]:src[i+1];i+=1+name.length;
+   if(name==='frac'){const a=group(),b=group();return{h:`<span class="fr"><span class="nu">${a}</span><span class="de">${b}</span></span>`,t:'val'}}
+   if(name==='sqrt'){const a=group();return{h:`<span class="sq">${SQSVG}<span class="rr">${a}</span></span>`,t:'val'}}
+   if(name==='int'){let lo='',hi='';for(;;){skip();if(src[i]==='_'){i++;lo=group()}else if(src[i]==='^'){i++;hi=group()}else break}return{h:`<span class="ii"><span class="s">∫</span><span class="l"><span>${hi}</span><span>${lo}</span></span></span>`,t:'op'}}
+   if(name==='evalat'){const lo=group(),hi=group();return{h:`<span class="ev"><span class="vb"></span><span class="l"><span>${hi}</span><span>${lo}</span></span></span>`,t:'close'}}
+   if(name==='left'||name==='right'){const b=src[i++];return{h:b==='.'?'':`<span class="br">${b}</span>`,t:name==='left'?'open':'close'}}
+   if(name==='text'){skip();i++;const e=src.indexOf('}',i),tx=src.slice(i,e);i=e+1;return{h:`<span class="tt">${tx}</span>`,t:'val'}}
+   if(name==='sum')return{h:'<span class="sum">Σ</span>',t:'op'};
+   if(BINS[name]){const b=prev==='val'||prev==='close';return{h:b?`<span class="bo">${BINS[name]}</span>`:BINS[name],t:'op'}}
+   if(RELS[name])return{h:`<span class="mr">${RELS[name]}</span>`,t:'rel'};
+   if(FNS.includes(name))return{h:`<span class="fn">${name}</span><span class="th"></span>`,t:'op'};
+   if(SYM[name])return{h:SYM[name],t:'val'};
+   if(name===','||name==='!')return{h:name===','?'<span class="th"></span>':'',t:null};
+   if(name===';')return{h:'<span class="ms"></span>',t:null};
+   if(name===' ')return{h:'<span class="ms"></span>',t:null};
+   if(name==='quad')return{h:'<span class="qd"></span>',t:null};
+   return{h:name,t:'val'}}
+  i++;
+  if(/[A-Za-z]/.test(c))return{h:`<i>${c}</i>`,t:'val'};
+  if(c==='+'||c==='-'||c==='−'){const b=prev==='val'||prev==='close',ch=c==='-'?'−':c;return{h:b?`<span class="bo">${ch}</span>`:ch,t:'op'}}
+  if(c==='='||c==='<'||c==='>')return{h:`<span class="mr">${c==='<'?'&lt;':c==='>'?'&gt;':c}</span>`,t:'rel'};
+  if(c==='('||c==='[')return{h:c,t:'open'};
+  if(c===')'||c===']')return{h:c,t:'close'};
+  if(c===','){const d=/\d/.test(src[i-2]||'')&&/\d/.test(src[i]||'');return d?{h:',',t:'val'}:{h:',<span class="th"></span>',t:'op'}}
+  if(c==='{'){const r=seq(true);if(src[i]==='}')i++;return{h:r.h,t:'val'}}
+  if(c==="'")return{h:'′',t:'val'};
+  return{h:c,t:'val'}}
+ function seq(inG){let h='',prev='';
+  while(i<n){const c=src[i];
+   if(c===' '){i++;continue}
+   if(c==='}'){if(inG)break;i++;continue}
+   const u=unit(prev),[up,dn]=scripts();let s=u.h;
+   if(up!==null&&dn!==null)s+=`<span class="ud"><span>${up}</span><span>${dn}</span></span>`;
+   else if(up!==null)s+=`<sup>${up}</sup>`;else if(dn!==null)s+=`<sub>${dn}</sub>`;
+   h+=s;if(u.t!==null)prev=u.t}
+  return{h,t:prev}}
+ return `<span class="m">${seq(false).h}</span>`}
+const T=s=>String(s).replace(/(?:(^|[^\p{L}’'])([\p{L}’']{1,4}) +)?\$([^$]*)\$/gu,(_,p,w,t)=>w?(p||'')+'<span class="nw">'+w+' '+M(t)+'</span>':M(t));
+
+/* ================= Точні раціональні числа ================= */
+const bg=BigInt;
+function gB(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a}
+class Q{constructor(n,d=1n){n=bg(n);d=bg(d);if(d<0n){n=-n;d=-d}const g=gB(n,d)||1n;this.n=n/g;this.d=d/g}
+ add(o){return new Q(this.n*o.d+o.n*this.d,this.d*o.d)}sub(o){return new Q(this.n*o.d-o.n*this.d,this.d*o.d)}mul(o){return new Q(this.n*o.n,this.d*o.d)}neg(){return new Q(-this.n,this.d)}abs(){return this.n<0n?this.neg():this}
+ get isInt(){return this.d===1n}num(){return Number(this.n)/Number(this.d)}}
+const qf=v=>{const s=(+v).toFixed(4),neg=s[0]==='-',[a,b]=s.replace('-','').split('.');return new Q((neg?-1n:1n)*bg(a+b),10n**4n)};
+const texU=(n,d)=>d===1n?String(n):(n<0n?'-':'')+'\\frac{'+(n<0n?-n:n)+'}{'+d+'}';
+const texQ=q=>texU(q.n,q.d);
+const texP=q=>q.n<0n?'\\left('+texQ(q)+'\\right)':texQ(q);
+function decTex(q){if(q.d===1n)return'';let d=q.d;while(d%2n===0n)d/=2n;while(d%5n===0n)d/=5n;const v=q.num(),ex=d===1n,s=(ex?String(+v.toFixed(6)):v.toFixed(2)).replace('.',',');return(ex?'=':'\\approx ')+s}
+function chainSub(A,B){const R=A.sub(B),t=[texQ(A)+'-'+texP(B)];
+ if(!(A.isInt&&B.isInt)){
+  if(A.d!==B.d){const D=A.d*B.d/gB(A.d,B.d),a2=A.n*(D/A.d),b2=B.n*(D/B.d);t.push(texU(a2,D)+'-'+(b2<0n?'\\left('+texU(b2,D)+'\\right)':texU(b2,D)));t.push(texU(a2-b2,D))}
+  else t.push(texU(A.n-B.n,A.d))}
+ const fin=texQ(R);if(t[t.length-1]!==fin)t.push(fin);return t.join('=')+decTex(R)}
+function sumTex(LD){let R=new Q(0);for(const q of LD)R=R.add(q);
+ const t=[LD.map((q,i)=>i?'+'+texP(q):texQ(q)).join('')];
+ if(!LD.every(q=>q.isInt)){let D=1n;for(const q of LD)D=D*q.d/gB(D,q.d);
+  const part=(q,i)=>{const s=texU(q.n*(D/q.d),D);return(i?'+':'')+(i&&q.n<0n?'\\left('+s+'\\right)':s)};
+  if(LD.some(q=>q.d!==D))t.push(LD.map(part).join(''));
+  const comb=texU(LD.reduce((s,q)=>s+q.n*(D/q.d),0n),D);if(t[t.length-1]!==comb)t.push(comb)}
+ const fin=texQ(R);if(t[t.length-1]!==fin)t.push(fin);return t.join('=')+decTex(R)}
+/* многочлен з раціональними коефіцієнтами: f, первісна F (числово і точно) */
+const mkP=(...c)=>{const C=c.map(v=>Array.isArray(v)?new Q(v[0],v[1]):new Q(v)),I=[new Q(0),...C.map((q,k)=>q.mul(new Q(1,k+1)))];
+ const ev=(A,x)=>{let r=0;for(let k=A.length-1;k>=0;k--)r=r*x+A[k].num();return r},evq=(A,x)=>{let r=new Q(0);for(let k=A.length-1;k>=0;k--)r=r.mul(x).add(A[k]);return r};
+ return{co:c,f:x=>ev(C,x),F:x=>ev(I,x),Fq:x=>evq(I,x)}};
+
+/* ================= Полотно ================= */
+const cv=$('cv'),g=cv.getContext('2d');
+let W=800,H=450,dpr=1,view={x0:0,x1:1,y0:0,y1:1};
+const PADL=42,PADR=30,PADT=30,PADB=38;
+const X=x=>PADL+(x-view.x0)/(view.x1-view.x0)*(W-PADL-PADR);
+const Y=y=>H-PADB-(y-view.y0)/(view.y1-view.y0)*(H-PADT-PADB);
+const iX=px=>view.x0+(px-PADL)/(W-PADL-PADR)*(view.x1-view.x0);
+const setView=(a,b,c,d)=>{view={x0:a,x1:b,y0:c,y1:d}};
+function size(){}
+function fitCanvas(){const par=cv.parentElement,cs=getComputedStyle(par),avail=Math.max(280,Math.floor(par.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))),dx=view.x1-view.x0,dy=view.y1-view.y0,sc2=Math.min((avail-PADL-PADR)/dx,540/dy),nW=Math.round(PADL+PADR+sc2*dx),nH=Math.round(PADT+PADB+sc2*dy);dpr=window.devicePixelRatio||1;
+ if(nW!==W||nH!==H||cv.width!==Math.round(nW*dpr)){W=nW;H=nH;cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}}
+function niceStep(r){const raw=r/8,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+const nextNice=st=>{const p=Math.pow(10,Math.floor(Math.log10(st))),m=Math.round(st/p);return(m===1?2:m===2?5:10)*p};
+const SERIF='"Times New Roman","Liberation Serif",serif';
+function grid(){
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ const dx=view.x1-view.x0,dy=view.y1-view.y0,sp=(W-PADL-PADR)/dx,L0=PADL,R0=W-PADR,T0=PADT,B0=H-PADB;
+ let st=niceStep(Math.max(dx,dy));while(sp*st<34)st=nextNice(st);
+ const ax=view.x0<=0&&view.x1>=0?X(0):L0,ay=view.y0<=0&&view.y1>=0?Y(0):B0,fs=W<430?14:17;
+ g.lineWidth=1;g.strokeStyle='#e4e8ef';g.setLineDash([]);
+ const sx=view.pi?Math.PI/2:st,kx0=Math.ceil(view.x0/sx-1e-9),kx1=Math.floor(view.x1/sx+1e-9),ky0=Math.ceil(view.y0/st-1e-9),ky1=Math.floor(view.y1/st+1e-9);
+ g.beginPath();for(let k=kx0;k<=kx1;k++){const px=Math.round(X(k*sx))+.5;g.moveTo(px,T0);g.lineTo(px,B0)}for(let k=ky0;k<=ky1;k++){const py=Math.round(Y(k*st))+.5;g.moveTo(L0,py);g.lineTo(R0,py)}g.stroke();
+ /* осі зі стрілками */
+ g.strokeStyle=INK;g.fillStyle=INK;g.lineWidth=2;g.lineCap='butt';
+ g.beginPath();g.moveTo(L0,ay);g.lineTo(R0+10,ay);g.moveTo(ax,B0);g.lineTo(ax,T0-10);g.stroke();
+ g.beginPath();g.moveTo(R0+20,ay);g.lineTo(R0+8,ay-5.5);g.lineTo(R0+8,ay+5.5);g.closePath();g.fill();
+ g.beginPath();g.moveTo(ax,T0-20);g.lineTo(ax-5.5,T0-8);g.lineTo(ax+5.5,T0-8);g.closePath();g.fill();
+ /* засічки та числа */
+ g.lineWidth=1.6;g.font=fs+'px '+SERIF;
+ g.textAlign='center';
+ const piL=k=>{const a=Math.abs(k),sg=k<0?'−':'';return sg+(a%2===0?(a/2===1?'π':(a/2)+'π'):(a===1?'π/2':a+'π/2'))},ht=(t,x,y)=>{g.save();g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(t,x,y);g.restore();g.fillText(t,x,y)};
+ for(let k=kx0;k<=kx1;k++){if(!k)continue;const px=X(k*sx);g.beginPath();g.moveTo(px,ay-4);g.lineTo(px,ay+4);g.stroke();ht(view.pi?piL(k):fmt(k*sx),px,ay+fs+9)}
+ g.textAlign='right';
+ for(let k=ky0;k<=ky1;k++){if(!k)continue;const py=Y(k*st);g.beginPath();g.moveTo(ax-4,py);g.lineTo(ax+4,py);g.stroke();ht(fmt(k*st),ax-9,py+fs*.33)}
+ if(kx0<=0&&kx1>=0&&ky0<=0&&ky1>=0)g.fillText('0',ax-9,ay+fs+9);
+ g.font='22px '+SERIF;g.textAlign='right';g.fillText('x',W-6,ay-12);g.textAlign='left';g.fillText('y',ax+12,T0-2);
+}
+const clipOn=()=>{g.save();g.beginPath();g.rect(PADL,PADT,W-PADL-PADR,H-PADT-PADB);g.clip()};
+function plot(f,x0,x1,col,w,dash){const n=500;g.beginPath();let pen=false;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(!isFinite(y)||Math.abs(y)>1e4){pen=false;continue}const px=X(x),py=Y(y);if(pen)g.lineTo(px,py);else{g.moveTo(px,py);pen=true}}g.strokeStyle=col;g.lineWidth=dash?w:w*1.3;g.lineJoin='round';g.lineCap='round';g.setLineDash(dash||[]);g.stroke();g.setLineDash([]);g.lineCap='butt'}
+function fillSigned(f,a,b,pc,nc,mp){mp=mp||(x=>x);const n=Math.max(60,Math.ceil(Math.abs(b-a)/(view.x1-view.x0)*600)),P=new Path2D(),N=new Path2D();
+ const poly=(path,pts)=>{pts.forEach((p,i)=>{const px=X(mp(p[0])),py=Y(p[1]);i?path.lineTo(px,py):path.moveTo(px,py)});path.closePath()};
+ let x0=a,y0=f(a);
+ for(let i=1;i<=n;i++){const x1=a+(b-a)*i/n,y1=f(x1);
+  if(y0>=0&&y1>=0)poly(P,[[x0,0],[x0,y0],[x1,y1],[x1,0]]);
+  else if(y0<=0&&y1<=0)poly(N,[[x0,0],[x0,y0],[x1,y1],[x1,0]]);
+  else{const xr=x0+(x1-x0)*(y0/(y0-y1));if(y0>0){poly(P,[[x0,0],[x0,y0],[xr,0]]);poly(N,[[xr,0],[x1,y1],[x1,0]])}else{poly(N,[[x0,0],[x0,y0],[xr,0]]);poly(P,[[xr,0],[x1,y1],[x1,0]])}}
+  x0=x1;y0=y1}
+ g.fillStyle=pc;g.fill(P);g.fillStyle=nc;g.fill(N)}
+function fillBetween(f1,f2,a,b,col){const n=Math.max(60,Math.ceil((b-a)/(view.x1-view.x0)*700)),P=new Path2D();
+ for(let i=0;i<n;i++){const x0=a+(b-a)*i/n,x1=a+(b-a)*(i+1)/n;P.moveTo(X(x0),Y(f1(x0)));P.lineTo(X(x1),Y(f1(x1)));P.lineTo(X(x1),Y(f2(x1)));P.lineTo(X(x0),Y(f2(x0)));P.closePath()}
+ g.fillStyle=col;g.fill(P)}
+function vline(x,col,dash,y1){const px=X(x);g.beginPath();g.moveTo(px,Y(0));g.lineTo(px,y1===undefined?PADT:Y(y1));g.strokeStyle=col;g.lineWidth=1.6;g.setLineDash(dash||[5,4]);g.stroke();g.setLineDash([])}
+function dot(x,y,col,r){g.beginPath();g.arc(X(x),Y(y),r||5,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()}
+function ptext(t,px,py,col,al,sz){g.font='700 '+(sz||17)+'px "Times New Roman",serif';g.textAlign=al||'center';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,px,py);g.fillStyle=col||INK;g.fillText(t,px,py)}
+let LG=[];const legend=items=>{LG=items};
+function drawHandle(h){const px=X(h.x);if(px<PADL-1||px>W-PADR+1)return;const c=h.col||RD,ya=Math.min(H-PADB,Math.max(PADT+24,Y(0)));g.beginPath();g.moveTo(px,PADT+16);g.lineTo(px-9,PADT+1);g.lineTo(px+9,PADT+1);g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.stroke();
+ g.beginPath();g.arc(px,ya,4.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();ptext(h.lab,px,ya-9,c,'center',19)}
+function rangeY(f,x0,x1){let mn=0,mx=0;for(let i=0;i<=240;i++){const y=f(x0+(x1-x0)*i/240);if(isFinite(y)){mn=Math.min(mn,y);mx=Math.max(mx,y)}}return[mn,mx]}
+
+/* ================= Контролі ================= */
+const sel=(k,l,o)=>`<label class="rl"><span>${T(l)}</span><select data-k="${k}">${o.map((t,i)=>Array.isArray(t)?`<option value="${t[0]}">${t[1]}</option>`:`<option value="${i}">${t}</option>`).join('')}</select></label>`;
+const rng=(k,l,mn,mx,st,show)=>`<label class="rl" ${show?`data-showif="${show}"`:''}><span>${T(l)}: <b data-o="${k}"></b></span><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}"></label>`;
+const chk=(k,l)=>`<label class="rl ck"><span><input type="checkbox" data-k="${k}"> ${T(l)}</span></label>`;
+const btn=(act,t,isk,isv)=>`<button type="button" class="nb" data-act="${act}" ${isk?`data-isk="${isk}" data-isv="${isv}"`:''}>${t}</button>`;
+
+/* ================= Дані ================= */
+const POS=[
+ {np:'x²/6 + 1',n:L`\frac{x^2}{6}+1`,Ft:L`\frac{x^3}{18}+x`,p:mkP(1,0,[1,6])},
+ {np:'5 − x',n:L`5-x`,Ft:L`5x-\frac{x^2}{2}`,p:mkP(5,-1)},
+ {np:'x³/36 + 1',n:L`\frac{x^3}{36}+1`,Ft:L`\frac{x^4}{144}+x`,p:mkP(1,0,0,[1,36])},
+ {np:'(x − 3)²/3 + 1',n:L`\frac{(x-3)^2}{3}+1`,Ft:L`\frac{x^3}{9}-x^2+4x`,p:mkP(4,-2,[1,3])},
+ {np:'x²/12 + x/4 + 1',n:L`\frac{x^2}{12}+\frac{x}{4}+1`,Ft:L`\frac{x^3}{36}+\frac{x^2}{8}+x`,p:mkP(1,[1,4],[1,12])}
+];
+const PAIRS=[
+ {np:'y = x + 2 та y = x²',ft:L`x+2`,gt:L`x^2`,pf:mkP(2,1),pg:mkP(0,0,1),roots:[-1,2],view:[-2.6,3.6,-1.5,6.5],rng:[-2,3],step:.05,
+  eq:L`x+2=x^2\Rightarrow x^2-x-2=0\Rightarrow x_1=-1,\ x_2=2`,dt:L`(x+2)-x^2`,Ht:L`\frac{x^2}{2}+2x-\frac{x^3}{3}`},
+ {np:'y = 4 − x² та y = x² − 2x',ft:L`4-x^2`,gt:L`x^2-2x`,pf:mkP(4,0,-1),pg:mkP(0,-2,1),roots:[-1,2],view:[-2.1,3.1,-3.2,7],rng:[-1.5,2.5],step:.05,
+  eq:L`4-x^2=x^2-2x\Rightarrow 2x^2-2x-4=0\Rightarrow x_1=-1,\ x_2=2`,dt:L`(4-x^2)-(x^2-2x)=-2x^2+2x+4`,Ht:L`-\frac{2x^3}{3}+x^2+4x`},
+ {np:'y = 4x − x² та y = x',ft:L`4x-x^2`,gt:L`x`,pf:mkP(0,4,-1),pg:mkP(0,1),roots:[0,3],view:[-.6,4.6,-2.2,5],rng:[0,4],step:.05,
+  eq:L`4x-x^2=x\Rightarrow 3x-x^2=0\Rightarrow x(3-x)=0\Rightarrow x_1=0,\ x_2=3`,dt:L`(4x-x^2)-x=3x-x^2`,Ht:L`\frac{3x^2}{2}-\frac{x^3}{3}`},
+ {np:'y = x³ та y = x',ft:L`x^3`,gt:L`x`,pf:mkP(0,0,0,1),pg:mkP(0,1),roots:[-1,0,1],view:[-1.8,1.8,-2.4,2.4],rng:[-1.5,1.5],step:.05,
+  eq:L`x^3=x\Rightarrow x(x^2-1)=0\Rightarrow x_1=-1,\ x_2=0,\ x_3=1`,dt:L`x^3-x`,Ht:L`\frac{x^4}{4}-\frac{x^2}{2}`}
+];
+PAIRS.forEach(P=>{P.f=P.pf.f;P.g=P.pg.f;P.Hq=x=>P.pf.Fq(x).sub(P.pg.Fq(x))});
+const SPL=[
+ {np:'y = x² − 4',n:L`x^2-4`,Ft:L`\frac{x^3}{3}-4x`,p:mkP(-4,0,1),roots:[-2,2],dom:[-3,3],def:[-3,0,2,3]},
+ {np:'y = x³ − 4x',n:L`x^3-4x`,Ft:L`\frac{x^4}{4}-2x^2`,p:mkP(0,-4,0,1),roots:[-2,0,2],dom:[-2.5,2.5],def:[-2.5,-1,1,2.5]},
+ {np:'y = x² − 4x + 3',n:L`x^2-4x+3`,Ft:L`\frac{x^3}{3}-2x^2+3x`,p:mkP(3,-4,1),roots:[1,3],dom:[0,4],def:[0,2,3,4]}
+];
+const PAR=[
+ {np:'y = x²',n:L`x^2`,Ft:L`\frac{x^3}{3}`,p:mkP(0,0,1)},{np:'y = x⁴ − 2x²',n:L`x^4-2x^2`,Ft:L`\frac{x^5}{5}-\frac{2x^3}{3}`,p:mkP(0,0,-2,0,1)},{np:'y = 4 − x²',n:L`4-x^2`,Ft:L`4x-\frac{x^3}{3}`,p:mkP(4,0,-1)},
+ {np:'y = x³',n:L`x^3`,Ft:L`\frac{x^4}{4}`,p:mkP(0,0,0,1)},{np:'y = x³ − 3x',n:L`x^3-3x`,Ft:L`\frac{x^4}{4}-\frac{3x^2}{2}`,p:mkP(0,-3,0,1)},{np:'y = x',n:L`x`,Ft:L`\frac{x^2}{2}`,p:mkP(0,1)},
+ {np:'y = x² + x',n:L`x^2+x`,Ft:L`\frac{x^3}{3}+\frac{x^2}{2}`,p:mkP(0,1,1)},{np:'y = x³ + x² + 1',n:L`x^3+x^2+1`,Ft:L`\frac{x^4}{4}+\frac{x^3}{3}+x`,p:mkP(1,0,1,1)}
+];
+/* ---------- власна функція (многочлен) для вкладки парності ---------- */
+function parsePoly(str){const s=String(str).replace(/\s+/g,'').replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5').replace(/,/g,'.').replace(/\*/g,'').toLowerCase();
+ if(!s||s.length>60)return null;const terms=s.match(/[+-]?[^+-]+/g);if(!terms||terms.join('')!==s)return null;
+ const C=[];for(let i=0;i<=7;i++)C.push(Qi(0));
+ for(const t of terms){const m=/^([+-]?)(\d+(?:\.\d+)?)?(?:\/(\d+))?(x(?:\^(\d))?)?(?:\/(\d+))?$/.exec(t);if(!m)return null;
+  if(m[2]===undefined&&m[4]===undefined)return null;
+  let q=m[2]!==undefined?qf(+m[2]):Qi(1);if(m[3]){if(+m[3]===0)return null;q=q.mul(Qi(1,+m[3]))}if(m[6]){if(+m[6]===0)return null;q=q.mul(Qi(1,+m[6]))}
+  if(m[1]==='-')q=q.neg();const p=m[4]?(m[5]!==undefined?+m[5]:1):0;if(p>7)return null;C[p]=C[p].add(q)}
+ while(C.length>1&&C[C.length-1].n===0n)C.pop();if(C.length===1&&C[0].n===0n)return null;return C}
+const polyTex=(C,sh)=>{let o='';for(let k=C.length-1;k>=0;k--){const q=C[k];if(q.n===0n)continue;const p=k+(sh||0),a=q.abs(),one=a.n===1n&&a.d===1n,cf=one&&p>0?'':texQ(a);o+=(q.n<0n?'-':o?'+':'')+cf+(p===0?(one?'':''):p===1?'x':`x^{${p}}`);if(p===0&&one&&cf==='')o+='1'}return o||'0'};
+const _cp={};
+function customP(str){if(_cp[str]!==undefined)return _cp[str];const C=parsePoly(str);let r=null;if(C){const I=C.map((q,k)=>q.mul(Qi(1,k+1)));r={np:'y = '+str,n:polyTex(C,0),Ft:polyTex(I,1),p:mkP(...C.map(q=>[Number(q.n),Number(q.d)]))}}_cp[str]=r;return r}
+
+const PARG=[[0,1,2],[3,4,5],[6,7],[]],PGN=['Парні','Непарні','Ні парні, ні непарні','Своя функція'];
+function parityOf(f){let ev=true,od=true;for(const x of[.3,.9,1.7,2.6]){if(Math.abs(f(x)-f(-x))>1e-9)ev=false;if(Math.abs(f(x)+f(-x))>1e-9)od=false}return ev?'even':od?'odd':'none'}
+
+/* ---------- спільна логіка меж a, b ---------- */
+const AB={
+ norm(k){const s=this.st,lo=this.lo||0,hi=this.hi||6;if(k==='a')s.a=cl(s.a,lo,s.b-.1);else if(k==='b')s.b=cl(s.b,s.a+.1,hi);s.a=+s.a.toFixed(2);s.b=+s.b.toFixed(2)},
+ handles(){const s=this.st;return[{x:s.a,lab:'a',set:v=>{s.a=snap(v,.1);this.norm('a')}},{x:s.b,lab:'b',set:v=>{s.b=snap(v,.1);this.norm('b')}}]}
+};
+function posYm(){const p=POS[this.st.fi].p;let m=0;for(let i=0;i<=120;i++)m=Math.max(m,p.f(5*i/120));return m}
+const SC=[];
+
+/* ===== Вкладка 1: криволінійна трапеція ===== */
+SC[0]=Object.assign({
+ title:'Криволінійна трапеція',tag:M(L`S=\int_{a}^{b}f(x)\,dx`),lo:0,hi:5,
+ st:{fi:0,a:1,b:4,rect:false,n:8},
+ prep(){const m=posYm.call(this);setView(-.6,5.6,-.15*m,1.2*m)},
+ ctl(){return sel('fi',L`Функція $f(x)\ge 0$ на $[0;\,5]$`,POS.map(p=>'y = '+p.np))+rng('a',L`$a$ — ліва межа`,0,5,.1)+rng('b',L`$b$ — права межа`,0,5,.1)},
+ chg(){},
+ draw(){const s=this.st,p=POS[s.fi],f=p.p.f;
+  fillSigned(f,s.a,s.b,'rgba(79,109,154,.40)','rgba(79,109,154,.40)');
+  plot(f,0,5,BL,3);
+  for(const x of[s.a,s.b]){vline(x,RD,[5,4],f(x));dot(x,f(x),RD,5)}
+  legend([[L`$y=f(x)=${p.n}$`,BL]])},
+ cap(){const s=this.st,f=POS[s.fi].p.f;return L`<b>Криволінійна трапеція</b> — фігура під графіком $f$ на відрізку $[a;\,b]$. Зараз $a=${fmt(s.a)}$, $b=${fmt(s.b)}$, ширина основи $b-a=${fmt(s.b-s.a)}$. Потягніть <b style="color:var(--bad)">червоні маркери</b> (або повзунки): якщо збільшити $b$, до фігури додається смужка висотою $f(b)=${fmt(f(s.b))}$; якщо збільшити $a$ — зліва зникає смужка висотою $f(a)=${fmt(f(s.a))}$.`},
+ res(){const s=this.st,p=POS[s.fi],Fb=p.p.Fq(qf(s.b)),Fa=p.p.Fq(qf(s.a)),S=Fb.sub(Fa),lo=fmt(s.a),hi=fmt(s.b);
+  let h=L`<div class="ln">$f(x)=${p.n}$</div>`+nlF(p.p.co,s.a,s.b,L`\left(${p.n}\right)`,'S=',1)+L`
+<div class="big">$S=${texQ(S)}${decTex(S)}$ кв. од.</div>`;
+  return h}
+},AB);
+
+/* ===== Вкладка 2: від'ємна функція ===== */
+SC[1]=Object.assign({
+ title:'Від’ємна функція',tag:M(L`S=-\int_{a}^{b}f(x)\,dx`),lo:0,hi:5,
+ st:{fi:0,a:1,b:4,t:0,dir:0},
+ prep(){const m=posYm.call(this);setView(-.6,5.6,-1.15*m,1.15*m)},
+ ctl(){return sel('fi',L`Функція $f(x)\le 0$ на $[0;\,5]$`,POS.map(p=>'y = −('+p.np+')'))+rng('a','$a$',0,5,.1)+rng('b','$b$',0,5,.1)+rng('t','Відзеркалення відносно осі $Ox$',0,1,.01)+`<div class="row">${btn('play','▶ Відзеркалити відносно Ox')}</div>`},
+ chg(k){if(k==='t')this.st.dir=0},
+ act(a){const s=this.st;if(a==='play')s.dir=s.t>=.99?-1:1},
+ tick(dt){const s=this.st;if(s.dir){s.t=cl(s.t+s.dir*dt/2.4,0,1);if(s.t<=0||s.t>=1)s.dir=0}},
+ anim(){return !!this.st.dir},
+ draw(){const s=this.st,p=POS[s.fi].p,c=-Math.cos(PI*s.t),h=x=>c*p.f(x),col=s.t>.5?BL:RD;
+  fillSigned(h,s.a,s.b,'rgba(79,109,154,.40)','rgba(179,38,30,.35)');
+  if(s.t>.02)plot(x=>-p.f(x),0,5,'#94a3b8',2,[6,5]);
+  plot(h,0,5,col,3);
+  for(const x of[s.a,s.b]){vline(x,INK,[5,4],h(x));dot(x,h(x),col,5)}
+  legend([[s.t<.02?L`$y=f(x)\le 0$`:s.t>.98?L`$y=-f(x)\ge 0$ (відзеркалення відносно $Ox$)`:'відзеркалення відносно осі $Ox$…',col]]);
+  if(s.t>.02&&s.t<.98)ptext('f(x) (початковий графік)',X(4.2),Y(-p.f(4.2))+22,'#64748b','center',14)},
+ cap(){const s=this.st,A=L`\int_{a}^{b}`;
+  if(s.t<.02)return L`<b>Дано $f(x)\le 0$ на $[a;\,b]$.</b> Графік лежить під віссю $Ox$, тому $${A}f(x)\,dx<0$ — інтеграл від’ємний, а площа не може бути від’ємною. Як знайти площу? Відзеркалимо графік відносно осі $Ox$: натисніть «Відзеркалити» або тягніть повзунок.`;
+  if(s.t>.98)return L`<b>Відзеркалили: $-f(x)\ge 0$.</b> Фігура над віссю має ту саму форму та розміри, що й початкова під віссю, тож їхні <b>площі рівні</b>. Для верхньої фігури $S=${A}\left(-f(x)\right)dx=-${A}f(x)\,dx$. Отже, інтеграл від’ємної функції дорівнює площі зі знаком мінус: $${A}f(x)\,dx=-S$.`;
+  return 'Фігура «перевертається» через вісь $Ox$: усі висоти змінюють знак, а ширини й розміри не змінюються. У момент $t=0{,}5$ фігура зливається з віссю, а далі з’являється над нею.'},
+ res(){const s=this.st,p=POS[s.fi],Fb=p.p.Fq(qf(s.b)),Fa=p.p.Fq(qf(s.a)),S=Fb.sub(Fa),c=-Math.cos(PI*s.t),lo=fmt(s.a),hi=fmt(s.b),A=L`\int_{${lo}}^{${hi}}`;
+  let h=L`<div class="ln">$f(x)=-\left(${p.n}\right)$, тож $g(x)=-f(x)=${p.n}$</div>
+`+nlF(p.p.co,s.a,s.b,L`\left(${p.n}\right)`,'S=',1);
+  if(s.t<.02)h+=L`<div class="ln">$${A}f(x)\,dx=-${A}g(x)\,dx=-${texP(S)}${decTex(S.neg())}$, тому $S=-${A}f(x)\,dx=${texQ(S)}${decTex(S)}$</div>`;
+  if(s.t>.98)h+=L`<div class="ln">$${A}\left(-f(x)\right)dx=${texQ(S)}${decTex(S)}$ — це і є площа $S$; водночас $${A}f(x)\,dx=-${texP(S)}$.</div>`;
+  return h+L`<div class="big">$S=${texQ(S)}${decTex(S)}$ кв. од.</div>`}
+},AB);
+
+/* ===== Вкладка 3: між двома графіками ===== */
+function pairInfo(P,a,b){const inner=P.roots.filter(r=>r>a+1e-6&&r<b-1e-6),pts=[a,...inner,b],parts=[];
+ for(let i=0;i<pts.length-1;i++){const u=pts[i],v=pts[i+1],uq=i===0?qf(u):new Q(u),vq=i===pts.length-2?qf(v):new Q(v),Hu=P.Hq(uq),Hv=P.Hq(vq);parts.push({u,v,Hu,Hv,I:Hv.sub(Hu)})}
+ let S=new Q(0),I=new Q(0);for(const q of parts){S=S.add(q.I.abs());I=I.add(q.I)}
+ return{inner,parts,S,I}}
+const sgnTex=I=>I.map((q,i)=>(q.n<0n?'-':i?'+':'')+'I_'+(i+1)).join(''),sgnNum=null;
+const STEPS=['Графіки','Межі','Заливка','Перетини','Обчислення'];
+SC[2]={
+ title:'Фігура між двома графіками',tag:M(L`S=\int_{a}^{b}\left(f(x)-g(x)\right)dx`),
+ st:{pi:0,a:-1,b:2,step:0,ex:0,auto:false,tm:0},
+ E(){const s=this.st;return s.ex?4:(s.step>=4?5:s.step)},
+ P(){return PAIRS[this.st.pi]},
+ prep(){setView(...this.P().view)},
+ ctl(){const P=this.P();return sel('pi','Пара функцій',PAIRS.map(p=>p.np))+rng('a','$a$ — ліва межа',P.rng[0],P.rng[1],P.step)+rng('b','$b$ — права межа',P.rng[0],P.rng[1],P.step)+
+  `<div class="row" style="grid-column:1/-1">${STEPS.map((t,i)=>btn('step:'+i,(i+1)+'. '+t,'step',i)).join('')}</div><div class="row" style="grid-column:1/-1">${btn('prev','◀ Назад')}${btn('next','Далі ▶')}${btn('auto','▶ Показати всі кроки')}${btn('roots','a, b = крайні точки перетину')}${btn('ex','Пояснення формули','ex',1)}</div>`},
+ chg(k){if(k==='pi'){const P=this.P();this.st.a=P.roots[0];this.st.b=P.roots[P.roots.length-1];rebuild()}},
+ norm(k){const s=this.st,P=this.P(),gap=.05;if(k==='a')s.a=cl(s.a,P.rng[0],s.b-gap);if(k==='b')s.b=cl(s.b,s.a+gap,P.rng[1])},
+ act(a){const s=this.st,P=this.P();s.auto=false;
+  if(a==='ex'){s.ex=s.ex?0:1;if(s.ex&&s.step<2)s.step=2;return}
+  s.ex=0;
+  if(a.startsWith('step:'))s.step=+a.slice(5);
+  else if(a==='prev')s.step=Math.max(0,s.step-1);
+  else if(a==='next')s.step=Math.min(4,s.step+1);
+  else if(a==='roots'){s.a=P.roots[0];s.b=P.roots[P.roots.length-1]}
+  else if(a==='auto'){s.step=0;s.auto=true;s.tm=0}},
+ tick(dt){const s=this.st;if(s.auto){s.tm+=dt;if(s.tm>1.9){s.tm=0;s.step++;if(s.step>=4)s.auto=false}}},
+ anim(){return this.st.auto},
+ handles(){const s=this.st,P=this.P();if(s.step<1)return[];return[{x:s.a,lab:'a',set:v=>{s.a=snap(v,P.step);this.norm('a')}},{x:s.b,lab:'b',set:v=>{s.b=snap(v,P.step);this.norm('b')}}]},
+ draw(){const s=this.st,P=this.P(),x0=view.x0,x1=view.x1,e=this.E();
+  if(e===4){fillSigned(P.f,s.a,s.b,'rgba(59,89,152,.16)','rgba(59,89,152,.16)');fillSigned(P.g,s.a,s.b,'rgba(27,122,58,.18)','rgba(27,122,58,.18)')}
+  if(e>=2)fillBetween(P.f,P.g,s.a,s.b,'rgba(79,109,154,.40)');
+  plot(P.f,x0,x1,BL,3);plot(P.g,x0,x1,GR,3);
+  if(e>=1){vline(s.a,INK,[6,4]);vline(s.b,INK,[6,4])}
+  if(e>=3)for(const r of P.roots){if(r>=view.x0&&r<=view.x1){vline(r,RD,[2,3],P.f(r));dot(r,P.f(r),RD,6)}}
+  legend([[L`$f(x)=${P.ft}$`,BL],[L`$g(x)=${P.gt}$`,GR]])},
+ over(){const P=this.P(),s=this.st;if(this.E()>=3){P.roots.forEach((r,i)=>{if(r>=view.x0&&r<=view.x1)ptext('x'+'₁₂₃'[i]+' = '+fmt(r),X(r),Y(P.f(r))-12,RD,'center',16)})}},
+ cap(){const s=this.st,P=this.P(),inf=pairInfo(P,s.a,s.b),e=this.E(),
+  sw=inf.inner.length?L`<br><b>Увага:</b> усередині $[a;\,b]$ графіки перетинаються ($${inf.inner.map(r=>'x='+fmt(r)).join(';\\ ')}$) і міняються місцями, тому різниця $f-g$ змінює знак. Площу шукаємо частинами; там, де $f<g$ (інтеграл від’ємний), беремо його з мінусом.`:'';
+  switch(e){
+   case 0:return L`<b>Крок 1.</b> Задано два графіки: $f(x)=${P.ft}$ (синій) і $g(x)=${P.gt}$ (зелений). Потрібна площа фігури між ними.`;
+   case 1:return L`<b>Крок 2.</b> Проводимо бокові межі — прямі $x=a$ і $x=b$. Тягніть червоні маркери: $a=${fmt(s.a)}$, $b=${fmt(s.b)}$.`;
+   case 2:return L`<b>Крок 3.</b> Зафарбовуємо область: зверху й знизу її обмежують графіки, з боків — прямі $x=a$, $x=b$.${sw}`;
+   case 3:return L`<b>Крок 4. Точки перетину.</b> Розв’язуємо $f(x)=g(x)$: $${P.eq}$.${inf.inner.length?sw:' Межі $a$ та $b$ можна поставити саме в крайні точки перетину (кнопка «a, b = крайні точки перетину») — тоді фігура обмежена лише графіками.'}`;
+   case 4:return L`<b>Пояснення формули.</b> Площа фігури між графіками — це площа під верхнім графіком мінус площа під нижнім: $S=\int_{a}^{b}f(x)\,dx-\int_{a}^{b}g(x)\,dx$. Межі в обох інтегралах однакові, тому записуємо одним інтегралом: $S=\int_{a}^{b}\left(f(x)-g(x)\right)dx$.${sw}`;
+   default:return L`<b>Крок 5.</b> Підставляємо у формулу $S=\int_{a}^{b}(\text{верхня}-\text{нижня})\,dx$ й обчислюємо за формулою Ньютона–Лейбніца: спершу звичайними дробами, наприкінці — десятковим дробом.${sw}`}},
+ res(){const s=this.st,P=this.P(),inf=pairInfo(P,s.a,s.b),e=this.E();if(e<3)return '<div class="ln">Керуйте кроками кнопками нижче: 1 → 5.</div>';
+  if(e===3)return T(L`<div class="ln">$${P.eq}$</div>`);
+  const lo=fmt(s.a),hi=fmt(s.b),A=L`\int_{${lo}}^{${hi}}`,qa=qf(s.a),qb=qf(s.b);
+  if(e===4){const Ifq=P.pf.Fq(qb).sub(P.pf.Fq(qa)),Igq=P.pg.Fq(qb).sub(P.pg.Fq(qa));
+   let h=nlF(P.pf.co,s.a,s.b,L`\left(${P.ft}\right)`,'')+L`<div class="ln">(інтеграл під графіком $f$)</div>`+nlF(P.pg.co,s.a,s.b,L`\left(${P.gt}\right)`,'')+L`<div class="ln">(інтеграл під графіком $g$)</div>`;
+   if(inf.inner.length)h+='<div class="ln">Є точка перетину всередині, тому по частинах рахуємо на кроці 5.</div>';
+   else{const fTop=Ifq.sub(Igq).n>=0n,top=fTop?'f':'g',bot=fTop?'g':'f',It=fTop?Ifq:Igq,Ib=fTop?Igq:Ifq;h+=L`<div class="ln">Верхній графік: $${top}$, нижній: $${bot}$: $S=${A}${top}(x)\,dx-${A}${bot}(x)\,dx=${chainSub(It,Ib)}$</div><div class="ln">Те саме одним інтегралом: $S=${A}\left(${top}(x)-${bot}(x)\right)dx$</div>`}
+   return T(h)}
+  const Dco=subCo(P.pf.co,P.pg.co);let h=L`<div class="ln">$f(x)-g(x)=${P.dt}$</div>`;
+  if(!inf.inner.length){const q=inf.parts[0];
+   h+=nlF(Dco,s.a,s.b,L`\left(f(x)-g(x)\right)`,'S=',1);
+   if(q.I.n<0n)h+=L`<div class="ln">Різниця від’ємна, бо на цьому відрізку $f<g$ (верхній графік $g$), тому $S=-I=${texQ(q.I.neg())}${decTex(q.I.neg())}$</div>`}
+  else{inf.parts.forEach((q,i)=>{h+=nlF(Dco,q.u,q.v,L`\left(f(x)-g(x)\right)`,'I_'+(i+1)+'=',i===0)});
+   const Is=inf.parts.map(q=>q.I),neg=Is.some(q=>q.n<0n);
+   if(neg)h+=L`<div class="ln">Де $I_i<0$, там $f<g$ і площу беремо з мінусом: $S=${sgnTex(Is)}=${Is.map((q,i)=>(q.n<0n?'-':i?'+':'')+texP(q)).join('')}=${sumTex(Is.map(q=>q.abs()))}$</div>`;
+   else h+=L`<div class="ln">$S=${sgnTex(Is)}=${sumTex(Is)}$</div>`}
+  return T(h+L`<div class="big">$S=${texQ(inf.S)}${decTex(inf.S)}$ кв. од.</div>`)}
+};
+
+/* ===== Вкладка 4: розбиття та властивості ===== */
+SC[3]={
+ title:'Розбиття інтеграла та властивості',tag:M(L`\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx`),
+ st:{sub:0,fi:0,parts:2,p3:false,a:-3,c1:0,c2:2,b:3,pk:0,pf:0,pa:1.2,pt:0,pdir:0,cs:'x^3-2x+x^2',cok:'x^3-2x+x^2',cerr:0},
+ S(){return SPL[this.st.fi]},Pp(){const s=this.st;return s.pk===3?(customP(s.cok)||PAR[0]):PAR[PARG[s.pk][s.pf]]},
+ prep(){const s=this.st;if(s.sub===0){const P=this.S(),[mn,mx]=rangeY(P.p.f,P.dom[0],P.dom[1]),pd=(mx-mn)*.15,px=(P.dom[1]-P.dom[0])*.08;setView(P.dom[0]-px,P.dom[1]+px,mn-pd,mx+pd)}
+  else{const[mn,mx]=rangeY(this.Pp().p.f,-1.5,1.5),pd=(mx-mn)*.15;setView(-1.8,1.8,mn-pd,mx+pd)}},
+ ctl(){const s=this.st,sw=`<div class="row" style="grid-column:1/-1">${btn('sub:0','Розбиття інтеграла на частини','sub',0)}${btn('sub:1','Парність і симетричні межі','sub',1)}</div>`;
+  if(s.sub===0){const P=this.S();return sw+sel('fi','Функція',SPL.map(p=>p.np))+sel('parts','Кількість частин',[[2,'2 частини (одна точка c)'],[3,'3 частини (точки c₁, c₂)']])+rng('a','$a$',P.dom[0],P.dom[1],.1)+rng('c1','$c_1$',P.dom[0],P.dom[1],.1)+rng('c2','$c_2$',P.dom[0],P.dom[1],.1,'p3')+rng('b','$b$',P.dom[0],P.dom[1],.1)+`<div class="row">${btn('zeros','Точки розбиття — у нулях функції')}</div>`}
+  return sw+`<div class="row" style="grid-column:1/-1">${PGN.map((n,i)=>btn('pk:'+i,n,'pk',i)).join('')}</div>`+(s.pk===3?`<label class="rl" style="grid-column:1/-1"><span>Многочлен від x (наприклад: x^3-2x+x^2 або 0.5x^2+x/2)</span><input class="ans" id="cf" type="text" autocomplete="off" value="${s.cs.replace(/"/g,'')}" style="width:100%;max-width:420px"></label><div class="row">${btn('cf','Побудувати')}</div>`:sel('pf','Функція',PARG[s.pk].map(i=>PAR[i].np)))+rng('pa',L`$a$ — симетричні межі $[-a;\,a]$`,.2,1.5,.05)+rng('pt','Відобразити ліву частину відносно осі $Oy$',0,1,.01)+`<div class="row">${btn('play','▶ Відобразити / повернути')}</div>`},
+ chg(k){const s=this.st;
+  if(k==='fi'){[s.a,s.c1,s.c2,s.b]=this.S().def;rebuild()}
+  else if(k==='parts'){s.parts=+s.parts;s.p3=s.parts===3;if(s.c2<=s.c1+.1||s.c2>=s.b-.1)s.c2=snap((s.c1+s.b)/2,.1)}
+  else if(k==='pt'||k==='pf')s.pdir=0},
+ norm(k){const s=this.st;if(s.sub!==0)return;const P=this.S(),gap=.1,arr=s.p3?['a','c1','c2','b']:['a','c1','b'],i=arr.indexOf(k);if(i<0)return;
+  const lo=i>0?s[arr[i-1]]+gap:P.dom[0],hi=i<arr.length-1?s[arr[i+1]]-gap:P.dom[1];s[k]=+cl(s[k],lo,hi).toFixed(6)},
+ act(a){const s=this.st;
+  if(a.startsWith('sub:')){s.sub=+a.slice(4);rebuild();return}
+  if(a==='cf'){const v=($('cf')||{}).value||'';s.cs=v;if(customP(v)){s.cok=v;s.cerr=0}else s.cerr=1;s.pt=0;s.pdir=0;return}
+  if(a.startsWith('pk:')){s.pk=+a.slice(3);s.pf=0;s.pt=0;s.pdir=0;rebuild();return}
+  if(a==='play')s.pdir=s.pt>=.99?-1:1;
+  if(a==='zeros'){const P=this.S(),gap=.1,r=P.roots.filter(x=>x>s.a+gap-1e-9&&x<s.b-gap+1e-9);if(r.length){s.c1=r[0];if(s.p3&&r.length>1)s.c2=r[1];else if(s.p3&&s.c2<=s.c1+gap)s.c2=snap((s.c1+s.b)/2,.1)}}},
+ tick(dt){const s=this.st;if(s.pdir){s.pt=cl(s.pt+s.pdir*dt/2.6,0,1);if(s.pt<=0||s.pt>=1)s.pdir=0}},
+ anim(){return !!this.st.pdir},
+ handles(){const s=this.st;if(s.sub===1)return[{x:s.pa,lab:'a',set:v=>{s.pa=cl(snap(Math.abs(v),.05),.2,1.5)}},{x:-s.pa,lab:'−a',set:v=>{s.pa=cl(snap(Math.abs(v),.05),.2,1.5)}}];
+  const names=s.p3?['a','c1','c2','b']:['a','c1','b'],lb={a:'a',c1:s.p3?'c₁':'c',c2:'c₂',b:'b'};
+  return names.map(k=>({x:s[k],lab:lb[k],col:(k==='a'||k==='b')?RD:GR,set:v=>{s[k]=snap(v,.1);this.norm(k)}}))},
+ pts(){const s=this.st;return s.p3?[s.a,s.c1,s.c2,s.b]:[s.a,s.c1,s.b]},
+ draw(){const s=this.st;
+  if(s.sub===0){const P=this.S(),f=P.p.f,pts=this.pts(),col=['rgba(79,109,154,.28)','rgba(79,109,154,.5)','rgba(79,109,154,.28)'],cn=['rgba(179,38,30,.26)','rgba(179,38,30,.46)','rgba(179,38,30,.26)'];
+   for(let i=0;i<pts.length-1;i++)fillSigned(f,pts[i],pts[i+1],col[i],cn[i]);
+   plot(f,view.x0,view.x1,BL,3);
+   for(let i=1;i<pts.length-1;i++)vline(pts[i],GR,[5,4],f(pts[i]));
+   vline(pts[0],RD,[5,4],f(pts[0]));vline(pts[pts.length-1],RD,[5,4],f(pts[pts.length-1]));
+   for(let i=0;i<pts.length-1;i++){const m=(pts[i]+pts[i+1])/2;ptext('I'+'₁₂₃'[i],X(m),Y(f(m)/2)+5,INK,'center',18)}
+   legend([[L`$y=f(x)=${P.n}$`,BL]])}
+  else{const f=this.Pp().p.f,a=s.pa,t=s.pt;
+   plot(f,view.x0,view.x1,'#94a3b8',2,[6,5]);
+   fillSigned(f,0,a,'rgba(79,109,154,.42)','rgba(79,109,154,.42)');
+   fillSigned(f,-a,0,'rgba(27,122,58,.42)','rgba(27,122,58,.42)',x=>x*(1-2*t));
+   plot(f,view.x0,view.x1,BL,3);
+   vline(a,INK,[5,4],f(a));vline(-a,INK,[5,4],f(-a));
+   legend([[L`$y=f(x)=${this.Pp().n}$`,BL],[L`права частина $[0;\,a]$`,ST],[L`ліва частина $[-a;\,0]$`+(t>.02?' (відображена)':''),GR]])}},
+ cap(){const s=this.st;
+  if(s.sub===0)return L`Точка $c$ ділить відрізок на дві частини: $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$. Тягніть <b style="color:var(--ok)">зелені маркери</b> $c$: окремі інтеграли змінюються, а їхня сума — ні. Синя частина — над віссю $Ox$ (інтеграл додатний), червона — під віссю (інтеграл від’ємний).`;
+  const ty=parityOf(this.Pp().p.f),er=s.cerr&&s.pk===3?L`<b style="color:var(--bad)">Не вдалося розпізнати функцію.</b> Дозволено суми доданків виду $3x^2$, $x/2$, $0.5x$, $x^4$, число. `:'';
+  if(ty==='even')return er+ L`<b>Парна функція:</b> $f(-x)=f(x)$, графік симетричний відносно осі $Oy$. Ліва частина фігури така сама, як права, тому $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$.`;
+  if(ty==='odd')return er+L`<b>Непарна функція:</b> $f(-x)=-f(x)$, графік симетричний відносно початку координат. Ліва частина за розміром така сама, як права, але лежить по інший бік осі $Ox$. Тому інтеграли протилежні за знаком і разом дають нуль: $\int_{-a}^{a}f(x)\,dx=0$.`;
+  return er+L`<b>Функція ні парна, ні непарна:</b> симетрії немає, тому спрощувати нічого. Інтеграл обчислюємо звичайним способом — за первісною.`},
+ res(){const s=this.st;
+  if(s.sub===0){const P=this.S(),pts=this.pts(),pq=pts.map((x,i)=>qf(x)),Fv=pq.map(q=>P.p.Fq(q)),I=[];for(let i=0;i<pts.length-1;i++)I.push(Fv[i+1].sub(Fv[i]));
+   let Is=new Q(0);for(const q of I)Is=Is.add(q);const Ia=Fv[Fv.length-1].sub(Fv[0]);
+   let h=L`<div class="ln">$f(x)=${P.n}$</div><table class="tb"><tr><th>Частина</th><th>Межі</th><th>Обчислення</th></tr>`;
+   I.forEach((v,i)=>{h+=L`<tr><td>$I_${i+1}$</td><td>$[${fmt(pts[i])};\,${fmt(pts[i+1])}]$</td><td>$${wrapB(P.Ft)}\evalat{${fmt(pts[i])}}{${fmt(pts[i+1])}}=${chainSub(Fv[i+1],Fv[i])}$</td></tr>`});
+   h+='</table>';
+   h+=L`<div class="ln">$${I.map((v,i)=>'I_'+(i+1)).join('+')}=${sumTex(I)}$</div><div class="ln">$\int_{${fmt(s.a)}}^{${fmt(s.b)}}f(x)\,dx=${wrapB(P.Ft)}\evalat{${fmt(s.a)}}{${fmt(s.b)}}=${chainSub(Fv[Fv.length-1],Fv[0])}$ — збігається з сумою частин ✓</div>`;
+   const cut=[s.a,...P.roots.filter(r=>r>s.a+1e-6&&r<s.b-1e-6),s.b],cq=cut.map((x,i)=>i===0?qf(x):i===cut.length-1?qf(x):new Q(x)),Cv=cq.map(q=>P.p.Fq(q)),Ac=[];
+   for(let i=0;i<cut.length-1;i++)Ac.push(Cv[i+1].sub(Cv[i]).abs());
+   let S=new Q(0);for(const q of Ac)S=S.add(q);let sa=new Q(0);for(const q of I)sa=sa.add(q.abs());
+   if(S.n*sa.d===sa.n*S.d){if(I.some(q=>q.n<0n))h+=L`<div class="ln">Де $I_i<0$, там функція під віссю, і площу беремо з мінусом: $S=${sgnTex(I)}=${I.map((q,i)=>(q.n<0n?'-':i?'+':'')+texP(q)).join('')}=${sumTex(I.map(q=>q.abs()))}$</div>`;else h+=L`<div class="ln">Площа фігури: $S=${sgnTex(I)}=${sumTex(I)}$</div>`}
+   else h+=L`<div class="ln">Справжня площа фігури (розбиття в нулях функції; де функція під віссю — інтеграл беремо з мінусом): $S=${sumTex(Ac)}$. Просте додавання $${I.map((v,i)=>'I_'+(i+1)).join('+')}=${texQ(I.reduce((x,y)=>x.add(y),new Q(0)))}$ тут не годиться, бо в якійсь частині функція змінює знак. Розбийте інтеграл у нулях функції — кнопка «Точки розбиття — у нулях».</div>`;   return T(h+L`<div class="big">$S=${texQ(S)}${decTex(S)}$ кв. од.</div>`)}
+  const P=this.Pp(),a=s.pa,qa=qf(a),Fa=P.p.Fq(qa),Fm=P.p.Fq(qa.neg()),F0=new Q(0),whole=Fa.sub(Fm),half=Fa.sub(F0),twice=half.mul(new Q(2)),ty=parityOf(P.p.f),tn={even:'парна',odd:'непарна',none:'ні парна, ні непарна'}[ty];
+  let h=L`<div class="ln">$f(x)=${P.n}$</div><div class="ln">Тип функції: <b>${tn}</b>${ty==='even'?': $f(-x)=f(x)$':ty==='odd'?': $f(-x)=-f(x)$':''}</div>
+<div class="ln">$\int_{-${fmt(a)}}^{${fmt(a)}}f(x)\,dx=${wrapB(P.Ft)}\evalat{-${fmt(a)}}{${fmt(a)}}=${chainSub(Fa,Fm)}$</div>
+<div class="ln">$\int_{0}^{${fmt(a)}}f(x)\,dx=${wrapB(P.Ft)}\evalat{0}{${fmt(a)}}=${chainSub(Fa,F0)}$,&nbsp; тож $2\int_{0}^{${fmt(a)}}f(x)\,dx=2\cdot${texP(half)}=${texQ(twice)}${decTex(twice)}$</div>`;
+  if(ty==='even')h+=L`<div class="ln okc"><b>Парна: $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$</b> — обидва результати однакові ✓</div>`;
+  else if(ty==='odd')h+=L`<div class="ln okc"><b>Непарна: $\int_{-a}^{a}f(x)\,dx=0$</b> — дві частини взаємно знищуються ✓</div>`;
+  else h+=L`<div class="ln neg">Тут $\int_{-a}^{a}f(x)\,dx\ne 2\int_{0}^{a}f(x)\,dx$ і $\ne 0$: правила парності не діють.</div>`;
+  return T(h)}
+};
+
+/* ---------- теорія ---------- */
+/* ===== Вкладка 5: інші функції ===== */
+const PK=[-2,-1,0,1,2,3,4,5,6],pmod=k=>((k%4)+4)%4;
+const pil=k=>k===0?'0':k%2===0?(k===2?L`\pi`:k===-2?L`-\pi`:L`${k/2}\pi`):L`${k<0?'-':''}\frac{${Math.abs(k)===1?'':Math.abs(k)}\pi}{2}`,PIL=PK.map(pil),PIT=PK.map(k=>k===0?'0':(k%2===0?(k===2?'π':k===-2?'−π':(k/2)+'π'):((k<0?'−':'')+(Math.abs(k)===1?'':Math.abs(k))+'π/2')));
+const ENODE=[{r:1,p:0},{r:2,p:0},{r:1,p:1},{r:3,p:0},{r:4,p:0},{r:6,p:0},{r:1,p:2}],enT=q=>q.p===0?''+q.r:q.p===1?'e':'e^2',enV=q=>q.r*Math.E**q.p;
+const XNODE=[{k:-1},{k:0},{ln:2},{k:1},{ln:3},{k:2}],xnT=q=>q.ln?L`\ln ${q.ln}`:''+q.k,xnV=q=>q.ln?Math.log(q.ln):q.k;
+const FN5=[
+ {np:'y = √x',n:L`\sqrt{x}`,Ft:L`\frac{2}{3}\,x\sqrt{x}`,f:x=>Math.sqrt(Math.max(0,x)),dom:0,nodes:[0,1,4,9],tl:['0','1','4','9'],kind:'rat',Fq:i=>Qi(2*[0,1,2,3][i]**3,3),view:[-.9,10.4,-.7,3.7]},
+ {np:'y = 1/x²',n:L`\frac{1}{x^2}`,Ft:L`-\frac{1}{x}`,f:x=>1/(x*x),dom:.45,nodes:[1,2,3,4,6],tl:['1','2','3','4','6'],kind:'rat',Fq:i=>Qi(-1,[1,2,3,4,6][i]),view:[-.7,7,-.5,2.3]},
+ {np:'y = 1/x',n:L`\frac{1}{x}`,Ft:L`\ln x`,f:x=>1/x,dom:.3,nodes:ENODE.map(enV),en:ENODE,tl:ENODE.map(q=>q.p===0?''+q.r:q.p===1?'e':'e²'),kind:'ln',d:[0,2],view:[-.7,8.4,-.5,2.3]},
+ {np:'y = eˣ',n:L`e^{x}`,Ft:L`e^{x}`,f:Math.exp,dom:-9,nodes:XNODE.map(xnV),xn:XNODE,tl:XNODE.map(q=>q.ln?'ln '+q.ln:''+q.k),kind:'exp',d:[0,5],view:[-2.2,3.2,-1.1,8.6]},
+ {np:'y = sin x',n:L`\sin x`,Ft:L`-\cos x`,f:Math.sin,dom:-9,nodes:PK.map(k=>k*Math.PI/2),tl:PIL,kind:'rat',Fq:i=>Qi([-1,0,1,0][pmod(PK[i])]),d:[2,4],view:[-3.8,10.2,-1.5,1.5],pi:1},
+ {np:'y = cos x',n:L`\cos x`,Ft:L`\sin x`,f:Math.cos,dom:-9,nodes:PK.map(k=>k*Math.PI/2),tl:PIL,kind:'rat',Fq:i=>Qi([0,1,0,-1][pmod(PK[i])]),d:[2,4],view:[-3.8,10.2,-1.5,1.5],pi:1}
+];
+const dec2=v=>(+v.toFixed(2)+'').replace('.',',').replace('-','−');
+SC[4]={
+ title:'Інші функції: √x, 1/x, eˣ, sin x, cos x',tag:M(L`S=\int_{a}^{b}f(x)\,dx`),
+ st:{fi:0,ia:0,ib:3,ta:'',tb:'',cus:null,cerr:''},
+ B(){return FN5[this.st.fi]},P(){return this.st.cus||FN5[this.st.fi]},ix(){const s=this.st;return s.cus?[0,s.cus.nodes.length-1]:[s.ia,s.ib]},
+CH:{4:'π/2, 3π/2, −π, 2π',5:'π/2, 3π/2, −π, 2π',2:'e, e², 2e, 5',3:'ln 2, ln 5, 1, −2'},
+ parseLim(fi,t0){let t=String(t0).trim().toLowerCase().replace(/\s+/g,'').replace(/π/g,'pi').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3');if(!t)return null;let m;
+  if(fi>=4){if(t==='0')return{k:0};m=t.match(/^(-?)(\d*)pi(?:\/(\d+))?$/);if(!m)return null;const c=(m[2]===''?1:+m[2])*(m[1]?-1:1),d=m[3]?+m[3]:1,k=2*c/d;return Number.isInteger(k)?{k}:null}
+  if(fi===2){if(m=t.match(/^(\d+)$/))return+m[1]>=1?{r:+m[1],p:0}:null;m=t.match(/^(\d*)e(?:\^?\(?(-?\d+)\)?)?$/);if(!m)return null;return{r:m[1]===''?1:+m[1],p:m[2]===undefined?1:+m[2]}}
+  if(fi===3){if(m=t.match(/^(-?\d+)$/))return{k:+m[1]};m=t.match(/^ln\(?(\d+)\)?$/);if(!m)return null;return+m[1]===1?{k:0}:{ln:+m[1]}}
+  return null},
+ mkCus(fi,A,B){const base=FN5[fi],pt=['-1,0,1,0'];
+  if(fi>=4){if(A.k>=B.k)return'Ліва межа має бути меншою за праву.';if(B.k-A.k>16||Math.abs(A.k)>16||Math.abs(B.k)>16)return'Відрізок задовгий: візьміть не довший за $8\\pi$.';
+   const ks=[];for(let k=A.k;k<=B.k;k++)ks.push(k);const tb=fi===4?[-1,0,1,0]:[0,1,0,-1];
+   return Object.assign({},base,{nodes:ks.map(k=>k*Math.PI/2),tl:ks.map(pil),Fq:i=>Qi(tb[pmod(ks[i])]),view:[A.k*Math.PI/2-.9,B.k*Math.PI/2+.9,-1.5,1.5]})}
+  if(fi===2){const vA=enV(A),vB=enV(B);if(vA<.3||vB>25||vA>=vB)return vA>=vB?'Ліва межа має бути меншою за праву.':'Межі мають бути між $0{,}3$ і $25$.';const ym=Math.min(1/vA,4);
+   return Object.assign({},base,{nodes:[vA,vB],en:[A,B],tl:[enT(A),enT(B)],view:[-.09*vB,vB*1.1,-.14*ym,ym*1.1]})}
+  const vA=xnV(A),vB=xnV(B);if(vA>=vB)return'Ліва межа має бути меншою за праву.';if(vA<-4||vB>3.5)return'Межі мають бути від $-4$ до $3{,}5$.';const ym=Math.exp(vB);
+  return Object.assign({},base,{nodes:[vA,vB],xn:[A,B],tl:[xnT(A),xnT(B)],view:[Math.min(vA,0)-1,vB+1,-.14*ym,ym*1.1]})},
+ act(a){const s=this.st;if(a==='cus0'){s.cus=null;s.cerr='';rebuild();return}
+  if(a==='cus'){const fi=s.fi,A=this.parseLim(fi,s.ta),B=this.parseLim(fi,s.tb);if(!A||!B){s.cerr='Не вдалося розпізнати межі. Приклади: '+this.CH[fi]+'.';rebuild();return}
+   const r=this.mkCus(fi,A,B);if(typeof r==='string'){s.cerr=r;rebuild();return}s.cerr='';s.cus=r;rebuild()}},
+
+ prep(){const P=this.P();setView(...P.view);view.pi=!!P.pi},
+ ctl(){const P=this.B(),s=this.st,lab=P.pi?PIT:P.tl.map(t=>t.replace('-','−'));return sel('fi','Функція',FN5.map(p=>p.np))+sel('ia','Ліва межа $a$',lab)+sel('ib','Права межа $b$',lab)+(s.fi>=2?`<div class="row" style="grid-column:1/-1;align-items:flex-end"><label class="rl"><span>${T('Власні межі: $a$')}</span><input class="ti" value="${s.ta}" oninput="SC[4].st.ta=this.value" placeholder="${this.CH[s.fi].split(',')[0]}"></label><label class="rl"><span>${T('$b$')}</span><input class="ti" value="${s.tb}" oninput="SC[4].st.tb=this.value" placeholder="${this.CH[s.fi].split(',')[1].trim()}"></label>${btn('cus','Застосувати межі')}${s.cus?btn('cus0','Повернутися до вибору зі списку'):''}</div>${s.cerr?`<div class="hint" style="grid-column:1/-1;border-left-color:var(--bad)">${T(s.cerr)}</div>`:''}`:'')},
+ chg(k){const s=this.st,P=this.B(),n=P.nodes.length-1;s.cus=null;s.cerr='';
+  if(k==='fi'){s.ta=s.tb='';const d=P.d||[0,Math.min(n,3)];s.ia=d[0];s.ib=d[1];rebuild();return}
+  s.ia=+s.ia;s.ib=+s.ib;
+  if(k==='ia'&&s.ia>=s.ib)s.ib=Math.min(n,s.ia+1);if(k==='ia'&&s.ia>=s.ib)s.ia=s.ib-1;
+  if(k==='ib'&&s.ib<=s.ia)s.ia=Math.max(0,s.ib-1);if(k==='ib'&&s.ib<=s.ia)s.ib=s.ia+1},
+ near(v){const nd=this.B().nodes;let b=0;nd.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(nd[b]-v))b=i});return b},
+ handles(){const s=this.st,P=this.P(),nd=P.nodes;if(s.cus)return[];return[{x:nd[s.ia],lab:'a',set:v=>{s.ia=Math.min(this.near(v),s.ib-1)}},{x:nd[s.ib],lab:'b',set:v=>{s.ib=Math.max(this.near(v),s.ia+1)}}]},
+ draw(){const s=this.st,P=this.P(),nd=P.nodes,f=P.f,[ia,ib]=this.ix();
+  for(let i=ia;i<ib;i++)fillSigned(f,nd[i],nd[i+1],'rgba(79,109,154,.40)','rgba(179,38,30,.34)');
+  plot(f,Math.max(view.x0,P.dom),view.x1,BL,3);
+  for(const x of[nd[ia],nd[ib]]){vline(x,RD,[5,4],f(x));dot(x,f(x),RD,5)}
+  legend([[L`$y=f(x)=${P.n}$`,BL]])},
+ cap(){const P=this.P();return P.kind==='rat'?L`Оберіть функцію та межі $a$, $b$ (можна й перетягнути маркери). Первісну беремо з таблиці (див. нижче). ${P.pi?L`Значення $\sin$ і $\cos$ у точках, кратних $\frac{\pi}{2}$, — цілі числа, тому відповідь точна.`:''} Синя частина — над віссю $Ox$ (інтеграл додатний), червона — під віссю (інтеграл від’ємний, площу беремо з мінусом).`:P.kind==='ln'?L`Для $f(x)=\frac{1}{x}$ первісна: $\ln x$ (при $x>0$). Межами можуть бути й числа $e$, $e^2$: тоді $\ln e=1$, $\ln e^2=2$. Різницю логарифмів зручно записати як $\ln\frac{b}{a}$.`:L`Для $f(x)=e^{x}$ первісна теж $e^{x}$. Відповідь записують через число $e\approx 2,718$. Межами можуть бути й $\ln 2$, $\ln 3$: тоді $e^{\ln 2}=2$, $e^{\ln 3}=3$.`},
+ res(){const s=this.st,P=this.P(),nd=P.nodes,[a,b]=this.ix(),tl=i=>P.tl[i];
+  let h=L`<div class="ln">$f(x)=${P.n}$</div>`;
+  if(P.kind==='rat'){const G=[];for(let i=a;i<b;i++){const sg=P.f((nd[i]+nd[i+1])/2)<0?-1:1;if(G.length&&G[G.length-1].sg===sg)G[G.length-1].i1=i+1;else G.push({i0:i,i1:i+1,sg})}
+   const I=G.map(q=>P.Fq(q.i1).sub(P.Fq(q.i0)));
+   if(I.length===1){h+=L`<div class="ln">$\int_{${tl(a)}}^{${tl(b)}}f(x)\,dx=${wrapB(P.Ft)}\evalat{${tl(a)}}{${tl(b)}}=${chainSub(P.Fq(b),P.Fq(a))}$</div>`;
+    if(I[0].n<0n)h+=L`<div class="ln">Функція під віссю, тому $S=-I=${texQ(I[0].neg())}$.</div>`}
+   else{G.forEach((q,i)=>{h+=L`<div class="ln">$I_${i+1}=\int_{${tl(q.i0)}}^{${tl(q.i1)}}f(x)\,dx=${wrapB(P.Ft)}\evalat{${tl(q.i0)}}{${tl(q.i1)}}=${chainSub(P.Fq(q.i1),P.Fq(q.i0))}$</div>`});
+    const neg=I.some(q=>q.n<0n);
+    h+=neg?L`<div class="ln">Де $I_i<0$, там функція під віссю, площу беремо з мінусом: $S=${sgnTex(I)}=${I.map((q,i)=>(q.n<0n?'-':i?'+':'')+texP(q)).join('')}=${sumTex(I.map(q=>q.abs()))}$</div>`:L`<div class="ln">$S=${sgnTex(I)}=${sumTex(I)}$</div>`}
+   let S=new Q(0);for(const q of I)S=S.add(q.abs());
+   return T(h+L`<div class="big">$S=${texQ(S)}${decTex(S)}$ кв. од.</div>`)}
+  if(P.kind==='ln'){const A=P.en[a],B=P.en[b],lv=q=>q.p===0?(q.r===1?'0':L`\ln ${q.r}`):''+q.p,lt=q=>L`\ln ${enT(q)}`,c=B.p-A.p,rq=Qi(B.r,A.r),rg=B.r>=A.r,mag=rg?rq:Qi(A.r,B.r),v=Math.log(enV(B)/enV(A));
+   let fin;if(B.r===A.r)fin=''+c;else{const lq=L`\ln ${texQ(mag)}`;fin=c===0?(rg?lq:'-'+lq):(rg?L`${c}+${lq}`:L`${c}-${lq}`)}
+   h+=L`<div class="ln">$S=\int_{${enT(A)}}^{${enT(B)}}\frac{dx}{x}=\ln x\evalat{${enT(A)}}{${enT(B)}}=${lt(B)}-${lt(A)}=${lv(B)}-${lv(A)}${lv(B)+'-'+lv(A)===fin?'':'='+fin}$</div>`;
+   return T(h+(B.r===A.r?L`<div class="big">$S=${fin}$ кв. од.</div>`:L`<div class="big">$S=${fin}\approx ${dec2(v)}$ кв. од.</div>`))}
+  const A=P.xn[a],B=P.xn[b],et=q=>q.ln?''+q.ln:q.k===0?'1':q.k===1?'e':`e^{${q.k}}`,ev=q=>q.ln?Math.exp(Math.log(q.ln)):Math.exp(q.k),v=ev(B)-ev(A),rawT=q=>q.ln?L`e^{\ln ${q.ln}}`:q.k===1?'e':`e^{${q.k}}`;
+  const bothInt=!!(A.ln||A.k===0)&&!!(B.ln||B.k===0),num=q=>q.ln?q.ln:1,res=bothInt?''+(num(B)-num(A)):`${et(B)}-${et(A)}`;
+  const raw=`${rawT(B)}-${rawT(A)}`,mid=`${et(B)}-${et(A)}`;
+  h+=`<div class="ln">$S=\int_{${xnT(A)}}^{${xnT(B)}}e^{x}\,dx=e^{x}\evalat{${xnT(A)}}{${xnT(B)}}=${raw}${raw!==mid?'='+mid:''}${mid!==res?'='+res:''}$</div>`;
+  return T(h+(bothInt?L`<div class="big">$S=${res}$ кв. од.</div>`:L`<div class="big">$S=${res}\approx ${dec2(v)}$ кв. од.</div>`))}
+};
+
+const Qi=(n,d)=>new Q(n,d===undefined?1:d);
+/* ===== Вкладка 6: область, задана рівняннями ===== */
+const ZERO={f:()=>0,t:'0',pf:{Fq:()=>Qi(0)},zero:1};
+const coQ=c=>c.map(v=>Array.isArray(v)?Qi(v[0],v[1]):Qi(v));
+const crv=(co,t,lab,o)=>{const p=mkP(...co);return Object.assign({k:'c',f:p.f,pf:p,co,t,lab,Ft:polyTex(coQ(co).map((q,i)=>q.mul(Qi(1,i+1))),1),d:'графік функції'},o||{})};
+const hln=(c,t,lab,d,o)=>{const p=mkP(c);return Object.assign({k:'h',c,f:()=>c,pf:p,co:[c],t,lab,d,Ft:polyTex([Qi(c)],1)},o||{})};
+const vln=(c,t,lab,d,o)=>Object.assign({k:'v',c,t,lab,d},o||{});
+const SQRTC={k:'c',f:x=>Math.sqrt(Math.max(0,x)),pf:{Fq:q=>Qi(2*Math.round(Math.sqrt(q.num()))**3,3)},t:L`\sqrt{x}`,lab:'y = √x',Ft:L`\frac{2}{3}x\sqrt{x}`,d:'графік функції',dom:0,lx:3};
+const INV2C={k:'c',f:x=>1/(x*x),pf:{Fq:q=>Qi(-1,Math.round(q.num()))},t:L`\frac{1}{x^2}`,lab:'y = 1/x²',Ft:L`-\frac{1}{x}`,d:'графік функції',dom:.45,lx:1.7};
+const OX=()=>hln(0,'y=0','y = 0 (вісь Ox)','вісь абсцис (пряма $y=0$)',{ax:1}),OY=()=>vln(0,'x=0','x = 0 (вісь Oy)','вісь ординат (пряма $x=0$)',{ax:1});
+const P1=(c,x)=>{const o=crv(c,'', '');return o};
+const mk2=(co1,t1,l1,co2,t2,l2,a,b)=>{const c1=crv(co1,t1,l1,{lx:a-.6}),c2=crv(co2,t2,l2,{lx:b+.6});return[c1,c2]};
+const RV=(()=>{
+ const A=[],B=[];
+ {const c=crv([1,0,1],'y=x^2+1','y = x² + 1',{lx:.8});A.push({m:0,np:'y = x² + 1, Ox, Oy, x = 2',bd:[c,OX(),OY(),vln(2,'x=2','x = 2','вертикальну пряму, паралельну осі $Oy$')],T:c,B:ZERO,a:0,b:2,view:[-1,3.4,-.9,6.2],pts:[[0,0],[0,1],[2,0],[2,5]],
+  rg:L`зверху — графік $y=x^2+1$, знизу — вісь $Ox$, зліва — вісь $Oy$, справа — пряма $x=2$`,lim:[L`Ліва межа — вісь $Oy$: $a=0$.`,L`Права межа — пряма $x=2$: $b=2$.`]})}
+ {const c=crv([4,-1],'y=4-x','y = 4 − x',{lx:1.2});A.push({m:0,np:'y = 4 − x, Ox, Oy',bd:[c,OX(),OY()],T:c,B:ZERO,a:0,b:4,view:[-1,5.2,-.9,5],pts:[[0,0],[0,4],[4,0]],
+  rg:L`зверху — пряма $y=4-x$, знизу — вісь $Ox$, зліва — вісь $Oy$`,lim:[L`Ліва межа — вісь $Oy$: $a=0$.`,L`Права межа — точка перетину прямої з віссю $Ox$: $4-x=0\Rightarrow x=4$, тому $b=4$.`]})}
+ A.push({m:0,np:'y = √x, Ox, x = 4',bd:[SQRTC,OX(),vln(4,'x=4','x = 4','вертикальну пряму, паралельну осі $Oy$')],T:SQRTC,B:ZERO,a:0,b:4,view:[-.8,5.4,-.7,2.9],pts:[[0,0],[4,2],[4,0]],
+  rg:L`зверху — графік $y=\sqrt{x}$, знизу — вісь $Ox$, справа — пряма $x=4$ (ліворуч графік починається в точці $(0;\,0)$)`,lim:[L`Графік $y=\sqrt{x}$ починається в точці $x=0$, тому $a=0$.`,L`Права межа — пряма $x=4$: $b=4$.`]});
+ A.push({m:0,np:'y = 1/x², Ox, x = 1, x = 3',bd:[INV2C,OX(),vln(1,'x=1','x = 1','вертикальну пряму, паралельну осі $Oy$'),vln(3,'x=3','x = 3','ще одну вертикальну пряму')],T:INV2C,B:ZERO,a:1,b:3,view:[-.6,4.2,-.35,1.6],pts:[[1,0],[1,1],[3,0],[3,1/9,'(3; 1/9)']],
+  rg:L`зверху — графік $y=\frac{1}{x^2}$, знизу — вісь $Ox$, з боків — прямі $x=1$ і $x=3$`,lim:[L`Межі задано прямими: $a=1$, $b=3$.`]});
+ {const c=crv([0,0,[1,2]],'y=\\frac{1}{2}x^2','y = x²/2',{lx:3.7});A.push({m:0,np:'y = x²/2, Ox, x = 1, x = 4',bd:[c,OX(),vln(1,'x=1','x = 1','вертикальну пряму, паралельну осі $Oy$'),vln(4,'x=4','x = 4','ще одну вертикальну пряму')],T:c,B:ZERO,a:1,b:4,view:[-.8,5.2,-1,9],pts:[[1,0],[1,.5,'(1; 1/2)'],[4,0],[4,8]],
+  rg:L`зверху — парабола $y=\frac{1}{2}x^2$, знизу — вісь $Ox$, з боків — прямі $x=1$ і $x=4$`,lim:[L`Межі задано прямими: $a=1$, $b=4$.`]})}
+ {const c=crv([-4,0,1],'y=x^2-4','y = x² − 4',{lx:2.5});A.push({m:0,np:'y = x² − 4, Ox (область під віссю)',bd:[c,OX()],T:ZERO,B:c,a:-2,b:2,view:[-3.6,3.6,-5,2.2],pts:[[-2,0],[2,0],[0,-4]],
+  rg:L`зверху — вісь $Ox$, знизу — парабола $y=x^2-4$ (область лежить під віссю)`,lim:[L`Точки перетину параболи з віссю $Ox$: $x^2-4=0$.`,L`$x_1=-2,\ x_2=2$, тому $a=-2$, $b=2$.`]})}
+ {const c=crv([2,-2,1],'y=x^2-2x+2','y = x² − 2x + 2',{lx:3.1});A.push({m:0,np:'y = x² − 2x + 2, Ox, Oy, x = 3',bd:[c,OX(),OY(),vln(3,'x=3','x = 3','вертикальну пряму, паралельну осі $Oy$')],T:c,B:ZERO,a:0,b:3,view:[-1,4.2,-.9,6],pts:[[0,0],[0,2],[3,0],[3,5]],
+  rg:L`зверху — парабола $y=x^2-2x+2$, знизу — вісь $Ox$, зліва — вісь $Oy$, справа — пряма $x=3$`,lim:[L`Ліва межа — вісь $Oy$: $a=0$.`,L`Права межа — пряма $x=3$: $b=3$.`]})}
+ const par=crv([0,0,1],'y=x^2','y = x²',{lx:-1.3});
+ B.push({m:1,np:'y = x² та y = x + 2',bd:[par,crv([2,1],'y=x+2','y = x + 2',{lx:2.2,d:'пряму'})],T:null,B:par,a:-1,b:2,view:[-2.4,3.2,-.9,5.4],pts:[[-1,1],[2,4]],
+  lim:[L`$x^2=x+2\Rightarrow x^2-x-2=0$`,L`$D=1+8=9,\quad x_1=-1,\ x_2=2$`]});
+ B.push({m:1,np:'y = x² та y = 2x',bd:[par,crv([0,2],'y=2x','y = 2x',{lx:2.3,d:'пряму'})],T:null,B:par,a:0,b:2,view:[-1.4,3.3,-.7,5.2],pts:[[0,0],[2,4]],
+  lim:[L`$x^2=2x\Rightarrow x^2-2x=0\Rightarrow x(x-2)=0$`,L`$x_1=0,\ x_2=2$`]});
+ B.push({m:1,np:'y = x² та y = 4 (пряма ∥ Ox)',bd:[par,hln(4,'y=4','y = 4','горизонтальну пряму, паралельну осі $Ox$')],T:null,B:par,a:-2,b:2,view:[-3.4,3.4,-.7,5.4],pts:[[-2,4],[2,4]],
+  lim:[L`$x^2=4\Rightarrow x_1=-2,\ x_2=2$`]});
+ B.push({m:1,np:'y = x² та y = 2 − x² (дві параболи)',bd:[par,crv([2,0,-1],'y=2-x^2','y = 2 − x²',{lx:1.35})],T:null,B:par,a:-1,b:1,view:[-2.2,2.2,-.7,2.8],pts:[[-1,1],[1,1]],
+  lim:[L`$x^2=2-x^2\Rightarrow 2x^2=2\Rightarrow x^2=1$`,L`$x_1=-1,\ x_2=1$`]});
+ B.push({m:1,np:'y = x² та y = 2x − x² (дві параболи)',bd:[par,crv([0,2,-1],'y=2x-x^2','y = 2x − x²',{lx:1.7})],T:null,B:par,a:0,b:1,view:[-1.2,2.6,-1.6,1.9],pts:[[0,0],[1,1]],
+  lim:[L`$x^2=2x-x^2\Rightarrow 2x^2-2x=0\Rightarrow 2x(x-1)=0$`,L`$x_1=0,\ x_2=1$`]});
+ B.push({m:1,np:'y = 4 − x² та y = x + 2',bd:[crv([4,0,-1],'y=4-x^2','y = 4 − x²',{lx:-1.6}),crv([2,1],'y=x+2','y = x + 2',{lx:1.4,d:'пряму'})],T:null,B:null,a:-2,b:1,view:[-3.2,2.6,-.9,4.8],pts:[[-2,0],[1,3]],
+  lim:[L`$4-x^2=x+2\Rightarrow x^2+x-2=0$`,L`$D=1+8=9,\quad x_1=-2,\ x_2=1$`]});
+ B.push({m:1,np:'y = x² та y = x',bd:[par,crv([0,1],'y=x','y = x',{lx:1.35,d:'пряму'})],T:null,B:par,a:0,b:1,view:[-.8,1.9,-.4,1.6],pts:[[0,0],[1,1]],
+  lim:[L`$x^2=x\Rightarrow x^2-x=0\Rightarrow x(x-1)=0$`,L`$x_1=0,\ x_2=1$`]});
+ B.push({m:1,np:'y = x² та y = 8 − x² (дві параболи)',bd:[par,crv([8,0,-1],'y=8-x^2','y = 8 − x²',{lx:1.9})],T:null,B:par,a:-2,b:2,view:[-3.4,3.4,-.9,8.8],pts:[[-2,4],[2,4]],
+  lim:[L`$x^2=8-x^2\Rightarrow 2x^2=8\Rightarrow x^2=4$`,L`$x_1=-2,\ x_2=2$`]});
+ // верхній/нижній у парах
+ B.forEach(v=>{const[p,q]=v.bd,mid=(v.a+v.b)/2;if(p.f(mid)>=q.f(mid)){v.T=p;v.B=q}else{v.T=q;v.B=p}
+  v.rg=L`між графіками $${v.T.t}$ (зверху) і $${v.B.t}$ (знизу)`});
+ return[...A,...B]})();
+const eq0=d=>d.t.startsWith('y=')||d.t.startsWith('x=')?d.t:'y='+d.t;
+const RCOL=[BL,GR],exr=t=>t.replace(/^y=/,''),bcol=(V,i)=>{const d=V.bd[i];return d.ax?'#9575cd':(d.k==='c'||V.m===1)?RCOL[Math.min(V.m===1?i:V.bd.slice(0,i).filter(q=>q.k==='c').length,1)]:'#334155'};
+SC[5]={
+ title:'Область, задана лініями: як вона з’являється',tag:M(L`S=\int_{a}^{b}\left(y_{верх}-y_{низ}\right)dx`),
+ st:{m:0,vi:0,step:0,pr:1,auto:false,tm:0},
+ list(){return RV.filter(v=>v.m===this.st.m)},
+ V(){const l=this.list();return l[Math.min(this.st.vi,l.length-1)]},
+ N(){return this.V().bd.length},
+ last(){return this.N()+2},
+ prep(){setView(...this.V().view);view.pi=false},
+ stepNames(){const V=this.V(),n=V.bd.length;return[...V.bd.map((d,i)=>(i+1)+'. '+d.lab),(n+1)+'. Область',(n+2)+'. Межі',(n+3)+'. Площа']},
+ ctl(){const s=this.st;return`<div class="row" style="grid-column:1/-1">${btn('m:0','Осі, прямі та графік','m',0)}${btn('m:1','Графіки, що перетинаються','m',1)}</div>`+sel('vi','Приклад',this.list().map(v=>v.np))+
+  `<div class="row" style="grid-column:1/-1">${this.stepNames().map((t,i)=>btn('step:'+i,t,'step',i)).join('')}</div><div class="row" style="grid-column:1/-1">${btn('prev','◀ Назад')}${btn('next','Далі ▶')}${btn('auto','▶ Показати побудову автоматично')}</div>`},
+ chg(k){if(k==='vi'){this.st.step=0;this.st.pr=0;this.st.auto=false;rebuild()}},
+ act(a){const s=this.st;s.auto=false;
+  if(a.startsWith('m:')){s.m=+a.slice(2);s.vi=0;s.step=0;s.pr=0;rebuild();return}
+  const old=s.step;
+  if(a.startsWith('step:'))s.step=+a.slice(5);else if(a==='prev')s.step=Math.max(0,s.step-1);else if(a==='next')s.step=Math.min(this.last(),s.step+1);else if(a==='auto'){s.step=0;s.auto=true;s.tm=0}
+  if(s.step!==old||a==='auto')s.pr=0},
+ tick(dt){const s=this.st;if(s.pr<1)s.pr=Math.min(1,s.pr+dt/.9);else if(s.auto){s.tm+=dt;if(s.tm>1.1){s.tm=0;if(s.step<this.last()){s.step++;s.pr=0}else s.auto=false}}},
+ anim(){return this.st.pr<1||this.st.auto},
+ handles(){return[]},
+ draw(){const s=this.st,V=this.V(),nb=V.bd.length,e=s.step,x0=view.x0,x1=view.x1,y0=view.y0,y1=view.y1;
+  if(e>=nb)fillBetween(V.T.f,V.B.f,V.a,V.a+(V.b-V.a)*(e===nb?s.pr:1),'rgba(79,109,154,.40)');
+  const LGi=[];
+  V.bd.forEach((d,i)=>{if(i>e)return;const p=i===e?s.pr:1,col=bcol(V,i),lo=d.dom!==undefined?Math.max(x0,d.dom):x0,dash=!d.ax&&V.m===0;
+   if(d.k==='c')plot(d.f,lo,lo+(x1-lo)*p,col,3.4);
+   else{g.beginPath();if(d.k==='h'){const py=Y(d.c);g.moveTo(X(x0),py);g.lineTo(X(x0+(x1-x0)*p),py)}else{const px=X(d.c);g.moveTo(px,Y(y0));g.lineTo(px,Y(y0+(y1-y0)*p))}
+    g.strokeStyle=col;g.lineWidth=d.ax?5:3.2;g.globalAlpha=d.ax?.55:1;g.setLineDash(dash?[9,5]:[]);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+   LGi.push([L`$${eq0(d)}$${d.ax?' ('+(d.k==='h'?'вісь $Ox$':'вісь $Oy$')+')':''}`,col])});
+  legend(LGi);
+  if(e>=nb+1){for(const[x,y]of V.pts){dot(x,y,RD,5.5)}vline(V.a,INK,[6,4],V.T.f(V.a));vline(V.b,INK,[6,4],V.T.f(V.b))}},
+ over(){const s=this.st,V=this.V(),nb=V.bd.length,e=s.step;
+  V.bd.forEach((d,i)=>{if(i>e||(i===e&&s.pr<.7))return;const col=bcol(V,i);
+   if(d.k==='c'){const lx=d.lx!==undefined?d.lx:(view.x0+view.x1)/2,al=lx>=(view.x0+view.x1)/2?'left':'right';ptext(d.lab,X(lx)+(al==='left'?10:-10),Y(d.f(lx))-4,col,al,16)}
+   else if(d.k==='h')ptext(d.lab,W-PADR-4,Y(d.c)-9,col,'right',16);
+   else ptext(d.lab,X(d.c)+9,PADT+(d.ax?34:16),col,'left',16)});
+  if(e>=nb+1)for(const p of V.pts){const t=p[2]||('('+fmt(p[0])+'; '+fmt(p[1])+')');ptext(t,X(p[0]),Y(p[1])+(p[1]<=(V.T.f(p[0])+V.B.f(p[0]))/2?20:-12),RD,'center',15)}},
+ cap(){const s=this.st,V=this.V(),nb=V.bd.length,e=s.step;
+  if(e<nb){const d=V.bd[e];return L`<b>Крок ${e+1}.</b> Будуємо ${d.d}${d.ax?'. Ця вісь уже є на малюнку — виділяємо її кольором.':L`: $${eq0(d)}$.`}${e===nb-1?' Усі лінії побудовано.':' Далі — наступна лінія.'}`}
+  if(e===nb)return L`<b>Крок ${nb+1}. Область.</b> Це частина площини, яку лінії обмежують з усіх боків: ${V.rg}. Зафарбовуємо її.`;
+  if(e===nb+1)return L`<b>Крок ${nb+2}. Межі інтегрування.</b> ${V.m?L`Межі $a$ і $b$ — абсциси точок перетину ліній. Щоб їх знайти, прирівнюємо рівняння: $y_1=y_2$.`:L`Межі $a$ і $b$ — абсциси крайніх точок області (проекції на вісь $Ox$).`}`;
+  return L`<b>Крок ${nb+3}. Площа.</b> Якщо область між двома лініями: $S=\int_{a}^{b}\left(y_{верх}-y_{низ}\right)dx$.<br>Якщо графік функції <b>над віссю $Ox$</b>, то площа дорівнює інтегралу: $S=\int_{a}^{b}f(x)\,dx$.<br>Якщо графік функції <b>під віссю $Ox$</b>, то площа дорівнює інтегралу <b>зі знаком «мінус»</b>: $S=-\int_{a}^{b}f(x)\,dx$.<br>Спершу рахуємо звичайними дробами.`},
+ res(){const s=this.st,V=this.V(),nb=V.bd.length,e=s.step,eq=eq0;
+  if(e<nb)return T(L`<div class="ln">Побудовано ліній: ${e+1} із ${nb}. ${V.bd.slice(0,e+1).map(d=>'$'+eq(d)+'$').join(';  ')}</div>`);
+  if(e===nb)return T(L`<div class="ln">Область обмежена: ${V.rg}.</div>`);
+  const qa=Qi(V.a),qb=Qi(V.b);
+  if(e===nb+1)return T(V.lim.map(t=>`<div class="ln">${t}</div>`).join('')+L`<div class="ln">$a=${V.a},\quad b=${V.b}$</div>`);
+  const A=L`\int_{${V.a}}^{${V.b}}`,tT=V.T.zero?'0':exr(V.T.t),tB=V.B.zero?'0':exr(V.B.t),par=t=>/[+\-]/.test(t.slice(1))?'\\left('+t+'\\right)':t;let h='';
+  const It=V.T.pf.Fq(qb).sub(V.T.pf.Fq(qa)),Ib=V.B.pf.Fq(qb).sub(V.B.pf.Fq(qa)),S=It.sub(Ib);
+  const rA=(o,a,b,fx,hd)=>o.co?nlF(o.co,a,b,fx,hd,1):LN(L`$${hd}\int_{${a}}^{${b}}${fx}\,dx=${wrapB(o.Ft)}\evalat{${a}}{${b}}$`,L`$=${chainSub(o.pf.Fq(Qi(b)),o.pf.Fq(Qi(a)))}$`);
+  if(V.B.zero){h+=rA(V.T,V.a,V.b,par(tT),'S=')}
+  else if(V.T.zero){h+=L`<div class="ln">Область під віссю $Ox$: $S=-I$, де $I$ — інтеграл від функції.</div>`+rA(V.B,V.a,V.b,par(tB),'I=')+L`<div class="ln">Тому $S=-I=-\left(${texQ(Ib)}\right)=${texQ(S)}$</div>`}
+  else{h+=L`<div class="ln">$S=${A}\left(${tT}-${par(tB)}\right)dx$</div>`;
+   if(V.T.co&&V.B.co){const D=subCo(V.T.co,V.B.co);h+=L`<div class="ln">$${tT}-${par(tB)}=${polyTex(coQ(D),0)}$</div>`+nlF(D,V.a,V.b,L`\left(${polyTex(coQ(D),0)}\right)`,'',1)}
+   else{   h+=L`<div class="ln">$${A}${par(tT)}dx=${chainSub(V.T.pf.Fq(qb),V.T.pf.Fq(qa))}$</div><div class="ln">$${A}${par(tB)}dx=${chainSub(V.B.pf.Fq(qb),V.B.pf.Fq(qa))}$</div><div class="ln">$S=${texQ(It)}-${Ib.n<0n?'\\left('+texQ(Ib)+'\\right)':texQ(Ib)}=${texQ(S)}$</div>`}}
+  return T(h+L`<div class="big">$S=${texQ(S)}${decTex(S)}$ кв. од.</div>`)}
+};
+
+/* ================= Вкладка «Властивості інтеграла» (ілюстрації) ================= */
+const mkc=co=>mkP(...co),pxt=co=>polyTex(coQ(co),0),pxs=(a,b)=>{const n=Math.max(a.length,b.length),num=v=>Array.isArray(v)?v[0]/v[1]:(v||0);return Array.from({length:n},(_,i)=>num(a[i])+num(b[i]))};
+const antiTex=co=>polyTex(coQ(co).map((q,i)=>q.mul(Qi(1,i+1))),1),zf=()=>0;
+const PROPS=[
+ {nm:'Розбиття відрізка',f:[0,0,[1,2]],a:0,b:4,view:[-.6,4.8,-1.8,9.2]},
+ {nm:'Сума функцій'},{nm:'Сталий множник'},{nm:'Зміна меж'},{nm:'Парна й непарна'},{nm:'Знак інтеграла'},{nm:'Порівняння'}];
+const SUMX=[{nm:'f(x) = x², g(x) = x + 1',cf:[0,0,1],cg:[1,1],a:0,b:2,view:[-.5,2.7,-.8,7.4]},{nm:'f(x) = x², g(x) = 2',cf:[0,0,1],cg:[2],a:0,b:3,view:[-.5,3.7,-.9,12]},{nm:'f(x) = x + 1, g(x) = 3 − x',cf:[1,1],cg:[3,-1],a:0,b:3,view:[-.5,3.7,-.8,5.3]},{nm:'f(x) = 2x, g(x) = 6',cf:[0,2],cg:[6],a:1,b:5,view:[-.6,5.9,-1.6,17.5]}];
+const CMPX=[{nm:'f(x) = x + 2, g(x) = x',cf:[2,1],cg:[0,1],a:0,b:3,view:[-.5,3.7,-.8,5.8]},{nm:'f(x) = x², g(x) = x²/2',cf:[0,0,1],cg:[0,0,[1,2]],a:0,b:3,view:[-.5,3.7,-1,9.8]}];
+const SG_=[{c:[1,0,[1,2]],a:0,b:2,view:[-.5,2.7,-.8,3.8]},{c:[-1,0,[-1,2]],a:0,b:2,view:[-.5,2.7,-3.8,.8]}];
+const PEV=[{nm:'парна',c:[0,0,[1,2]],view:[-3.7,3.7,-1,6]},{nm:'непарна',c:[0,0,0,[1,4]],view:[-3.7,3.7,-7.5,7.5]}];
+function arrowX(x1,x2,py,col){g.beginPath();g.moveTo(X(x1),py);g.lineTo(X(x2),py);g.strokeStyle=col;g.lineWidth=3;g.stroke();const d=x2>x1?-1:1,ax=X(x2);g.beginPath();g.moveTo(ax,py);g.lineTo(ax+d*11,py-6);g.lineTo(ax+d*11,py+6);g.closePath();g.fillStyle=col;g.fill()}
+const BLf='rgba(79,109,154,.42)',GRf='rgba(27,122,58,.32)',RDf='rgba(179,38,30,.34)';
+SC[6]={
+ title:'Властивості визначеного інтеграла: ілюстрації',tag:M(L`\int_{a}^{b}f(x)\,dx`),
+ st:{m:0,c:2,k:2,dir:0,ex:0,ev:0,av:2,sg:0,cm:0,why:0,kt:1,run:0},
+ ctl(){const s=this.st,B=`<div class="row" style="grid-column:1/-1">${PROPS.map((p,i)=>btn('m:'+i,(i+1)+'. '+p.nm,'m',i)).join('')}</div><div class="row" style="grid-column:1/-1">${btn('why:0','Формулювання й приклад','why',0)}${btn('why:1',s.m===1?'Пояснення через первісні':'Пояснення через площі','why',1)}</div>`;
+  const m=s.m;let c='';
+  if(m===0)c=rng('c','Точка $c$',1,3,1);
+  else if(m===1)c=sel('ex','Приклад',SUMX.map(e=>e.nm));
+  else if(m===2)c=s.why?`<div class="row" style="grid-column:1/-1">${btn('kset:2','Показати для k = 2','k',2)}${btn('kset:3','Показати для k = 3','k',3)}${btn('replay','▶ Ще раз')}</div>`:rng('k','Множник $k$',1,3,1);
+  else if(m===3)c=`<div class="row" style="grid-column:1/-1">${btn('dir:0','Від a до b','dir',0)}${btn('dir:1','Від b до a','dir',1)}</div>`;
+  else if(m===4)c=`<div class="row" style="grid-column:1/-1">${btn('ev:0','Парна функція','ev',0)}${btn('ev:1','Непарна функція','ev',1)}</div>`+rng('av','Межі $\\pm a$: $a$',1,3,1);
+  else if(m===5)c=`<div class="row" style="grid-column:1/-1">${btn('sg:0','Графік над віссю Ox','sg',0)}${btn('sg:1','Графік під віссю Ox','sg',1)}</div>`;
+  else if(m===6)c=sel('cm','Приклад',CMPX.map(e=>e.nm));
+  return B+c},
+ act(a){const s=this.st;if(a.startsWith('m:')){s.m=+a.slice(2);s.kt=0;s.run=1;rebuild();return}
+  if(a.startsWith('kset:')){s.k=+a.slice(5);s.kt=0;s.run=1;return}if(a==='replay'){s.kt=0;s.run=1;return}
+  const[k,v]=a.split(':');s[k]=+v;if(k==='why'){s.kt=0;s.run=1;rebuild()}},
+ tick(dt){const s=this.st;if(s.run){s.kt=Math.min(1,s.kt+dt/3.2);if(s.kt>=1)s.run=0}},
+ chg(k){},
+ norm(){},
+ anim(){return false},handles(){return[]},
+ prep(){const s=this.st,m=s.m;let v;
+  if(m===0)v=PROPS[0].view;else if(m===1)v=SUMX[s.ex].view;else if(m===2)v=[-.5,3.8,-.5,7.6];else if(m===3)v=[-.6,3.8,-1.4,5.6];
+  else if(m===4)v=PEV[s.ev].view;else if(m===5)v=SG_[s.sg].view;else if(m===6)v=CMPX[s.cm].view;else v=[-.6,5.9,-1.6,17.5];
+  setView(...v);view.pi=false},
+ /* допоміжні дані */
+ D(){const s=this.st,m=s.m;
+  if(m===0){const p=mkc(PROPS[0].f);return{p,a:0,b:4,c:s.c}}
+  if(m===1){const e=SUMX[s.ex],pf=mkc(e.cf),pg=mkc(e.cg),ps=mkc(pxs(e.cf,e.cg));return{e,pf,pg,ps}}
+  if(m===2){const co=[0,0,[1,4]],p=mkc(co);return{co,p,k:s.k}}
+  if(m===3){const co=[0,0,[1,2]],p=mkc(co);return{co,p,a:1,b:3}}
+  if(m===4){const e=PEV[s.ev],p=mkc(e.c);return{e,p,a:s.av}}
+  if(m===5){const e=SG_[s.sg],p=mkc(e.c);return{e,p}}
+  if(m===6){const e=CMPX[s.cm];return{e,pf:mkc(e.cf),pg:mkc(e.cg)}}
+  return{pf:mkc([6,2]),p2:mkc([0,2]),p6:mkc([6])}},
+ draw(){const s=this.st,m=s.m,d=this.D(),LGi=[];
+  if(m===0){const f=d.p.f;fillBetween(f,zf,0,d.c,BLf);fillBetween(f,zf,d.c,4,GRf);plot(f,0,4.6,BL,3.4);[0,d.c,4].forEach(x=>vline(x,INK,[6,4],f(x)));LGi.push([L`$y=f(x)=\frac{x^2}{2}$`,BL])}
+  else if(m===1){const{pf,pg,ps}=d,a=d.e.a,b=d.e.b;fillBetween(ps.f,zf,a,b,BLf);plot(ps.f,a,b,BL,3.4);[a,b].forEach(x=>vline(x,BL,[6,4],ps.f(x)));
+   LGi.push([L`$y=f(x)+g(x)$`,BL])}
+  else if(m===2){const f=d.p.f,t=s.kt,e=t<.25?0:(u=>u*u*(3-2*u))(Math.min(1,(t-.25)/.75)),c=1+(d.k-1)*e,kf=x=>c*f(x);
+   if(e>0){fillBetween(kf,zf,0,3,GRf)}fillBetween(f,zf,0,3,BLf);plot(f,0,3.4,BL,3.2,e>0?[7,5]:undefined);LGi.push([L`$y=f(x)$`,BL]);
+   if(e>0){plot(kf,0,3.4,GR,3.2);LGi.push([L`$y=${d.k}f(x)$`,GR])}[0,3].forEach(x=>vline(x,INK,[6,4],kf(x)))}
+  else if(m===3){const f=d.p.f,col=s.dir?RDf:BLf;fillBetween(f,zf,1,3,col);plot(f,0,3.6,BL,3.4);[1,3].forEach(x=>vline(x,INK,[6,4],f(x)));
+   const lo=s.dir?3:1,hi=s.dir?1:3;arrowX(lo,hi,Y(-1),s.dir?RD:BL);LGi.push([L`$y=f(x)=\frac{x^2}{2}$`,BL])}
+  else if(m===4){const f=d.p.f,a=d.a;fillSigned(f,-a,a,BLf,RDf);plot(f,-3.5,3.5,BL,3.4);[-a,a].forEach(x=>vline(x,INK,[6,4],f(x)));LGi.push([L`$y=f(x)$ — ${d.e.nm}`,BL])}
+  else if(m===5){const f=d.p.f;fillSigned(f,0,2,BLf,RDf);plot(f,-.2,2.5,BL,3.4);[0,2].forEach(x=>vline(x,INK,[6,4],f(x)));LGi.push([L`$y=f(x)$`,BL])}
+  else if(m===6){const{pf,pg}=d,a=d.e.a,b=d.e.b;fillBetween(pf.f,zf,a,b,'rgba(79,109,154,.28)');fillBetween(pg.f,zf,a,b,'rgba(27,122,58,.40)');plot(pf.f,a,b+.4,BL,3.4);plot(pg.f,a,b+.4,GR,3.4);[a,b].forEach(x=>vline(x,INK,[6,4],pf.f(x)));LGi.push([L`$y=f(x)$`,BL],[L`$y=g(x)$`,GR])}
+  else{const{pf,p2,p6}=d;fillBetween(x=>6,zf,1,5,GRf);fillBetween(pf.f,x=>6,1,5,BLf);plot(pf.f,.4,5.3,BL,3.4);plot(x=>6,.4,5.3,GR,3,[7,5]);[1,5].forEach(x=>vline(x,INK,[6,4],pf.f(x)));
+   LGi.push([L`$y=2x+6$`,BL],[L`$y=6$`,GR])}
+  legend(LGi)},
+ over(){const s=this.st,m=s.m,d=this.D();
+  if(m===0){ptext('a',X(0),Y(0)+38,INK,'center',17);ptext('c',X(d.c),Y(0)+38,INK,'center',17);ptext('b',X(4),Y(0)+38,INK,'center',17);ptext('1',X(d.c/2),Y(d.p.f(d.c/2)/2),BL,'center',20);ptext('2',X((d.c+4)/2),Y(d.p.f((d.c+4)/2)/2),GR,'center',20)}
+  else if(m===3){ptext('a',X(1),Y(0)+38,INK,'center',17);ptext('b',X(3),Y(0)+38,INK,'center',17);ptext(s.dir?'від b до a (вліво)':'від a до b (вправо)',X(2),Y(-1)-10,s.dir?RD:BL,'center',16);ptext(s.dir?'∫ = −S':'∫ = S',X(2.3),Y(.9),s.dir?RD:BL,'center',20)}
+  else if(m===4){ptext('−a',X(-d.a),Y(0)+38,INK,'center',16);ptext('a',X(d.a),Y(0)+38,INK,'center',16)}
+  else if(m===5){const f=d.p.f;ptext(s.sg?'S':'S',X(1),Y(f(1)/2),s.sg?RD:BL,'center',20)}
+  else if(m===2){const t=s.kt,e=t<.25?0:Math.min(1,(t-.25)/.75),c=1+(d.k-1)*e;ptext('S₁',X(2.3),Y(d.p.f(2.3)/3),BL,'center',20);if(e>.95)ptext('S₂',X(1.5),Y(c*d.p.f(1.5)*.8+.8),GR,'center',20)}},
+ noFig(){return !this.st.why||this.st.m===1},
+ cap(){return this.st.why?this.why():this.main()},
+ main(){const s=this.st,m=s.m;
+  if(m===0)return L`<b>Розбиття відрізка.</b> Для будь-якої точки $c$ з відрізка $[a;\,b]$: $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$. Пересувайте точку $c$ — сума двох інтегралів не змінюється.`;
+  if(m===1)return L`<b>Інтеграл суми.</b> Інтеграл суми дорівнює сумі інтегралів: $\int_{a}^{b}\left(f(x)+g(x)\right)dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$. Для різниці — так само.`;
+  if(m===2)return L`<b>Сталий множник.</b> Число $k$ можна винести за знак інтеграла: $\int_{a}^{b}k\,f(x)\,dx=k\int_{a}^{b}f(x)\,dx$. Змінюйте $k$ і дивіться на приклад.`;
+  if(m===3)return L`<b>Зміна меж.</b> Якщо поміняти межі місцями, інтеграл змінює знак: $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$. Також $\int_{a}^{a}f(x)\,dx=0$.`;
+  if(m===4)return s.ev?L`<b>Непарна функція</b> ($f(-x)=-f(x)$): $\int_{-a}^{a}f(x)\,dx=0$.`:L`<b>Парна функція</b> ($f(-x)=f(x)$): $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$.`;
+  if(m===5)return s.sg?L`<b>Графік під віссю $Ox$.</b> Якщо $f(x)\le 0$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\le 0$, а площа $S=-\int_{a}^{b}f(x)\,dx$. Площа завжди додатна.`:L`<b>Графік над віссю $Ox$.</b> Якщо $f(x)\ge 0$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\ge 0$ і площа $S=\int_{a}^{b}f(x)\,dx$.`;
+  if(m===6)return L`<b>Порівняння.</b> Якщо $f(x)\ge g(x)$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\ge\int_{a}^{b}g(x)\,dx$.`;
+  return L`<b>Приклад.</b> $\int_{1}^{5}(2x+6)\,dx=\int_{1}^{5}2x\,dx+\int_{1}^{5}6\,dx$: розбиваємо за правилом суми й кожен інтеграл рахуємо через первісну.`},
+ why(){const s=this.st,m=s.m;
+  if(m===0)return L`<b>Розбиття відрізка.</b> Точка $c$ ділить фігуру на дві частини. Площа всієї фігури дорівнює площі лівої частини плюс площа правої: $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$. Пересувайте точку $c$: окремі частини змінюються, а їхня сума — ні.`;
+  if(m===1)return L`<b>Чому інтеграл суми дорівнює сумі інтегралів?</b><br>1) Нехай $F$ — первісна функції $f$, а $G$ — первісна функції $g$.<br>2) Похідна суми дорівнює сумі похідних, тому $F+G$ — первісна функції $f+g$.<br>3) Тоді $\int_{a}^{b}\left(f(x)+g(x)\right)dx=\left(F(b)+G(b)\right)-\left(F(a)+G(a)\right)=$<br>$=\left(F(b)-F(a)\right)+\left(G(b)-G(a)\right)=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$.<br>З різницею — так само.`;
+  if(m===2){const t=s.kt;return t<.25?L`<b>Крок 1.</b> Дано графік $f$ і фігуру під ним. Її площа $S_1=\int_{0}^{3}f(x)\,dx$.`:t<1?L`<b>Крок 2.</b> Розтягуємо графік у $${s.k}$ разів угору: кожна висота стає в $${s.k}$ разів більшою. Фігура під новим графіком $y=${s.k}f(x)$ теж стає вищою в $${s.k}$ разів.`:L`<b>Результат.</b> Площа нової фігури $S_2=\int_{0}^{3}${s.k}f(x)\,dx$ у $${s.k}$ разів більша за $S_1$: $S_2=${s.k}\cdot S_1$. Тут $S_1=\frac{9}{4}$, тому $S_2=${s.k}\cdot\frac{9}{4}=${texQ(Qi(9*s.k,4))}$. Отже, число $k$ виносимо за знак інтеграла: $\int_{a}^{b}k\,f(x)\,dx=k\int_{a}^{b}f(x)\,dx$.`}
+  if(m===3)return L`<b>Чому з’являється мінус?</b> Фігура на малюнку одна й та сама, її площа $S$ додатна. Але інтеграл залежить від напрямку: якщо йти по осі $Ox$ від $a$ до $b$ (вправо), він дорівнює $S$, а якщо від $b$ до $a$ (вліво) — дорівнює $-S$. Це видно й з формули Ньютона–Лейбніца: $\int_{a}^{b}f(x)\,dx=F(b)-F(a)$, а $\int_{b}^{a}f(x)\,dx=F(a)-F(b)=-\left(F(b)-F(a)\right)$. Тому $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$. Ще одне правило: $\int_{a}^{a}f(x)\,dx=0$, бо в фігури немає ширини.`;
+  if(m===4)return s.ev?L`<b>Непарна функція</b> ($f(-x)=-f(x)$). Справа від осі $Oy$ інтеграл додатний, зліва — від’ємний, і за величиною вони однакові. Разом вони дають нуль: $\int_{-a}^{a}f(x)\,dx=0$. Але площа фігури не нуль: це дві рівні частини, тому $S=2\int_{0}^{a}f(x)\,dx$.`:L`<b>Парна функція</b> ($f(-x)=f(x)$). Графік симетричний відносно осі $Oy$: ліва частина така сама, як права. Тому $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$.`;
+  if(m===5)return s.sg?L`<b>Чому так?</b> Під віссю $Ox$ значення $f(x)$ від’ємні, і інтеграл рахує їх зі знаком «мінус». Площа ж не може бути від’ємною, тому беремо протилежне число: $S=-\int_{a}^{b}f(x)\,dx$. Інтеграл може бути від’ємним, площа — ніколи.`:L`<b>Чому так?</b> Над віссю $Ox$ значення $f(x)$ невід’ємні, тому інтеграл дорівнює площі фігури під графіком, а вона не менша за нуль.`;
+  if(m===6)return L`<b>Чому так?</b> Якщо графік $f$ усюди не нижчий за графік $g$, то площа під графіком $f$ не менша за площу під графіком $g$. На малюнку фігура під графіком $f$ (синя разом із зеленою) містить фігуру під графіком $g$ (зелену), тому її площа більша.`;
+  return L`<b>Чому так?</b> Фігура під прямою $y=2x+6$ складається з прямокутника висотою $6$ (зелений) і трикутника над ним (синій). Площа прямокутника — це $\int_{1}^{5}6\,dx$, а трикутника — $\int_{1}^{5}2x\,dx$.`},
+ res(){const s=this.st,m=s.m,d=this.D();let h='';
+  if(m===1)h=L`f(x)=${pxt(d.e.cf)},\quad g(x)=${pxt(d.e.cg)}`;
+  else if(m===2)h=L`f(x)=${pxt(d.co)},\quad k=${d.k}`;
+  else if(m===3)h=L`f(x)=${pxt(d.co)}`;
+  else if(m===4)h=L`f(x)=${pxt(d.e.c)}`;
+  else if(m===6)h=L`f(x)=${pxt(d.e.cf)},\quad g(x)=${pxt(d.e.cg)}`;
+  return (h?T(L`<div class="ln"><b>Приклад:</b> $${h}$</div>`):'')+this.resB()},
+ resB(){const s=this.st,m=s.m,d=this.D(),I=(p,a,b)=>p.Fq(Qi(a)).sub(p.Fq(Qi(b===undefined?a:b)));
+  const rowI=(f,a,b,p)=>L`<div class="ln">$\int_{${a}}^{${b}}${f}\,dx=${chainSub(p.Fq(Qi(b)),p.Fq(Qi(a)))}$</div>`;
+  const w1=t=>`<div class="ln"><b>${t}</b></div>`,same=q=>L`<div class="ln"><b>Обидва способи дали одне число:</b> $${q}$</div>`;
+  if(m===0){const p=d.p,co=PROPS[0].f,F=x=>p.Fq(Qi(x)),c=d.c,I1=F(c).sub(F(0)),I2=F(4).sub(F(c)),T0=F(4).sub(F(0));return T(L`<div class="ln">$f(x)=\frac{x^2}{2}$</div>`+w1('1) Одразу по всьому відрізку:')+nlF(co,0,4,'f(x)','')+w1('2) По двох частинах:')+nlF(co,0,c,'f(x)','')+nlF(co,c,4,'f(x)','')+L`<div class="ln">$${texQ(I1)}+${texQ(I2)}=${texQ(T0)}$</div>`+same(texQ(T0)))}
+  if(m===1){const{pf,pg,ps}=d,e=d.e,a=e.a,b=e.b,Q1=I(pf,b,a),Q2=I(pg,b,a),Q3=I(ps,b,a);return T(w1('1) Одразу інтеграл суми:')+nlF(pxs(e.cf,e.cg),a,b,L`\left(f(x)+g(x)\right)`,'')+w1('2) Кожен інтеграл окремо:')+nlF(e.cf,a,b,'f(x)','')+nlF(e.cg,a,b,'g(x)','')+L`<div class="ln">$${texQ(Q1)}+${texQ(Q2)}=${texQ(Q3)}$</div>`+same(texQ(Q3)))}
+  if(m===2){const p=d.p,k=Qi(d.k),Q1=I(p,3,0),Kq=Q1.mul(k),kc=d.k===1?'':d.k,kco=d.co.map(v=>Array.isArray(v)?[v[0]*d.k,v[1]]:v*d.k);return T(w1('1) Одразу інтеграл від $'+kc+'f(x)$:')+nlF(kco,0,3,kc+'f(x)','')+w1('2) Спершу інтеграл від $f(x)$, потім множимо на $'+d.k+'$:')+nlF(d.co,0,3,'f(x)','')+L`<div class="ln">$${d.k}\cdot{}${texP(Q1)}=${texQ(Kq)}$</div>`+same(texQ(Kq)))}
+  if(m===3){const p=d.p,Q1=I(p,3,1);return T(s.dir?w1('1) Одразу від $3$ до $1$:')+nlF(d.co,3,1,'f(x)','')+w1('2) Через інтеграл від $1$ до $3$:')+nlF(d.co,1,3,'f(x)','')+L`<div class="ln">$-\int_{1}^{3}f(x)\,dx=-${texP(Q1)}=${texQ(Q1.neg())}$</div>`+same(texQ(Q1.neg()))+L`<div class="ln">Площа фігури: $S=${texQ(Q1)}$ (додатна).</div>`:nlF(d.co,1,3,'f(x)','')+L`<div class="ln">Площа фігури: $S=${texQ(Q1)}$.</div>`)}
+  if(m===4){const p=d.p,a=d.a,Qr=I(p,a,0),Ql=I(p,0,-a),T0=I(p,a,-a),co=d.e.c;return T(w1('1) Одразу від $-'+a+'$ до $'+a+'$:')+nlF(co,-a,a,'f(x)','')+w1('2) Через половину відрізка:')+(!s.ev?nlF(co,0,a,'f(x)','')+L`<div class="ln">$2\cdot{}${texP(Qr)}=${texQ(T0)}$</div>`+same(texQ(T0)):nlF(co,-a,0,'f(x)','')+nlF(co,0,a,'f(x)','')+L`<div class="ln">$${texQ(Ql)}+${texP(Qr)}=0$</div>`+same('0')+L`<div class="ln">Площа фігури: $S=2\cdot{}${texP(Qr)}=${texQ(Qr.mul(Qi(2)))}$ (не нуль!).</div>`))}
+  if(m===5){const p=d.p,Q1=I(p,2,0);return T(s.sg?L`<div class="ln">$f(x)=-\frac{x^2}{2}-1$</div>`+nlF(d.e.c,0,2,'f(x)','')+L`<div class="ln">Інтеграл $\le 0$, бо $f(x)\le 0$.</div><div class="ln">$S=-\int_{0}^{2}f(x)\,dx=${texQ(Q1.neg())}>0$</div>`:L`<div class="ln">$f(x)=\frac{x^2}{2}+1$</div>`+nlF(d.e.c,0,2,'f(x)','')+L`<div class="ln">Інтеграл $\ge 0$, бо $f(x)\ge 0$.</div><div class="ln">$S=\int_{0}^{2}f(x)\,dx=${texQ(Q1)}$</div>`)}
+  if(m===6){const{pf,pg}=d,a=d.e.a,b=d.e.b,Q1=I(pf,b,a),Q2=I(pg,b,a);return T(nlF(d.e.cf,a,b,'f(x)','')+nlF(d.e.cg,a,b,'g(x)','')+L`<div class="ln">$${texQ(Q1)}\ge ${texQ(Q2)}$, бо $f(x)\ge g(x)$</div>`)}
+  return T(w1('1) Одразу інтеграл від $2x+6$:')+L`<div class="ln">$\int_{1}^{5}(2x+6)\,dx=\left(x^2+6x\right)\evalat{1}{5}=55-7=48$</div>`+w1('2) Кожен доданок окремо:')+L`<div class="ln">$\int_{1}^{5}2x\,dx=x^2\evalat{1}{5}=25-1=24$</div><div class="ln">$\int_{1}^{5}6\,dx=6x\evalat{1}{5}=30-6=24$</div><div class="ln">$24+24=48$</div>`+same('48'))}
+};
+
+/* ================= Вкладка «Площа з кількома частинами» ================= */
+function partsCalc(co,cuts,gco){const h=gco?pxs(co,gco.map(v=>-(Array.isArray(v)?v[0]/v[1]:v))):co,p=mkc(h),parts=[];
+ for(let i=0;i<cuts.length-1;i++){const a=cuts[i],b=cuts[i+1],I=p.Fq(Qi(b)).sub(p.Fq(Qi(a))),s=p.f((a+b)/2)>0?1:-1;parts.push({a,b,I,s,S:s>0?I:I.neg()})}
+ let S=Qi(0),Tt=Qi(0);parts.forEach(q=>{S=S.add(q.S);Tt=Tt.add(q.I)});return{h,p,parts,S,T:Tt}}
+const PV=[
+ {np:'y = x² − 4 на [−3; 3]',cf:[-4,0,1],cuts:[-3,-2,2,3],view:[-3.7,3.7,-5.2,6],lim:[L`$x^2-4=0\Rightarrow x=-2$ або $x=2$`]},
+ {np:'y = x³ − 3x² + 2x на [0; 2]',cf:[0,2,-3,1],cuts:[0,1,2],view:[-.7,2.7,-.85,.85],lim:[L`$x^3-3x^2+2x=x(x-1)(x-2)=0\Rightarrow x=0,\ x=1,\ x=2$`]},
+ {np:'y = x³/4 − x на [−3; 3]',cf:[0,-1,0,[1,4]],cuts:[-3,-2,0,2,3],view:[-3.8,3.8,-4.4,4.4],lim:[L`$\frac{x^3}{4}-x=\frac{x\left(x^2-4\right)}{4}=0\Rightarrow x=-2,\ x=0,\ x=2$`]},
+ {np:'y = x³ − 3x² − x + 3 на [−1; 4]',cf:[3,-1,-3,1],cuts:[-1,1,3,4],view:[-1.8,4.8,-4.5,16.5],lim:[L`$x^3-3x^2-x+3=(x-3)(x-1)(x+1)=0\Rightarrow x=-1,\ x=1,\ x=3$`]},
+ {np:'y = x³ та y = x на [−2; 2]',cf:[0,0,0,1],gf:[0,1],cuts:[-2,-1,0,1,2],view:[-2.8,2.8,-8.8,8.8],lim:[L`$x^3=x\Rightarrow x(x-1)(x+1)=0\Rightarrow x=-1,\ x=0,\ x=1$`]},
+ {np:'y = x² та y = x³ на [−1; 2]',cf:[0,0,1],gf:[0,0,0,1],cuts:[-1,1,2],view:[-1.8,2.8,-1.6,8.8],lim:[L`$x^2=x^3\Rightarrow x^2(1-x)=0\Rightarrow x=0,\ x=1$. У точці $x=0$ графіки лише дотикаються — знак різниці не змінюється, тож розбивати відрізок у ній не потрібно.`]}];
+PV.forEach(v=>{v.C=partsCalc(v.cf,v.cuts,v.gf);v.pf=mkc(v.cf);v.pg=v.gf?mkc(v.gf):null;v.ft=pxt(v.cf);v.gt=v.gf?pxt(v.gf):'0';v.ht=pxt(v.C.h)});
+const N7=v=>v.C.parts.length;
+SC[7]={
+ title:'Площа з кількома частинами: розбиття відрізка',tag:M(L`S=S_1+S_2+S_3+\dots`),
+ st:{vi:0,step:0,pr:1},
+ V(){return PV[Math.min(this.st.vi,PV.length-1)]},
+ last(){return 5},
+ prep(){setView(...this.V().view);view.pi=false},
+ ctl(){const s=this.st,V=this.V();return sel('vi','Приклад',PV.map(v=>v.np))+`<div class="row" style="grid-column:1/-1">${['1. '+(V.pg?'Графіки':'Графік'),'2. '+(V.pg?'Точки перетину':'Нулі функції'),'3. Знак на частинах','4. Запис площі','5. Обчислення частин','6. Площа та інтеграл'].map((t,i)=>btn('step:'+i,t,'step',i)).join('')}</div><div class="row" style="grid-column:1/-1">${btn('prev','◀ Назад')}${btn('next','Далі ▶')}</div>`},
+ chg(k){if(k==='vi'){this.st.step=0;this.st.pr=0}},
+ act(a){const s=this.st,old=s.step;if(a.startsWith('step:'))s.step=+a.slice(5);else if(a==='prev')s.step=Math.max(0,s.step-1);else s.step=Math.min(this.last(),s.step+1);if(s.step!==old)s.pr=0},
+ tick(dt){const s=this.st;if(s.pr<1)s.pr=Math.min(1,s.pr+dt/.9)},
+ anim(){return this.st.pr<1},handles(){return[]},
+ draw(){const s=this.st,V=this.V(),e=s.step,a=V.cuts[0],b=V.cuts[V.cuts.length-1],gF=V.pg?V.pg.f:zf,fF=V.pf.f,LGi=[];
+  if(e>=2){const lim=a+(b-a)*(e===2?s.pr:1);V.C.parts.forEach(q=>{if(q.a>=lim)return;const hi=Math.min(q.b,lim),top=q.s>0?fF:gF,bot=q.s>0?gF:fF;fillBetween(top,bot,q.a,hi,q.s>0?BLf:RDf)})}
+  plot(fF,a-.2,b+.2,BL,3.4);LGi.push([L`$y=${V.ft}$`,BL]);if(V.pg){plot(gF,a-.2,b+.2,GR,3.4);LGi.push([L`$y=${V.gt}$`,GR])}
+  legend(LGi);
+  if(e>=1){vline(a,INK,[6,4],fF(a));vline(b,INK,[6,4],fF(b));const pts=V.cuts.slice(1,-1);pts.forEach(x=>{vline(x,RD,[3,4],fF(x));dot(x,fF(x),RD,5.5)})}},
+ over(){const s=this.st,V=this.V(),e=s.step,fF=V.pf.f;
+  if(e>=1){const n=V.cuts.length;V.cuts.forEach((x,i)=>{const t=i===0?'a':i===n-1?'b':'c'+(n>3?'₁₂₃₄'[i-1]:'');ptext(t,X(x),Y(0)+38,i&&i<n-1?RD:INK,'center',16)})}
+  if(e>=2&&s.pr>.6)V.C.parts.forEach((q,i)=>{const m=(q.a+q.b)/2,top=q.s>0?fF(m):(V.pg?V.pg.f(m):0),bot=q.s>0?(V.pg?V.pg.f(m):0):fF(m),w=(q.b-q.a)*(W-PADL-PADR)/(view.x1-view.x0);if(w<26)return;ptext((q.s>0?'+ ':'− ')+(i+1),X(m),Y((top+bot)/2)+6,q.s>0?BL:RD,'center',17)})},
+ cap(){const s=this.st,V=this.V(),e=s.step,two=!!V.pg,C=V.C;
+  if(e===0)return two?L`<b>Крок 1.</b> Побудуйте графіки $y=${V.ft}$ та $y=${V.gt}$. Площу шукаємо між ними на відрізку $[${V.cuts[0]};\,${V.cuts[V.cuts.length-1]}]$.`:L`<b>Крок 1.</b> Побудуйте графік $y=${V.ft}$. Шукаємо площу фігури між графіком і віссю $Ox$ на відрізку $[${V.cuts[0]};\,${V.cuts[V.cuts.length-1]}]$.`;
+  if(e===1)return two?L`<b>Крок 2. Точки перетину.</b> Розв’яжіть $f(x)=g(x)$. У цих точках графіки міняються місцями, тому розбиваємо відрізок на частини.`:L`<b>Крок 2. Нулі функції.</b> Розв’яжіть $f(x)=0$. У нулях графік перетинає вісь $Ox$ і знак функції змінюється, тому розбиваємо відрізок на частини.`;
+  if(e===2)return two?L`<b>Крок 3. Яка лінія вища?</b> На кожній частині визначте верхній графік. Синя частина — вищий $f$, червона — вищий $g$.`:L`<b>Крок 3. Знак функції на кожній частині.</b> Синя частина — графік над віссю $Ox$ ($f>0$), червона — під віссю ($f<0$). Таких частин: ${C.parts.length}.`;
+  if(e===3)return L`<b>Крок 4. Запис площі.</b> Площа кожної частини додатна. Тому частину ${two?'з різницею $f-g\ge 0$':'над віссю'} беремо зі знаком «+», а частину ${two?'з різницею $f-g\le 0$':'під віссю'} — зі знаком «−».`;
+  if(e===4)return L`<b>Крок 5. Обчислення.</b> Рахуємо кожну частину окремо, звичайними дробами. $I_k=\int\left(${V.ht}\right)dx$ — інтеграл по $k$-й частині (він може бути від’ємним), $S_k$ — площа цієї частини (вона завжди додатна).`;
+  return L`<b>Площа ≠ інтеграл.</b> Площа — це сума площ усіх частин, вона <b>завжди додатна</b>. Інтеграл по всьому відрізку — це сума $I_k$ з їхніми знаками: частини під віссю зменшують його. Тому інтеграл може бути меншим за площу, нулем або від’ємним.`},
+ res(){const s=this.st,V=this.V(),e=s.step,C=V.C,P=C.parts,two=!!V.pg,ht=V.ht,wr=t=>/[+\-]/.test(t.slice(1))?'\\left('+t+'\\right)':t,Hq=x=>C.p.Fq(Qi(x));
+  if(e===0)return T(L`<div class="ln">${two?L`Графіки: $y=${V.ft}$ та $y=${V.gt}$`:L`Графік: $y=${V.ft}$`}; відрізок $[${V.cuts[0]};\,${V.cuts[V.cuts.length-1]}]$</div>`);
+  if(e===1)return T(V.lim.map(t=>`<div class="ln">${t}</div>`).join('')+L`<div class="ln">Точки розбиття: $${V.cuts.slice(1,-1).join(',\\ ')}$ — разом ${P.length} ${P.length<5?'частини':'частин'}.</div>`);
+  if(e===2)return T(P.map((q,i)=>L`<div class="ln">Частина ${i+1}: $[${q.a};\,${q.b}]$ — ${q.s>0?(two?'вищий $f$':'графік над віссю $Ox$'):(two?'вищий $g$':'графік під віссю $Ox$')}</div>`).join(''));
+  if(e===3)return T(L`<div class="ln">$S=${P.map((q,i)=>(q.s>0?(i?'+':''):'-')+L`\int_{${q.a}}^{${q.b}}${wr(ht)}\,dx`).join('')}$</div>`+(two?L`<div class="ln">(підінтегральна функція — різниця $f(x)-g(x)$ = $${ht}$)</div>`:''));
+  if(e===4){return T(L`<div class="ln">Підінтегральна функція: $h(x)=${ht}$</div>`+P.map((q,i)=>nlF(C.h,q.a,q.b,L`\left(${ht}\right)`,'I_{'+(i+1)+'}=',i===0)+L`<div class="ln">${q.s>0?L`$S_{${i+1}}=I_{${i+1}}=${texQ(q.S)}$`:L`$S_{${i+1}}=-I_{${i+1}}=${texQ(q.S)}$`}</div>`).join(''))}
+  const sS=P.map((q,i)=>'S_{'+(i+1)+'}').join('+'),sV=P.map(q=>texQ(q.S)).join('+'),iS=P.map((q,i)=>'I_{'+(i+1)+'}').join('+'),iV=P.map((q,i)=>(q.I.n<0n&&i?'\\left('+texQ(q.I)+'\\right)':texQ(q.I))).join('+');
+  return T(L`<div class="ln">$S=${sS}=${sV}=${texQ(C.S)}${decTex(C.S)}$</div><div class="ln">$\int_{${V.cuts[0]}}^{${V.cuts[V.cuts.length-1]}}${wr(ht)}\,dx=${iS}=${iV}=${texQ(C.T)}$</div><div class="ln" style="border-left:4px solid #b3261e;padding-left:8px">${C.S.sub(C.T).n===0n?'У цьому прикладі всі частини мають один знак, тому площа й інтеграл збігаються.':L`<b>Площа $S=${texQ(C.S)}$ — додатна, а інтеграл $=${texQ(C.T)}$${C.T.n<0n?' — від’ємний':C.T.n===0n?' — нуль':' — менший за площу'}.</b> Їх не можна плутати: площа не залежить від того, над віссю частина чи під нею.`}</div><div class="big">$S=${texQ(C.S)}$ кв. од.</div>`)}
+};
+
+const INFO=[
+ L`<p><b>Криволінійна трапеція</b> — фігура, обмежена графіком неперервної функції $y=f(x)\ge 0$, віссю $Ox$ та прямими $x=a$, $x=b$.</p>
+  <span class="frm">${M(L`S=\int_{a}^{b}f(x)\,dx=F(b)-F(a)`)}</span>
+  <ul><li>Це <b>формула Ньютона–Лейбніца</b>: $F$ — будь-яка первісна функції $f$.</li>
+  <li><b>Геометричний зміст інтеграла:</b> якщо $f\ge 0$ на $[a;\,b]$, інтеграл дорівнює площі криволінійної трапеції.</li>
+  <li>Площа залежить від меж: що ширший відрізок $[a;\,b]$, то більше фігура.</li>
+  <li>Обчислення зручно вести <b>звичайними дробами</b>, а десятковий дріб записувати наприкінці.</li></ul>`,
+ L`<p>Якщо $f(x)\le 0$ на $[a;\,b]$, то фігура лежить <b>під віссю $Ox$</b>, а інтеграл $\int_{a}^{b}f(x)\,dx\le 0$.</p>
+  <span class="frm">${M(L`S=-\int_{a}^{b}f(x)\,dx=\int_{a}^{b}\left(-f(x)\right)dx`)}</span>
+  <ul><li>Графіки $f$ і $-f$ симетричні відносно осі $Ox$, тому відповідні фігури <b>рівні</b>, а площі однакові.</li>
+  <li>Інтеграли відрізняються лише знаком: $\int_{a}^{b}\left(-f(x)\right)dx=-\int_{a}^{b}f(x)\,dx$.</li>
+  <li><b>Площа ніколи не від’ємна</b>, інтеграл — може бути.</li></ul>`,
+ L`<p>Якщо на $[a;\,b]$ виконується $f(x)\ge g(x)$, то площа фігури між графіками та прямими $x=a$, $x=b$:</p>
+  <span class="frm">${M(L`S=\int_{a}^{b}\left(f(x)-g(x)\right)dx`)}</span>
+  <p><b>Алгоритм:</b></p>
+  <ul><li>побудувати графіки обох функцій;</li><li>знайти точки перетину з рівняння $f(x)=g(x)$;</li><li>з’ясувати, який графік вищий на кожній ділянці;</li><li>записати інтеграл «верхня − нижня» і обчислити.</li></ul>
+  <p>Якщо графіки перетинаються всередині $[a;\,b]$, відрізок розбивають в точках перетину:</p>
+  <span class="frm">${M(L`S=\int_{a}^{c}\left(f(x)-g(x)\right)dx+\int_{c}^{b}\left(g(x)-f(x)\right)dx`)}</span>
+  <p>де $c$ — точка перетину. На кожній ділянці від верхнього графіка віднімаємо нижній. Тут до точки $c$ вищий графік $f$, а після неї — графік $g$.</p>`,
+ L`<p><b>Властивості визначеного інтеграла:</b></p>
+  <ul><li>$\int_{a}^{a}f(x)\,dx=0$; &nbsp; $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$</li>
+  <li>$\int_{a}^{b}k\,f(x)\,dx=k\int_{a}^{b}f(x)\,dx$; &nbsp; $\int_{a}^{b}(f(x)\pm g(x))\,dx=\int_{a}^{b}f(x)\,dx\pm\int_{a}^{b}g(x)\,dx$</li>
+  <li><b>Розбиття відрізка:</b> $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$ для будь-якої точки $c$ (можна розбивати й на три та більше частин)</li>
+  <li><b>Парна</b> функція ($f(-x)=f(x)$): $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$</li>
+  <li><b>Непарна</b> функція ($f(-x)=-f(x)$): $\int_{-a}^{a}f(x)\,dx=0$</li></ul>
+  <p><b>Площа, коли графік перетинає вісь $Ox$.</b> Якщо функція змінює знак, один інтеграл по всьому відрізку не дає площі: частини під віссю дають від’ємні значення й зменшують загальний результат. Тому діємо так:</p>
+  <p>1) Знайдіть нулі функції на відрізку $[a;\,b]$ — вони розбивають його на частини.<br>
+  2) Для кожної частини з’ясуйте, де графік: над віссю $Ox$ чи під нею. Позначте інтеграл по $k$-й частині через $I_k$.<br>
+  3) Над віссю ($f(x)\ge 0$) площа частини дорівнює $I_k$. Під віссю ($f(x)\le 0$) інтеграл від’ємний, а площа додатна, тому вона дорівнює $-I_k$.<br>
+  4) Додайте площі всіх частин.</p>
+  <p><i>Приклад.</i> Графік: над віссю, потім під віссю, потім знову над віссю. Тоді $S=I_1+(-I_2)+I_3=I_1-I_2+I_3$. А інтеграл по всьому відрізку дорівнює $I_1+I_2+I_3$ — це не площа.</p>`,
+ L`<p>Для вправ НМТ потрібна <b>таблиця первісних</b>. Площа під графіком — це завжди $S=F(b)-F(a)$ (якщо функція невід’ємна).</p>
+  <ul><li>$f(x)=x^n$ ⇒ $F(x)=\frac{x^{n+1}}{n+1}$ (при $n\ne-1$)</li>
+  <li>$f(x)=\sqrt{x}$ ⇒ $F(x)=\frac{2}{3}\,x\sqrt{x}$</li>
+  <li>$f(x)=\frac{1}{x^2}$ ⇒ $F(x)=-\frac{1}{x}$</li>
+  <li>$f(x)=\frac{1}{x}$ ⇒ $F(x)=\ln x$ (при $x>0$)</li>
+  <li>$f(x)=e^{x}$ ⇒ $F(x)=e^{x}$</li>
+  <li>$f(x)=\sin x$ ⇒ $F(x)=-\cos x$</li>
+  <li>$f(x)=\cos x$ ⇒ $F(x)=\sin x$</li></ul>
+  <p><b>Складний аргумент $kx+b$.</b> Якщо під знаком функції стоїть не просто $x$, а $kx+b$ (де $k\ne0$), то первісну беремо за таблицею, підставляємо в неї $kx+b$ і <b>ділимо на $k$</b>:</p>
+  <p>$\int f(kx+b)\,dx=\frac{1}{k}F(kx+b)+C$, де $F$ — первісна функції $f$.</p>
+  <ul><li>$\sin(kx+b)$ ⇒ $-\frac{1}{k}\cos(kx+b)$</li>
+  <li>$\cos(kx+b)$ ⇒ $\frac{1}{k}\sin(kx+b)$</li>
+  <li>$e^{kx+b}$ ⇒ $\frac{1}{k}e^{kx+b}$</li>
+  <li>$(kx+b)^n$ ⇒ $\frac{(kx+b)^{n+1}}{k\,(n+1)}$ (при $n\ne-1$)</li>
+  <li>$\frac{1}{kx+b}$ ⇒ $\frac{1}{k}\ln(kx+b)$ (при $kx+b>0$)</li></ul>
+  <p><i>Чому ділимо на $k$.</i> Перевірка похідною: $\left(\frac{1}{k}F(kx+b)\right)'=\frac{1}{k}\cdot F'(kx+b)\cdot k=f(kx+b)$. Множник $k$, який з’являється при диференціюванні, треба «скомпенсувати» діленням на $k$.</p>
+  <p><i>Приклад 1.</i> $\int_{0}^{\frac{\pi}{2}}\sin 2x\,dx$. Тут $k=2$, первісна: $-\frac{1}{2}\cos 2x$.<br>
+  $\int_{0}^{\frac{\pi}{2}}\sin 2x\,dx=-\frac{1}{2}\cos 2x\evalat{0}{\frac{\pi}{2}}=-\frac{1}{2}\cos\pi-\left(-\frac{1}{2}\cos 0\right)=\frac{1}{2}+\frac{1}{2}=1$.</p>
+  <p><i>Приклад 2.</i> $\int_{0}^{\pi}\cos\frac{x}{2}\,dx$. Тут $k=\frac{1}{2}$, тому ділимо на $\frac{1}{2}$, тобто множимо на $2$: первісна $2\sin\frac{x}{2}$.<br>
+  $\int_{0}^{\pi}\cos\frac{x}{2}\,dx=2\sin\frac{x}{2}\evalat{0}{\pi}=2\sin\frac{\pi}{2}-2\sin 0=2-0=2$.</p>
+  <p><b>Значення, які треба знати:</b></p>
+  <ul><li>$\sin 0=0,\ \sin\frac{\pi}{2}=1,\ \sin\pi=0,\ \sin\frac{3\pi}{2}=-1,\ \sin 2\pi=0$</li>
+  <li>$\cos 0=1,\ \cos\frac{\pi}{2}=0,\ \cos\pi=-1,\ \cos\frac{3\pi}{2}=0,\ \cos 2\pi=1$</li>
+  <li>$e^{0}=1$, $\ln 1=0$, $e^{\ln a}=a$</li></ul>
+  <p><b>Площа, коли функція змінює знак</b> ($\sin x$, $\cos x$): розбийте проміжок у нулях функції; де графік під віссю, інтеграл беріть з мінусом.</p>`
+,
+ L`<p><b>Як зрозуміти, яка область задана рівняннями.</b> Не намагайтеся уявити її одразу — будуйте лінії по одній:</p>
+  <ul><li>$y=0$ — це вісь $Ox$, $x=0$ — вісь $Oy$;</li>
+  <li>$x=c$ — вертикальна пряма (паралельна осі $Oy$), $y=c$ — горизонтальна (паралельна осі $Ox$);</li>
+  <li>$y=f(x)$ — графік функції (парабола, пряма, корінь тощо).</li></ul>
+  <p>Коли всі лінії побудовано, область — це частина площини, яку вони <b>обмежують з усіх боків</b>. Її й зафарбовуємо.</p>
+  <p><b>Межі інтегрування $a$ і $b$:</b></p>
+  <ul><li>якщо область обмежують прямі $x=a$ і $x=b$ (або вісь $Oy$: $x=0$), беремо їх;</li>
+  <li>якщо зліва чи справа графіки зустрічаються — розв’язуємо $y_1=y_2$, тобто знаходимо <b>точки перетину</b>; їхні абсциси й будуть межами;</li>
+  <li>якщо область лежить між графіком і віссю $Ox$ — межі дають нулі функції ($f(x)=0$).</li></ul>
+  <p><b>Площа:</b> $S=\int_{a}^{b}\left(y_{верх}-y_{низ}\right)dx$. Верхню й нижню лінію визначте за малюнком. Якщо графік функції над віссю $Ox$, то площа дорівнює інтегралу; якщо під віссю $Ox$ — площа дорівнює інтегралу зі знаком «мінус».</p>
+  <p><b>Швидка формула (необов’язково; парабола й пряма, або дві параболи):</b> якщо $x_1$, $x_2$ — абсциси точок перетину, а різниця «верхня − нижня» має вигляд $k\,(x-x_1)(x_2-x)$ (де $k>0$ — числовий множник перед $x^2$), то $S=\frac{k\,(x_2-x_1)^3}{6}$. Наприклад, $y=x^2$ і $y=x+2$: $x_1=-1$, $x_2=2$, $S=\frac{1\cdot 27}{6}=\frac{9}{2}$.</p>`
+,
+ L`<p><b>Властивості визначеного інтеграла</b> (функції неперервні, $k$ — стала):</p>
+  <ul><li><b>Розбиття:</b> $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$</li>
+  <li><b>Сума:</b> $\int_{a}^{b}\left(f(x)+g(x)\right)dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$ (так само для різниці)</li>
+  <li><b>Сталий множник:</b> $\int_{a}^{b}k\,f(x)\,dx=k\int_{a}^{b}f(x)\,dx$</li>
+  <li><b>Зміна меж:</b> $\int_{a}^{b}f(x)\,dx=-\int_{b}^{a}f(x)\,dx$; також $\int_{a}^{a}f(x)\,dx=0$</li>
+  <li><b>Парна/непарна функція</b> на $[-a;\,a]$: для парної $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$, для непарної $\int_{-a}^{a}f(x)\,dx=0$</li>
+  <li><b>Знак:</b> якщо $f(x)\ge 0$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\ge 0$; якщо $f(x)\le 0$, то $\int_{a}^{b}f(x)\,dx\le 0$</li>
+  <li><b>Порівняння:</b> якщо $f(x)\ge g(x)$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\ge\int_{a}^{b}g(x)\,dx$</li></ul>
+  <p style="border-left:4px solid #b3261e;padding-left:10px"><b>Важливо:</b> <b>площа завжди додатна</b>, навіть якщо фігура лежить під віссю $Ox$, а <b>інтеграл може бути від’ємним</b>. Для фігури під віссю $S=-\int_{a}^{b}f(x)\,dx$.</p>`,
+ L`<p>Якщо функція <b>кілька разів змінює знак</b> (або графіки кілька разів перетинаються), інтеграл по всьому відрізку не дає площі. Треба розбити відрізок на частини.</p>
+  <p><b>Алгоритм:</b></p>
+  <ul><li>знайти нулі функції $f(x)=0$ (або точки перетину $f(x)=g(x)$) на відрізку $[a;\,b]$;</li>
+  <li>розбити відрізок цими точками на частини, на кожній знак сталий;</li>
+  <li>частини над віссю $Ox$ беремо з «+», під віссю — з «−»: $S=\int_{a}^{c_1}f(x)\,dx-\int_{c_1}^{c_2}f(x)\,dx+\int_{c_2}^{b}f(x)\,dx$ (знаки залежать від розташування частин);</li>
+  <li>кожен інтеграл обчислити звичайними дробами та додати площі частин.</li></ul>
+  <p style="border-left:4px solid #b3261e;padding-left:10px"><b>Площа ≠ інтеграл.</b> Площа $S=S_1+S_2+S_3+\dots$ — сума площ частин, вона завжди додатна. Інтеграл $\int_{a}^{b}f(x)\,dx=I_1+I_2+I_3+\dots$ — сума зі знаками: частини під віссю дають від’ємні $I_k$. Тому інтеграл по відрізку може бути меншим за площу, нулем чи від’ємним.</p>
+  <p>Точка дотику (графіки лише торкаються, знак не змінюється) відрізок не розбиває.</p>`
+];
+
+/* ---------- керування сценами ---------- */
+let cur=0;const sc=()=>SC[cur];
+const NAMES=['Криволінійна трапеція','Від’ємна функція','Між двома графіками','Розбиття та парність','Інші функції','Область за рівняннями','Властивості інтеграла','Площа з кількома частинами'];
+const ORDER=[6,0,1,3,2,7,5,4];
+$('tabs').innerHTML=ORDER.map((i,k)=>`<button class="tab" type="button" data-i="${i}">${NAMES[i]}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.i!==undefined)setTab(+b.dataset.i)});
+function rebuild(){const s=sc();$('ctl').innerHTML=s.ctl();bind();sync()}
+function bind(){const s=sc();
+ $('ctl').querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{const k=el.dataset.k;s.st[k]=el.type==='checkbox'?el.checked:+el.value;s.norm&&s.norm(k);s.chg&&s.chg(k);sync()}));
+ $('ctl').querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{s.act&&s.act(b.dataset.act);sync()}))}
+function sync(){const s=sc();s.prep();
+ $('ctl').querySelectorAll('[data-k]').forEach(el=>{const v=s.st[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+ $('ctl').querySelectorAll('[data-o]').forEach(o=>{o.innerHTML=M(fmt(s.st[o.dataset.o]))});
+ $('ctl').querySelectorAll('[data-showif]').forEach(el=>{el.style.display=s.st[el.dataset.showif]?'':'none'});
+ $('ctl').querySelectorAll('[data-isk]').forEach(b=>b.classList.toggle('pri',String(s.st[b.dataset.isk])===b.dataset.isv))}
+$('ctl').addEventListener('keydown',e=>{if(e.target&&e.target.id==='cf'&&e.key==='Enter'){SC[3].act('cf');sync()}});
+let lastCap='',lastRes='',lastLeg='';
+function setTab(i){cur=i;const s=sc();s.st.dir=0;s.st.pdir=0;s.st.auto=false;
+ [...$('tabs').children].forEach(b=>{if(b.dataset.i!==undefined)b.classList.toggle('active',+b.dataset.i===i)});
+ $('ttl').textContent=s.title;$('tag').innerHTML=s.tag;$('info').innerHTML=T(INFO[i]);lastCap=lastRes=lastLeg='';rebuild()}
+function draw(){const s=sc(),nf=!!(s.noFig&&s.noFig());cv.style.display=nf?'none':'';$('leg').style.display=nf?'none':'';if(!nf){s.prep();fitCanvas();grid();LG=[];clipOn();s.draw();g.restore();s.over&&s.over();s.handles().forEach(drawHandle)}else LG=[];
+ const c=s.cap(),r=s.res(),lk=JSON.stringify(LG);
+ if(c!==lastCap){lastCap=c;$('cap').innerHTML=T(c)}
+ if(r!==lastRes){lastRes=r;$('res').innerHTML=r.indexOf('$')>=0?T(r):r}
+ if(lk!==lastLeg){lastLeg=lk;$('leg').innerHTML=LG.map(([t,c])=>`<span class="lg"><i class="sw" style="background:${c}"></i>${T(t)}</span>`).join('')}}
+let last=0;
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;const s=sc();if(s.tick)s.tick(dt);if(s.anim&&s.anim())sync();draw();requestAnimationFrame(frame)}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left;let best=null,bd=20;for(const h of sc().handles()){const d=Math.abs(X(h.x)-px);if(d<bd){bd=d;best=h}}if(best){drag=best;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left;
+ if(drag){drag.set(iX(px));const s=sc();if(s.st.dir!==undefined)s.st.dir=0;sync();return}
+ let near=false;for(const h of sc().handles())if(Math.abs(X(h.x)-px)<20)near=true;cv.style.cursor=near?'grab':'default'});
+const endDrag=()=>{drag=null;cv.style.cursor='default'};
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+addEventListener('resize',size);
+
+/* ================= Тренувальні вправи ================= */
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+/* ---------- допоміжне для задач у форматі НМТ ---------- */
+const LET=['А','Б','В','Г','Д'];
+const simp=(f,a,b)=>{const n=2000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+const fe=(d,x)=>{switch(d.k){case'p':{let r=0;for(let i=d.c.length-1;i>=0;i--)r=r*x+d.c[i];return r}case'sq':return Math.sqrt(x);case'inv':return 1/x;case'inv2':return 1/(x*x);case'sin':return Math.sin(x);case'cos':return Math.cos(x);case'exp':return Math.exp(x)}return NaN};
+const pp=(...c)=>({k:'p',c}),FSQ={k:'sq'},FSIN={k:'sin'},FCOS={k:'cos'};
+
+const qopts=(R,extra)=>{const key=q=>texQ(q),s=q=>'$'+texQ(q)+'$',seen=new Set([key(R)]),w=[],add=q=>{const k=key(q);if(!seen.has(k)){seen.add(k);w.push(s(q))}};
+ (extra||[]).forEach(add);
+ shuffle([R.mul(Qi(2)),R.mul(Qi(1,2)),R.add(Qi(1)),R.sub(Qi(1)),R.neg(),R.add(Qi(1,2)),R.mul(Qi(3)),R.mul(Qi(1,3)),R.add(Qi(2))]).forEach(add);
+ const cor=s(R),a=shuffle([cor,...w.slice(0,4)]);return{a,c:a.indexOf(cor)}};
+const pit=k=>k===0?'0':k===2?L`\pi`:k===4?L`2\pi`:k===1?L`\frac{\pi}{2}`:L`\frac{3\pi}{2}`;
+/* малюнок до задачі: spec = {v:[x0,x1,y0,y1], fn:[[опис,колір]], fl:[[верх,низ,a,b,колір]], vl:[x...], pi:1} */
+function drawFig(c,sp){const ctx=c.getContext('2d'),D=window.devicePixelRatio||1,[x0,x1,y0,y1]=sp.v,par=c.parentElement,avail=Math.min(520,Math.max(260,(par?par.clientWidth:520)-6)),
+ pl=36,pr=28,pt=24,pb=32,dx=x1-x0,dy=y1-y0,s=Math.min((avail-pl-pr)/dx,300/dy),w=Math.round(pl+pr+s*dx),h=Math.round(pt+pb+s*dy);
+ c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*D);c.height=Math.round(h*D);ctx.setTransform(D,0,0,D,0,0);
+ const X=x=>pl+(x-x0)*s,Y=y=>pt+(y1-y)*s,CO={bl:BL,gr:GR,rd:RD},L0=pl,R0=w-pr,T0=pt,B0=h-pb,fs=14;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+ let st=niceStep(Math.max(dx,dy));while(s*st<30)st=nextNice(st);const sx=sp.pi?Math.PI/2:st;
+ const ax=x0<=0&&x1>=0?X(0):L0,ay=y0<=0&&y1>=0?Y(0):B0,kx0=Math.ceil(x0/sx-1e-9),kx1=Math.floor(x1/sx+1e-9),ky0=Math.ceil(y0/st-1e-9),ky1=Math.floor(y1/st+1e-9);
+ ctx.strokeStyle='#e4e8ef';ctx.lineWidth=1;ctx.beginPath();for(let k=kx0;k<=kx1;k++){const px=Math.round(X(k*sx))+.5;ctx.moveTo(px,T0);ctx.lineTo(px,B0)}for(let k=ky0;k<=ky1;k++){const py=Math.round(Y(k*st))+.5;ctx.moveTo(L0,py);ctx.lineTo(R0,py)}ctx.stroke();
+ ctx.save();ctx.beginPath();ctx.rect(L0,T0,R0-L0,B0-T0);ctx.clip();
+ for(const f of sp.fl||[]){const[tp,bt,a,b,co]=f,n=Math.max(40,Math.ceil((b-a)*s/2)),P=new Path2D();let ok=true;
+  for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=tp?fe(tp,x):0;i?P.lineTo(X(x),Y(y)):P.moveTo(X(x),Y(y))}
+  for(let i=n;i>=0;i--){const x=a+(b-a)*i/n,y=bt?fe(bt,x):0;P.lineTo(X(x),Y(y))}P.closePath();ctx.fillStyle=co==='rd'?'rgba(179,38,30,.30)':co==='gr'?'rgba(27,122,58,.28)':'rgba(79,109,154,.40)';ctx.fill(P)}
+ ctx.restore();
+ ctx.strokeStyle=INK;ctx.fillStyle=INK;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(L0,ay);ctx.lineTo(R0+8,ay);ctx.moveTo(ax,B0);ctx.lineTo(ax,T0-8);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(R0+17,ay);ctx.lineTo(R0+6,ay-5);ctx.lineTo(R0+6,ay+5);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(ax,T0-17);ctx.lineTo(ax-5,T0-6);ctx.lineTo(ax+5,T0-6);ctx.closePath();ctx.fill();
+ ctx.font=fs+'px '+SERIF;ctx.lineWidth=1.4;ctx.lineJoin='round';
+ const ht=(t,x,y)=>{ctx.save();ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeText(t,x,y);ctx.restore();ctx.fillText(t,x,y)};
+ const piL=k=>{const sg=k<0?'−':'',a=Math.abs(k);return sg+(a%2===0?(a/2===1?'π':(a/2)+'π'):(a===1?'π/2':a+'π/2'))};
+ ctx.textAlign='center';for(let k=kx0;k<=kx1;k++){if(!k)continue;const px=X(k*sx);ctx.beginPath();ctx.moveTo(px,ay-4);ctx.lineTo(px,ay+4);ctx.stroke();ht(sp.pi?piL(k):fmt(k*sx),px,ay+fs+8)}
+ ctx.textAlign='right';for(let k=ky0;k<=ky1;k++){if(!k)continue;const py=Y(k*st);ctx.beginPath();ctx.moveTo(ax-4,py);ctx.lineTo(ax+4,py);ctx.stroke();ht(fmt(k*st),ax-8,py+fs*.33)}
+ ctx.font='19px '+SERIF;ctx.textAlign='right';ctx.fillText('x',w-4,ay-10);ctx.textAlign='left';ctx.fillText('y',ax+10,T0-2);
+ ctx.save();ctx.beginPath();ctx.rect(L0,T0-4,R0-L0,B0-T0+8);ctx.clip();
+ for(const[x,d]of sp.vl||[]){ctx.setLineDash([5,4]);ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(X(x),Y(0));ctx.lineTo(X(x),Y(d?fe(d,x):y1));ctx.stroke();ctx.setLineDash([])}
+ for(const[d,co,lab]of sp.fn||[]){ctx.beginPath();let pen=false;const lo=sp.lo&&sp.lo[d.k]!==undefined?Math.max(x0,sp.lo[d.k]):x0;for(let i=0;i<=400;i++){const x=lo+(x1-lo)*i/400,y=fe(d,x);if(!isFinite(y)||Math.abs(y)>1e4){pen=false;continue}pen?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y));pen=true}ctx.strokeStyle=CO[co]||BL;ctx.lineWidth=3.2;ctx.lineJoin='round';ctx.stroke()}
+ ctx.restore();
+ for(const[x,y,t,co]of sp.lb||[]){ctx.font='700 17px '+SERIF;ctx.textAlign='center';ctx.fillStyle=CO[co]||INK;ht(t,X(x),Y(y))}}
+
+/* ---------- специфікації задач із точною раціональною відповіддю ---------- */
+const pt3_=0;
+const pt3=(b,c)=>'x^2'+(b?(b>0?'+':'-')+(Math.abs(b)===1?'':Math.abs(b))+'x':'')+(c?(c>0?'+':'-')+Math.abs(c):'');
+
+/* ---------- покрокові розв’язання: без допоміжних F(x), одразу первісна та її приріст ---------- */
+const LN=(...a)=>a.filter(t=>t).map(t=>'<div class="ln">'+t+'</div>').join('');
+const sjoin=a=>a.reduce((s,t,i)=>i?(t.charAt(0)==='-'?s+t:s+'+'+t):t,'');
+const wrapB=t=>/.[+-]/.test(t.replace(/\^\{[^}]*\}/g,''))?'\\left('+t+'\\right)':t;
+const FsubT=(co,x)=>{if(x===0)return{t:'0',v:'0',s:Qi(0),z:1};const cq=coQ(co),T=[],V=[];let sum=Qi(0);
+ cq.forEach((c,i)=>{if(c.n===0n)return;const q=c.mul(Qi(1,i+1)),aq=q.abs(),one=aq.n===1n&&aq.d===1n,xp=x<0?'('+x+')':''+x,pw=i+1===1?xp:xp+'^{'+(i+1)+'}',val=q.mul(Qi(x**(i+1)));
+  T.push((q.n<0n?'-':'')+(one?'':texQ(aq)+'\\cdot{}')+pw);V.push(texQ(val));sum=sum.add(val)});
+ T.reverse();V.reverse();return{t:T.length?sjoin(T):'0',v:V.length?sjoin(V):'0',s:sum}};
+const incrTex=(co,a,b)=>{const ints=Number.isInteger(a)&&Number.isInteger(b),qa=Number.isInteger(a)?Qi(a):qf(a),qb=Number.isInteger(b)?Qi(b):qf(b),p=mkP(...co),Fb=p.Fq(qb),Fa=p.Fq(qa),an=wrapB(antiTex(co)),fa=ints?a:fmt(a),fb=ints?b:fmt(b);
+ let l1=an+'\\evalat{'+fa+'}{'+fb+'}',l2,lm='';
+ if(!ints){l2='='+chainSub(Fb,Fa)}
+ else{const vb=FsubT(co,b),va=FsubT(co,a);
+  if(a===0){l1+='='+vb.t;l2='='+vb.v+(vb.v===texQ(Fb)?'':'='+texQ(Fb))+decTex(Fb)}
+  else{lm='=\\left('+vb.t+'\\right)-\\left('+va.t+'\\right)';
+   const same=vb.v===texQ(Fb)&&va.v===texQ(Fa);l2=(same?'=':'=\\left('+vb.v+'\\right)-\\left('+va.v+'\\right)=')+chainSub(Fb,Fa)}}
+ return{l1,lm,l2,Fb,Fa,I:Fb.sub(Fa),an}};
+/* інтеграл із заданим записом підінтегральної функції fx: ∫ fx dx = первісна|межі = … */
+const whyL=co=>{const T=[];coQ(co).forEach((q,i)=>{if(q.n===0n)return;const a=Array(i+1).fill(0);a[i]=co[i];const A=coQ(a);T.push(polyTex(A,0)+'\\to '+polyTex(A.map((v,j)=>v.mul(Qi(1,j+1))),1))});
+ return T.length?L`<b>Первісна</b> (кожен доданок: степінь збільшуємо на $1$ і ділимо на новий степінь): $${T.join(',\ \ ')}$.`:''};
+const nlF=(co,a,b,fx,hd,why)=>{const r=incrTex(co,a,b);return LN(why?whyL(co):'',L`$${hd||''}\int_{${a}}^{${b}}${fx}\,dx=${r.l1}$`,r.lm?L`$${r.lm}$`:'',L`$${r.l2}$`)};
+const subCo=(A,B)=>{const a=coQ(A),b=coQ(B),n=Math.max(a.length,b.length),D=[];for(let i=0;i<n;i++){const q=(a[i]||Qi(0)).sub(b[i]||Qi(0));D.push([Number(q.n),Number(q.d)])}return D};
+const nlP=(co,a,b,o)=>{o=o||{};const r=incrTex(co,a,b),pt=wrapB(polyTex(coQ(co),0));
+ return LN(o.pre,o.nowhy?'':whyL(co),L`$${o.hd||''}\int_{${a}}^{${b}}${pt}\,dx=${r.l1}$`,r.lm?L`$${r.lm}$`:'',L`$${r.l2}$`,typeof o.fin==='function'?o.fin(r.I):o.fin)};
+const SPECS={
+ trap:()=>{const[c,m]=pick([[1,2],[1,3],[2,1],[2,2],[3,1],[3,2],[4,1],[5,1]]),R=Qi(c*m**3,3),d=pp(0,0,c),cc=c===1?'':c,ym=c*m*m;
+  return{t:'Площа криволінійної трапеції',q:L`На рисунку зображено графік функції $y=${cc}x^2$. Знайдіть площу зафарбованої фігури, обмеженої графіком, віссю $Ox$ та прямою $x=${m}$.`,R,ex:[Qi(c*m*m),Qi(c*m**3),Qi(c*m**3,2)],
+   h:L`$S=\int_{0}^{${m}}${cc}x^2\,dx$. Первісна для $${cc}x^2$ — це $${c===3?'x^3':L`\frac{${cc}x^3}{3}`}$.`,e:nlP([0,0,c],0,m,{hd:'S=',pre:L`Площа криволінійної трапеції дорівнює інтегралу від функції по відрізку.`,fin:L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`}),
+   fig:{v:[-.7,m+.9,-.14*ym,ym*1.15],fn:[[d,'bl']],fl:[[d,null,0,m,'bl']],vl:[[m,d]]},chk:()=>simp(x=>c*x*x,0,m)}},
+ cubic:()=>{const[m,k]=pick([[1,1],[2,1],[1,2],[1,3],[2,1]]),kc=k===1?'':k,R=Qi(k*m**4,4),d=pp(0,0,0,k),ym=k*m**3,F=k===4?'x^4':L`\frac{${kc}x^4}{4}`;
+  return{t:'Площа під кубічною параболою',q:L`На рисунку зображено графік функції $y=${kc}x^3$. Знайдіть площу фігури, обмеженої цим графіком, віссю $Ox$ та прямою $x=${m}$.`,R,ex:[Qi(k*m**3,3),Qi(k*m**4),Qi(k*m**3)],
+   h:L`$S=\int_{0}^{${m}}${kc}x^3\,dx$, первісна: $${F}$.`,e:nlP([0,0,0,k],0,m,{hd:'S=',pre:L`Площа криволінійної трапеції дорівнює інтегралу від функції по відрізку.`,fin:L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`}),
+   fig:{v:[-.7,m+.9,-.12*ym,ym*1.12],fn:[[d,'bl']],fl:[[d,null,0,m,'bl']],vl:[[m,d]]},chk:()=>simp(x=>k*x**3,0,m)}},
+ hline:()=>{const k=pick([1,4,9]),s=Math.sqrt(k),R=Qi(4*k*s,3),P1=pp(k),P2=pp(0,0,1);
+  return{t:'Парабола та пряма',q:L`Знайдіть площу фігури, обмеженої параболою $y=x^2$ та прямою $y=${k}$ (див. рисунок).`,R,ex:[Qi(2*k*s,3),Qi(k*s),Qi(8*k*s,3)],
+   h:L`Точки перетину: $x^2=${k}$, тобто $x=\pm${s}$. Зверху пряма, знизу парабола; фігура симетрична відносно $Oy$.`,e:nlP([k,0,-1],0,s,{hd:'S_1=',pre:L`Фігура симетрична відносно осі $Oy$, тому $S=2S_1$, де $S_1$ — площа правої половини (зверху пряма $y=${k}$, знизу парабола).`,fin:I=>L`<b>Відповідь:</b> $S=2S_1=2\cdot{}${texP(I)}=${texQ(R)}$ кв. од.`}),
+   fig:{v:[-s-1.1,s+1.1,-.16*k,1.3*k],fn:[[P1,'gr'],[P2,'bl']],fl:[[P1,P2,-s,s,'bl']],vl:[]},chk:()=>simp(x=>k-x*x,-s,s)}},
+ ml:()=>{const m=ri(2,5),R=Qi(m**3,6),P1=pp(0,m),P2=pp(0,0,1);
+  return{t:'Парабола та пряма',q:L`Знайдіть площу фігури, обмеженої параболою $y=x^2$ та прямою $y=${m}x$ (див. рисунок).`,R,ex:[Qi(m**3,3),Qi(m**3,2),Qi(m*m,2)],
+   h:L`Точки перетину: $x^2=${m}x$, тож $x=0$ та $x=${m}$. Зверху пряма: $S=\int_{0}^{${m}}(${m}x-x^2)\,dx$.`,e:nlP([0,m,-1],0,m,{hd:'S=',pre:L`Зверху пряма $y=${m}x$, знизу парабола $y=x^2$: під знаком інтеграла «верхня мінус нижня».`,fin:L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`}),
+   fig:{v:[-.8,m+.9,-.14*m*m,1.15*m*m],fn:[[P1,'gr'],[P2,'bl']],fl:[[P1,P2,0,m,'bl']],vl:[]},chk:()=>simp(x=>m*x-x*x,0,m)}},
+ roots:()=>{const p=ri(-4,1),q=p+ri(2,5),R=Qi((q-p)**3,6),d=pp(p*q,-(p+q),1),w=q-p,yv=-(w*w)/4;
+  return{t:'Парабола та вісь Ox',q:L`На рисунку зображено графік функції $y=${pt3(-(p+q),p*q)}$. Знайдіть площу зафарбованої фігури.`,R,ex:[Qi(w**3,3),Qi(w**3,2),Qi(w*w,2)],
+   h:L`Нулі функції: $x=${p}$ та $x=${q}$ (корені рівняння). Між ними графік під віссю, тому $S=-\int_{${p}}^{${q}}f(x)\,dx$.`,e:nlP([p*q,-(p+q),1],p,q,{hd:'I=',pre:L`Між нулями $x=${p}$ та $x=${q}$ графік під віссю $Ox$, тому інтеграл $I$ від’ємний, а площа $S=-I$.`,fin:L`<b>Відповідь:</b> $S=-I=-\left(${texQ(R.neg())}\right)=${texQ(R)}$ кв. од.`}),
+   fig:{v:[p-1.1,q+1.1,yv*1.35,Math.max(1.5,-yv*.45)],fn:[[d,'bl']],fl:[[null,d,p,q,'rd']],vl:[]},chk:()=>simp(x=>-(x*x-(p+q)*x+p*q),p,q)}},
+ neg:()=>{const m=ri(2,5),R=Qi(-(m**3),6),d=pp(0,-m,1),yv=-(m*m)/4;
+  return{t:'Інтеграл від’ємної функції',q:L`На рисунку зображено графік функції $y=f(x)=x^2-${m}x$. Чому дорівнює $\int_{0}^{${m}}f(x)\,dx$?`,R,ex:[Qi(m**3,6),Qi(m**3,3),Qi(-(m**3),3)],
+   h:L`Функція від’ємна на $(0;\,${m})$, тому інтеграл від’ємний.`,e:nlP([0,-m,1],0,m,{pre:L`Функція від’ємна на $(0;\,${m})$, тому й інтеграл буде від’ємним.`,fin:L`<b>Відповідь:</b> $${texQ(R)}$.`}),
+   fig:{v:[-.9,m+.9,yv*1.5,Math.max(1,-yv*.8)],fn:[[d,'bl']],fl:[[null,d,0,m,'rd']],vl:[]},chk:()=>simp(x=>x*x-m*x,0,m)}},
+ lobes:()=>{const k=pick([1,4]),sq=Math.sqrt(k),v=pick([0,0,1]);
+  if(v===1)return{t:'Дві частини фігури',q:L`Знайдіть площу фігури, обмеженої графіками функцій $y=x^2$ та $y=x^4$ (див. рисунок).`,R:Qi(4,15),ex:[Qi(2,15),Qi(8,15),Qi(2,3),Qi(1,3)],
+   h:L`Графіки перетинаються в точках $x=-1,\ 0,\ 1$ ($x^2=x^4\Rightarrow x^2(1-x^2)=0$). Фігура симетрична відносно $Oy$.`,e:nlP([0,0,1,0,-1],0,1,{hd:'S_1=',pre:L`Фігура симетрична відносно осі $Oy$, тому $S=2S_1$, де $S_1$ — права половина (зверху $y=x^2$, знизу $y=x^4$).`,fin:I=>L`<b>Відповідь:</b> $S=2S_1=2\cdot{}${texP(I)}=\frac{4}{15}$ кв. од.`}),
+   fig:{v:[-1.7,1.7,-.3,1.4],fn:[[pp(0,0,1),'bl'],[pp(0,0,0,0,1),'gr']],fl:[[pp(0,0,1),pp(0,0,0,0,1),-1,1,'bl']],vl:[]},chk:()=>simp(x=>x*x-x**4,-1,1)};
+  const d1=pp(0,0,0,1),d2=pp(0,k),R=Qi(k*k,2),kx=k===1?'x':k+'x';
+  return{t:'Дві частини фігури',q:L`Знайдіть площу фігури, обмеженої графіками функцій $y=x^3$ та $y=${kx}$ (див. рисунок).`,R,ex:[Qi(0),Qi(k*k),Qi(k*k,4),Qi(2*k*k)],
+   h:L`Графіки перетинаються в точках $x=-${sq},\ 0,\ ${sq}$. Фігура складається з двох рівних частин (симетрія відносно початку координат).`,e:nlP([0,k,0,-1],0,sq,{hd:'S_1=',pre:L`Дві частини рівні (симетрія відносно початку координат): $S=2S_1$, де $S_1$ — площа на $[0;\,${sq}]$ (зверху $y=${kx}$, знизу $y=x^3$).`,fin:I=>L`<b>Відповідь:</b> $S=2S_1=2\cdot{}${texP(I)}=${texQ(R)}$ кв. од.`}),
+   fig:{v:[-sq-.7,sq+.7,-k*sq*1.3,k*sq*1.3],fn:[[d1,'bl'],[d2,'gr']],fl:[[d1,d2,-sq,0,'bl'],[d2,d1,0,sq,'bl']],vl:[]},chk:()=>simp(x=>Math.abs(k*x-x*x*x),-sq,sq)}},
+ sqline:()=>{const n=pick([1,1,2,3]),d1=FSQ,d2=pp(0,1/n),B=n*n,R=Qi(n**3,6),ln=n===1?'x':L`\frac{x}{${n}}`;
+  return{t:'Корінь та пряма',q:L`Знайдіть площу фігури, обмеженої графіками $y=\sqrt{x}$ та $y=${ln}$ (див. рисунок).`,R,ex:[Qi(n**3,3),Qi(n**3,2),Qi(2*n**3,3),Qi(n**3,12)],
+   h:L`Точки перетину: $\sqrt{x}=${ln}\Rightarrow x=0$ та $x=${B}$. На $[0;\,${B}]$ корінь вищий за пряму.`,e:LN(L`Зверху корінь, знизу пряма: під знаком інтеграла «верхня мінус нижня». Первісна для $\sqrt{x}$ — це $\frac{2}{3}x\sqrt{x}$, для $${ln}$ — це $\frac{x^2}{${2*n}}$. Тут $\sqrt{${B}}=${n}$.`,L`$S=\int_{0}^{${B}}\left(\sqrt{x}-${ln}\right)dx=\left(\frac{2}{3}x\sqrt{x}-\frac{x^2}{${2*n}}\right)\evalat{0}{${B}}=\frac{2}{3}\cdot{}${B}\cdot{}${n}-\frac{${B}^2}{${2*n}}$`,L`$=${chainSub(Qi(2*n**3,3),Qi(B*B,2*n))}$`,L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`),
+   fig:{v:[-.3,B+.7,-.2*n,n*1.3],fn:[[d1,'bl'],[d2,'gr']],fl:[[d1,d2,0,B,'bl']],vl:[]},chk:()=>simp(x=>Math.sqrt(x)-x/n,0,B)}},
+ sqrt:()=>{const m=ri(2,4),R=Qi(2*(m**3-1),3);
+  return{t:'Інтеграл від кореня',q:L`Обчисліть $\int_{1}^{${m*m}}\sqrt{x}\,dx$.`,R,ex:[Qi(m**3-1),Qi(m*m-1,2),Qi(2*m**3,3)],
+   h:L`Первісна функції $\sqrt{x}$ — це $\frac{2}{3}x\sqrt{x}$.`,e:LN(L`Запишемо $\sqrt{x}=x^{\frac{1}{2}}$. Первісна: $\frac{x^{\frac{3}{2}}}{\frac{3}{2}}=\frac{2}{3}x\sqrt{x}$. Перевірка: $\left(\frac{2}{3}x^{\frac{3}{2}}\right)'=x^{\frac{1}{2}}=\sqrt{x}$.`,L`Тут $\sqrt{${m*m}}=${m}$ та $\sqrt{1}=1$.`,L`$\int_{1}^{${m*m}}\sqrt{x}\,dx=\frac{2}{3}x\sqrt{x}\evalat{1}{${m*m}}=\frac{2}{3}\cdot{}${m*m}\cdot{}${m}-\frac{2}{3}\cdot{}1\cdot{}1$`,L`$=${chainSub(Qi(2*m**3,3),Qi(2,3))}$`),chk:()=>simp(Math.sqrt,1,m*m)}},
+ inv2:()=>{const a=ri(1,3),b=a+ri(1,3),R=Qi(b-a,a*b),fr=(n,d)=>d===1?`${n}`:`\\frac{${n}}{${d}}`;
+  return{t:'Інтеграл від $\\frac{1}{x^2}$',q:L`Обчисліть $\int_{${a}}^{${b}}\frac{dx}{x^2}$.`,R,ex:[Qi(1,b),Qi(b-a),Qi(1,b*b),Qi(b+a,a*b)],
+   h:L`$\frac{1}{x^2}=x^{-2}$, первісна: $-\frac{1}{x}$.`,e:LN(L`Запишемо $\frac{1}{x^2}=x^{-2}$. Первісна: $\frac{x^{-1}}{-1}=-\frac{1}{x}$. Перевірка: $\left(-\frac{1}{x}\right)'=\frac{1}{x^2}$.`,L`$\int_{${a}}^{${b}}\frac{1}{x^2}\,dx=-\frac{1}{x}\evalat{${a}}{${b}}$`,L`$=${chainSub(Qi(-1,b),Qi(-1,a))}$`),chk:()=>simp(x=>1/(x*x),a,b)}},
+
+ regA:()=>{const c=ri(1,3),m=ri(2,3),R=Qi(m**3,3).add(Qi(c*m)),d=pp(c,0,1);
+  return{t:'Область, задана лініями',q:L`Знайдіть площу області, обмеженої лініями $y=x^2${c?'+'+c:''}$, $y=0$, $x=0$ та $x=${m}$.`,R,ex:[Qi(m**3,3),Qi(c*m),Qi(m**3,3).mul(Qi(c)),R.add(Qi(c))],
+   h:L`Побудуйте лінії по одній: парабола, вісь $Ox$, вісь $Oy$, пряма $x=${m}$. Область лежить під параболою над віссю $Ox$ між $x=0$ та $x=${m}$.`,e:nlP([c,0,1],0,m,{hd:'S=',pre:L`Область лежить під параболою над віссю $Ox$ між $x=0$ та $x=${m}$.`,fin:L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`}),
+   fig:{v:[-.9,m+.9,-.14*(m*m+c),(m*m+c)*1.15],fn:[[d,'bl']],fl:[[d,null,0,m,'bl']],vl:[[0,d],[m,d]]},chk:()=>simp(x=>x*x+c,0,m)}},
+ regB:()=>{const p=pick([-1,0,1]),q=p+ri(2,3),sl=p+q,ic=-p*q,R=Qi((q-p)**3,6),par=pp(0,0,1),ln=pp(ic,sl),lt=sl===0?''+ic:(sl===1?'x':sl+'x')+(ic?(ic>0?'+':'')+ic:'');
+  return{t:'Область між параболою та прямою',q:L`Знайдіть площу області, обмеженої параболою $y=x^2$ та прямою $y=${lt}$.`,R,ex:[Qi((q-p)**3,3),Qi((q-p)**3,2),Qi((q-p)**2,2),Qi(q*q*q-p*p*p,3)],
+   h:L`Знайдіть точки перетину: $x^2=${lt}$. Між ними пряма вища за параболу.`,e:nlP([ic,sl,-1],p,q,{hd:'S=',pre:L`$x^2${sl===0?'':'-'+(sl===1?'':sl)+'x'}${ic?(-ic>0?'+':'-')+Math.abs(ic):''}=0\Rightarrow x_1=${p},\ x_2=${q}$. На $[${p};\,${q}]$ пряма вища за параболу: «верхня мінус нижня».`,fin:L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`}),
+   fig:{v:[Math.min(p,0)-1.1,q+1.1,-.1*Math.max(q*q,sl*q+ic),1.15*Math.max(q*q,sl*q+ic,1)],fn:[[ln,'gr'],[par,'bl']],fl:[[ln,par,p,q,'bl']],vl:[]},chk:()=>simp(x=>sl*x+ic-x*x,p,q)}},
+ sym:()=>{const q=ri(1,3),R=Qi(18*q);
+  return{t:'Парність і симетричні межі',q:L`Обчисліть $\int_{-3}^{3}\left(2x^3+${q===1?'':q}x^2\right)dx$.`,R,ex:[Qi(0),Qi(9*q),Qi(36*q)],
+   h:L`Доданок $2x^3$ непарний — його внесок дорівнює $0$. Парний доданок: $2\int_{0}^{3}${q===1?'':q}x^2\,dx$.`,e:nlP([0,0,q,2],-3,3,{fin:L`<b>Відповідь:</b> $${18*q}$. Непарний доданок $2x^3$ дав $0$, увесь внесок — від $${q===1?'':q}x^2$.`}),chk:()=>simp(x=>2*x**3+q*x*x,-3,3)}},
+ comb:()=>{const p=ri(2,3),q=ri(2,3),A=ri(2,6),B=ri(1,3),r=ri(1,3),R=Qi(p*A-q*B+2*r);
+  return{t:'Властивості інтеграла',q:L`Відомо, що $\int_{0}^{2}f(x)\,dx=${A}$ та $\int_{0}^{2}g(x)\,dx=${B}$. Знайдіть $\int_{0}^{2}\left(${p}f(x)-${q}g(x)+${r}\right)dx$.`,R,ex:[Qi(p*A-q*B),Qi(p*A-q*B+r),Qi(p*A+q*B+2*r),Qi(A-B+2*r)],
+   h:L`Сталий множник виносимо, інтеграл суми — сума інтегралів, а $\int_{0}^{2}${r}\,dx=${r}\cdot 2$.`,e:LN(L`Розкладаємо інтеграл за властивостями: $\int_{0}^{2}\left(${p}f(x)-${q}g(x)+${r}\right)dx=${p}\int_{0}^{2}f(x)\,dx-${q}\int_{0}^{2}g(x)\,dx+\int_{0}^{2}${r===1?'':r}\,dx$.`,L`Відомо: $\int_{0}^{2}f(x)\,dx=${A}$, $\int_{0}^{2}g(x)\,dx=${B}$; а $\int_{0}^{2}${r===1?'':r}\,dx=${r===1?'':r}x\evalat{0}{2}=${2*r}$.`,L`Отже, $${p}\cdot{}${A}-${q}\cdot{}${B}+${2*r}=${p*A-q*B+2*r}$.`),chk:()=>p*A-q*B+2*r}},
+ param:()=>{const b=ri(2,6),c=ri(1,3),R=Qi(b),rhs=b*b+c*b,cx=c===1?'':c;
+  return{t:'Знайти межу',q:L`Знайдіть $b>0$, якщо $\int_{0}^{b}\left(2x+${c}\right)dx=${rhs}$.`,R,ex:[Qi(rhs),Qi(b+1),Qi(b-1)],
+   h:L`$\int_{0}^{b}(2x+${c})\,dx=b^2+${cx}b$. Розв’яжіть рівняння $b^2+${cx}b=${rhs}$.`,e:LN(L`$\int_{0}^{b}(2x+${c})\,dx=\left(x^2+${cx}x\right)\evalat{0}{b}=b^2+${cx}b$.`,L`За умовою $b^2+${cx}b=${rhs}$, тобто $b^2+${cx}b-${rhs}=0$.`,L`$D=${c}^2+4\cdot{}${rhs}=${c*c+4*rhs}=${2*b+c}^2$, тому $b=\frac{-${c}\pm ${2*b+c}}{2}$, тобто $b=${b}$ або $b=${-b-c}$.`,L`За умовою $b>0$, тому $b=${b}$.`),chk:()=>Math.abs(simp(x=>2*x+c,0,b)-rhs)<1e-6?b:NaN}},
+ expln:()=>{const k=ri(2,6),R=Qi(k-1);
+  return{t:'Площа під експонентою',q:L`Знайдіть площу фігури, обмеженої графіком $y=e^{x}$, віссю $Ox$ та прямими $x=0$, $x=\ln ${k}$.`,R,ex:[Qi(k),Qi(k+1),Qi(1)],
+   h:L`Первісна для $e^{x}$ — це $e^{x}$. Пам’ятайте: $e^{\ln ${k}}=${k}$.`,e:LN(L`Первісна для $e^{x}$ — це $e^{x}$. Основна властивість логарифма: $e^{\ln ${k}}=${k}$.`,L`$S=\int_{0}^{\ln ${k}}e^{x}\,dx=e^{x}\evalat{0}{\ln ${k}}=e^{\ln ${k}}-e^{0}$`,L`$=${k}-1=${k-1}$, бо $e^{\ln ${k}}=${k}$ та $e^{0}=1$.`),chk:()=>simp(Math.exp,0,Math.log(k))}},
+ lnarea:()=>{const a=ri(0,3),b=a+ri(1,3),k=b-a,pw=n=>n===0?'1':n===1?'e':'e^{'+n+'}';
+  return{t:'Площа під графіком $y=\\frac{1}{x}$',q:L`Знайдіть площу фігури, обмеженої графіком $y=\frac{1}{x}$, віссю $Ox$ та прямими $x=${pw(a)}$, $x=${pw(b)}$.`,R:Qi(k),ex:[Qi(k+1),Qi(k-1)||Qi(2),Qi(1,k),Qi(b+a||3)],
+   h:L`Первісна для $\frac{1}{x}$ — це $\ln x$. Пам’ятайте: $\ln e^{n}=n$.`,e:LN(L`Первісна для $\frac{1}{x}$ — це $\ln x$ (при $x>0$). Нагадаємо: $\ln e^{n}=n$, $\ln 1=0$.`,L`$S=\int_{${pw(a)}}^{${pw(b)}}\frac{1}{x}\,dx=\ln x\evalat{${pw(a)}}{${pw(b)}}=\ln ${pw(b)}-\ln ${pw(a)}$`,L`$=${b}-${a}=${k}$, бо $\ln e^{n}=n$ та $\ln 1=0$.`),chk:()=>simp(x=>1/x,Math.exp(a),Math.exp(b))}},
+ trig:()=>{const T=pick([
+   {fn:'sin',a:0,b:2,R:2,ex:[0,1,4],e:LN(L`$S=\int_{0}^{\pi}\sin x\,dx=-\cos x\evalat{0}{\pi}=-\cos\pi-\left(-\cos 0\right)$`,L`$=-(-1)-(-1)=1+1=2$`)},{fn:'sin',a:0,b:4,R:4,ex:[0,2,8],e:LN(L`На $[0;\,\pi]$ графік над віссю: $I_1=\int_{0}^{\pi}\sin x\,dx=-\cos x\evalat{0}{\pi}=-\cos\pi-\left(-\cos 0\right)=1+1=2$.`,L`На $[\pi;\,2\pi]$ — під віссю: $I_2=\int_{\pi}^{2\pi}\sin x\,dx=-\cos x\evalat{\pi}{2\pi}=-\cos 2\pi-\left(-\cos\pi\right)=-1-1=-2$.`,L`Площа: $S=I_1-I_2=2-(-2)=4$.`)},{fn:'cos',a:0,b:1,R:1,ex:[0,2,3],e:LN(L`$S=\int_{0}^{\frac{\pi}{2}}\cos x\,dx=\sin x\evalat{0}{\frac{\pi}{2}}=\sin\frac{\pi}{2}-\sin 0$`,L`$=1-0=1$`)},{fn:'cos',a:0,b:2,R:2,ex:[0,1,4],e:LN(L`На $\left[0;\,\frac{\pi}{2}\right]$ графік над віссю: $I_1=\int_{0}^{\frac{\pi}{2}}\cos x\,dx=\sin x\evalat{0}{\frac{\pi}{2}}=\sin\frac{\pi}{2}-\sin 0=1-0=1$.`,L`На $\left[\frac{\pi}{2};\,\pi\right]$ — під віссю: $I_2=\int_{\frac{\pi}{2}}^{\pi}\cos x\,dx=\sin x\evalat{\frac{\pi}{2}}{\pi}=\sin\pi-\sin\frac{\pi}{2}=0-1=-1$.`,L`Площа: $S=I_1-I_2=1-(-1)=2$.`)},{fn:'sin',a:2,b:4,R:2,ex:[-2,0,4],e:LN(L`На $[\pi;\,2\pi]$ графік під віссю: $I=\int_{\pi}^{2\pi}\sin x\,dx=-\cos x\evalat{\pi}{2\pi}=-\cos 2\pi-\left(-\cos\pi\right)$`,L`$=-1-1=-2$, тому $S=-I=2$.`)},{fn:'cos',a:1,b:3,R:2,ex:[0,1,4],e:LN(L`Графік під віссю: $I=\int_{\frac{\pi}{2}}^{\frac{3\pi}{2}}\cos x\,dx=\sin x\evalat{\frac{\pi}{2}}{\frac{3\pi}{2}}=\sin\frac{3\pi}{2}-\sin\frac{\pi}{2}$`,L`$=-1-1=-2$, тому $S=-I=2$.`)}]),
+   d=T.fn==='sin'?FSIN:FCOS,nm=T.fn==='sin'?L`\sin x`:L`\cos x`,fl=[];
+  for(let k=T.a;k<T.b;k++){const mid=(k+.5)*Math.PI/2;fl.push([d,null,k*Math.PI/2,(k+1)*Math.PI/2,fe(d,mid)<0?'rd':'bl'])}
+  return{t:'Площа під графіком $\\sin x$ або $\\cos x$',q:L`Знайдіть площу фігури, обмеженої графіком функції $y=${nm}$ та віссю $Ox$ на проміжку $\left[${pit(T.a)};\,${pit(T.b)}\right]$ (див. рисунок).`,R:Qi(T.R),ex:T.ex.map(v=>Qi(v)),
+   h:L`Розбийте проміжок у нулях функції. Де графік під віссю, інтеграл беріть з мінусом. Первісна: ${T.fn==='sin'?L`$-\cos x$`:L`$\sin x$`}.`,e:LN(T.fn==='sin'?L`Первісна для $\sin x$ — це $-\cos x$, бо $(-\cos x)'=\sin x$. Знаємо: $\cos 0=1$, $\cos\frac{\pi}{2}=0$, $\cos\pi=-1$, $\cos 2\pi=1$.`:L`Первісна для $\cos x$ — це $\sin x$, бо $(\sin x)'=\cos x$. Знаємо: $\sin 0=0$, $\sin\frac{\pi}{2}=1$, $\sin\pi=0$, $\sin\frac{3\pi}{2}=-1$.`)+T.e,
+   fig:{v:[-.7,Math.max(T.b,2)*Math.PI/2+.5,-1.45,1.45],pi:1,fn:[[d,'bl']],fl,vl:[]},chk:()=>simp(x=>Math.abs(fe(d,x)),T.a*Math.PI/2,T.b*Math.PI/2)}}
+};
+const asChoice=k=>()=>{const x=SPECS[k]();const o=qopts(x.R,x.ex);return{t:x.t,q:x.q,type:'choice',a:o.a,c:o.c,h:x.h,e:x.e,fig:x.fig,cv:x.R.num(),chk:x.chk}};
+const asNumber=k=>()=>{const x=SPECS[k]();return{t:x.t,q:x.q,type:'number',c:x.R.num(),u:!x.nu&&/Знайдіть площу|площ/i.test(x.q)?'кв. од.':'',h:x.h,e:x.e,fig:x.fig,cv:x.R.num(),chk:x.chk}};
+/* ---------- задачі НМТ, що не зводяться до одного раціонального числа ---------- */
+const SYMB={
+ expk:()=>{const[a,b]=pick([[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]),pw=n=>n===0?'1':n===1?'e':`e^{${n}}`,ok=a===0?`${pw(b)}-1`:`${pw(b)}-${pw(a)}`,o=shuffle([`$${ok}$`,`$${pw(b)}$`,`$${pw(b)}+${pw(a)}$`,`$${pw(a)}-${pw(b)}$`,`$${pw(b-a)}$`,`$2${pw(b)}$`,`$${pw(b)}+1$`].filter((x,i,A)=>A.indexOf(x)===i).slice(0,5));
+  return{t:'Інтеграл від $e^{x}$',q:L`Обчисліть $\int_{${a}}^{${b}}e^{x}\,dx$.`,type:'choice',a:o,c:o.indexOf(`$${ok}$`),h:L`Первісна для $e^{x}$ — це $e^{x}$.`,e:LN(L`Первісна для $e^{x}$ — це $e^{x}$, бо $\left(e^{x}\right)'=e^{x}$.`,L`$\int_{${a}}^{${b}}e^{x}\,dx=e^{x}\evalat{${a}}{${b}}=e^{${b}}-e^{${a}}$`,L`$=${ok}$${a===0?', бо $e^{0}=1$':''}.`),cv:Math.exp(b)-Math.exp(a),chk:()=>simp(Math.exp,a,b)}},
+ prop:()=>{const T=[L`$\int_{a}^{b}\left(f(x)+g(x)\right)dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$`,L`$\int_{a}^{b}k\,f(x)\,dx=k\int_{a}^{b}f(x)\,dx$`,L`$\int_{a}^{b}f(x)\,dx=-\int_{b}^{a}f(x)\,dx$`,L`Якщо $f(x)\ge g(x)$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\ge\int_{a}^{b}g(x)\,dx$`,L`Якщо $f(x)\le 0$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\le 0$`],
+   F=[L`Якщо $f(x)\ge g(x)$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\le\int_{a}^{b}g(x)\,dx$`,L`Якщо $f(x)\le 0$ на $[a;\,b]$, то $\int_{a}^{b}f(x)\,dx\ge 0$`,L`$\int_{a}^{b}f(x)g(x)\,dx=\int_{a}^{b}f(x)\,dx\cdot\int_{a}^{b}g(x)\,dx$`,L`$\int_{a}^{b}f(x)\,dx=\int_{b}^{a}f(x)\,dx$`,L`$\int_{a}^{b}k\,f(x)\,dx=k+\int_{a}^{b}f(x)\,dx$`,L`$\int_{a}^{a}f(x)\,dx=f(a)$`,L`$\int_{a}^{b}\left(f(x)+g(x)\right)dx=\int_{a}^{b}f(x)\,dx\cdot\int_{a}^{b}g(x)\,dx$`],
+   t=pick(T),o=shuffle([t,...shuffle(F).slice(0,4)]);
+  return{t:'Властивості інтеграла',q:L`Яка з рівностей правильна (функції $f$ і $g$ неперервні, $k$ — стала)?`,type:'choice',a:o,c:o.indexOf(t),h:'Згадайте властивості: сталий множник виноситься, інтеграл суми — сума інтегралів, зміна меж змінює знак.',e:L`<div class="ln">Перевіряємо кожну рівність за правилами: сталий множник виносимо за знак інтеграла; інтеграл суми дорівнює сумі інтегралів; при зміні меж змінюється знак; якщо $f\ge g$, то й $\int f\ge\int g$.</div><div class="ln">Правильна рівність збігається з одним із цих правил. Решта — типові помилки: добуток інтегралів замість суми, втрачений знак «мінус» при зміні меж, сума замість множення на сталу.</div>`,cv:0,chk:()=>0}},
+ formula:()=>{const V=[
+   {f:pp(0,0,0,1),g:pp(0,1),lo:-1,mid:0,hi:1,fn:'x^3',gn:'x',v:[-1.7,1.7,-2.1,2.1],cor:L`$\int_{-1}^{0}\left(f(x)-g(x)\right)dx+\int_{0}^{1}\left(g(x)-f(x)\right)dx$`,w:[L`$\int_{-1}^{1}\left(f(x)-g(x)\right)dx$`,L`$\int_{-1}^{1}\left(g(x)-f(x)\right)dx$`,L`$\int_{-1}^{0}\left(g(x)-f(x)\right)dx+\int_{0}^{1}\left(f(x)-g(x)\right)dx$`,L`$\int_{-1}^{1}\left(f(x)+g(x)\right)dx$`]},
+   {f:pp(0,0,1),g:pp(2,0,-1),lo:-1,mid:null,hi:1,fn:'x^2',gn:'2-x^2',v:[-1.8,1.8,-.4,2.6],cor:L`$\int_{-1}^{1}\left(g(x)-f(x)\right)dx$`,w:[L`$\int_{-1}^{1}\left(f(x)-g(x)\right)dx$`,L`$\int_{-1}^{1}\left(f(x)+g(x)\right)dx$`,L`$\int_{-1}^{1}f(x)\,dx\cdot\int_{-1}^{1}g(x)\,dx$`,L`$\int_{0}^{1}\left(g(x)-f(x)\right)dx$`]}],
+   mk=(f,g,lo,hi,fn,gn,v)=>({f,g,lo,mid:null,hi,fn,gn,v,cor:L`$\int_{${lo}}^{${hi}}\left(g(x)-f(x)\right)dx$`,w:[L`$\int_{${lo}}^{${hi}}\left(f(x)-g(x)\right)dx$`,L`$\int_{${lo}}^{${hi}}\left(f(x)+g(x)\right)dx$`,L`$\int_{${lo}}^{${hi}}f(x)\,dx\cdot\int_{${lo}}^{${hi}}g(x)\,dx$`,lo===0?L`$\int_{0}^{${hi}}g(x)\,dx$`:L`$\int_{0}^{${hi}}\left(g(x)-f(x)\right)dx$`]});
+   V.push(mk(pp(0,0,1),pp(2,1),-1,2,'x^2','x+2',[-2,3,-.8,5.2]),mk(pp(0,0,1),pp(0,2),0,2,'x^2','2x',[-.8,2.8,-.5,4.6]),mk(pp(0,0,1),pp(6,-1),-3,2,'x^2','6-x',[-4,3.2,-1,10.5]));
+   const T=pick(V),o=shuffle([T.cor,...T.w]),fl=T.mid===null?[[T.g,T.f,T.lo,T.hi,'bl']]:[[T.f,T.g,T.lo,T.mid,'bl'],[T.g,T.f,T.mid,T.hi,'bl']];
+  return{t:'Формула площі за рисунком',q:L`На рисунку зображено графіки функцій $f(x)=${T.fn}$ (синій) і $g(x)=${T.gn}$ (зелений). Яка формула дає площу зафарбованої фігури?`,type:'choice',a:o,c:o.indexOf(T.cor),h:'З’ясуйте, який графік вищий на кожній ділянці: від верхнього віднімаємо нижній. Якщо графіки міняються місцями — розбийте інтеграл.',e:T.mid===null?L`<div class="ln"><b>1)</b> Дивимось на рисунок: на всьому проміжку від $${T.lo}$ до $${T.hi}$ зверху графік $g$, знизу $f$.</div><div class="ln"><b>2)</b> Площа між графіками: від площі під верхнім графіком віднімаємо площу під нижнім, тобто «верхня мінус нижня».</div><div class="ln"><b>Відповідь:</b> $S=\int_{${T.lo}}^{${T.hi}}\left(g(x)-f(x)\right)dx$.</div>`:L`<div class="ln"><b>1)</b> Дивимось на рисунок: графіки перетинаються в точці з абсцисою $${T.mid}$ й міняються місцями.</div><div class="ln"><b>2)</b> До цієї точки вищий графік $f$, після неї — $g$. На кожній ділянці беремо «верхня мінус нижня».</div><div class="ln"><b>Відповідь:</b> інтеграл розбивають у точці перетину на два інтеграли: $S=\int_{${T.lo}}^{${T.mid}}\left(f(x)-g(x)\right)dx+\int_{${T.mid}}^{${T.hi}}\left(g(x)-f(x)\right)dx$ (порядок функцій — як на рисунку).</div>`,
+   fig:{v:T.v,fn:[[T.f,'bl'],[T.g,'gr']],fl,vl:[]},cv:0,chk:()=>0}},
+ prim:()=>{const a=pick([2,4,6]),b=ri(1,5),C=ri(1,9),h=a/2,bx=b===1?'':b,hc=h===1?'':h,o=shuffle([`$${hc}x^2+${bx}x+${C}$`,`$${a}x^2+${bx}x$`,`$${hc}x^2+${b}$`,`$${a}x+${bx}x$`,`$${hc}x^2+${bx}x^2$`]);
+  return{t:'Первісна',q:L`Яка з функцій є первісною для $f(x)=${a}x+${b}$?`,type:'choice',a:o,c:o.indexOf(`$${hc}x^2+${bx}x+${C}$`),h:L`Знайдіть похідну від $F$ і порівняйте з $f$: $\left(x^n\right)'=n x^{n-1}$.`,e:LN(L`Щоб перевірити, чи є функція первісною, знаходимо її похідну: $(x^2)'=2x$, $(kx)'=k$, а похідна числа дорівнює $0$.`,L`$\left(${hc}x^2+${bx}x+${C}\right)'=${hc}\cdot 2x+${b}+0=${a}x+${b}$.`,L`Отримали $f(x)=${a}x+${b}$ — тож ця функція є первісною. В інших варіантах похідна не збігається з $f(x)$ (немає доданка $${b}$ або з’являється зайвий).`),cv:0,chk:()=>0}}
+};
+
+let SHUF1=[];
+const POOL={
+ basic:[
+  ()=>{const c=ri(1,4),m=pick([2,3,3]),cc=c===1?'':c,ans=c*m**3/3;return{t:'Площа криволінійної трапеції',q:L`Знайдіть площу фігури, обмеженої графіком $y=${cc}x^2$, віссю $Ox$ та прямими $x=0$, $x=${m}$.`,type:'number',c:ans,u:'кв. од.',h:L`$S=\int_{0}^{${m}}${cc}x^2\,dx$. Первісна для $${cc}x^2$ — це $${c===3?'x^3':L`\frac{${cc}x^3}{3}`}$.`,e:nlP([0,0,c],0,m,{hd:'S=',pre:L`Площа криволінійної трапеції дорівнює інтегралу від функції по відрізку.`,fin:L`<b>Відповідь:</b> $S=${texQ(Qi(c*m**3,3))}$ кв. од.`})}},
+  ()=>{const p=ri(1,5),a=ri(0,2),b=a+ri(1,3),ans=b*b-a*a+p*(b-a);return{t:'Обчислення інтеграла',q:L`Обчисліть $\int_{${a}}^{${b}}(2x+${p})\,dx$.`,type:'number',c:ans,u:'',h:L`Первісна для $2x+${p}$ — це $x^2${p===1?'+x':'+'+p+'x'}$. Підставте межі й знайдіть приріст первісної.`,e:nlP([p,2],a,b,{})}},
+  ()=>{const K=ri(2,6);return{t:'Від’ємна функція',q:L`Функція $f(x)\le 0$ на $[1;\,5]$, причому $\int_{1}^{5}f(x)\,dx=-${K}$. Чому дорівнює площа відповідної фігури?`,type:'number',c:K,u:'кв. од.',h:L`Площа невід’ємна: $S=-\int_{a}^{b}f(x)\,dx$.`,e:LN(L`Інтеграл — це «площа зі знаком»: де графік під віссю $Ox$, він від’ємний. За умовою $f(x)\le 0$, тому фігура лежить під віссю $Ox$, а $\int_{1}^{5}f(x)\,dx=-${K}$.`,L`Площа не може бути від’ємною, тому вона дорівнює інтегралу, взятому з протилежним знаком: $S=-\int_{1}^{5}f(x)\,dx$.`,L`<b>Відповідь:</b> $S=-(-${K})=${K}$ кв. од.`)}},
+  ()=>{const a=ri(1,6);return{t:'Непарна функція',q:L`Обчисліть $\int_{-${a}}^{${a}}x^3\,dx$.`,type:'number',c:0,u:'',h:'Функція $x^3$ непарна, а межі симетричні.',e:LN(L`Функція $x^3$ непарна ($f(-x)=-f(x)$), а межі $-${a}$ і $${a}$ симетричні, тому за властивістю $\int_{-${a}}^{${a}}x^3\,dx=0$ — обчислювати не потрібно.`,L`<b>Відповідь:</b> $0$.`,L`<i>Лише для перевірки покажемо, що властивість справді працює:</i>`)+nlP([0,0,0,1],-a,a,{nowhy:true,fin:L`Обчислення дало той самий нуль: права частина ($${texP(Qi(a**4,4))}$) і ліва ($-${texP(Qi(a**4,4))}$) взаємно знищились.`})}},
+  ()=>{const p=ri(2,6),q=ri(2,6);return{t:'Розбиття відрізка',q:L`Відомо, що $\int_{1}^{3}f(x)\,dx=${p}$ та $\int_{3}^{7}f(x)\,dx=${q}$. Знайдіть $\int_{1}^{7}f(x)\,dx$.`,type:'number',c:p+q,u:'',h:L`Скористайтеся властивістю $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$ при $c=3$.`,e:LN(L`Точка $3$ лежить між $1$ та $7$ і ділить відрізок $[1;\,7]$ на дві частини: $[1;\,3]$ та $[3;\,7]$.`,L`Інтеграл по всьому відрізку дорівнює сумі інтегралів по частинах: $\int_{1}^{7}f(x)\,dx=\int_{1}^{3}f(x)\,dx+\int_{3}^{7}f(x)\,dx$.`,L`<b>Відповідь:</b> $${p}+${q}=${p+q}$.`)}},
+  ()=>{const V=[{c:L`$f(x)<0$ на всьому відрізку $[a;\,b]$`,i:L`\int_{a}^{b}f(x)\,dx`,r:'від’ємний',h:'Інтеграл — це «площа зі знаком». Під віссю $Ox$ знак мінус.',e:L`<div class="ln">Інтеграл — це «площа зі знаком».</div><div class="ln">Умова $f(x)<0$: графік лежить під віссю $Ox$, тому значення $f(x)$ від’ємні.</div><div class="ln"><b>Висновок:</b> інтеграл від’ємний, а площа фігури дорівнює цьому інтегралу, взятому з протилежним знаком.</div>`},
+   {c:L`$f(x)>0$ на всьому відрізку $[a;\,b]$`,i:L`\int_{a}^{b}f(x)\,dx`,r:'додатний',h:'Над віссю $Ox$ інтеграл дорівнює площі.',e:L`<div class="ln">Інтеграл — це «площа зі знаком».</div><div class="ln">Умова $f(x)>0$: графік лежить над віссю $Ox$, тому значення $f(x)$ додатні.</div><div class="ln"><b>Висновок:</b> інтеграл додатний і дорівнює площі фігури.</div>`},
+   {c:L`$f(x)>0$ на відрізку $[a;\,b]$, де $a<b$`,i:L`\int_{b}^{a}f(x)\,dx`,r:'від’ємний',h:'Якщо поміняти межі місцями, інтеграл змінює знак.',e:L`<div class="ln"><b>1)</b> Спершу знак «правильного» інтеграла: $f(x)>0$ і $a<b$, тому $\int_{a}^{b}f(x)\,dx>0$.</div><div class="ln"><b>2)</b> У запитанні межі стоять навпаки (від $b$ до $a$), а при зміні меж інтеграл змінює знак: $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$.</div><div class="ln"><b>Висновок:</b> мінус на додатне число дає від’ємне, тому інтеграл від’ємний.</div>`},
+   {c:L`$f(x)<0$ на відрізку $[a;\,b]$, де $a<b$`,i:L`\int_{b}^{a}f(x)\,dx`,r:'додатний',h:'Спершу з’ясуйте знак інтеграла від $a$ до $b$, потім врахуйте порядок меж.',e:L`<div class="ln"><b>1)</b> Спершу знак «правильного» інтеграла: $f(x)<0$ і $a<b$, тому $\int_{a}^{b}f(x)\,dx<0$.</div><div class="ln"><b>2)</b> У запитанні межі стоять навпаки (від $b$ до $a$), а при зміні меж інтеграл змінює знак: $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$.</div><div class="ln"><b>Висновок:</b> мінус на від’ємне число дає додатне, тому інтеграл додатний.</div>`}],
+   T=pick(V),O=shuffle(['додатний','від’ємний','дорівнює нулю','залежить від $a$']);
+   return{t:'Знак інтеграла',q:L`Функція ${T.c}. Який знак має $${T.i}$?`,type:'choice',a:O,c:O.indexOf(T.r),h:T.h,e:T.e}}
+ ],
+ medium:[
+  ()=>{const m=ri(2,4),A=new Q(m**3,2),B=new Q(m**3,3),R=A.sub(B);return{t:'Фігура між графіками',q:L`Знайдіть площу фігури, обмеженої параболою $y=x^2$ та прямою $y=${m}x$.`,type:'number',c:R.num(),u:'кв. од.',h:L`Точки перетину: $x^2=${m}x\Rightarrow x=0$ та $x=${m}$. Зверху пряма: $S=\int_{0}^{${m}}(${m}x-x^2)\,dx$.`,e:nlP([0,m,-1],0,m,{hd:'S=',pre:L`Зверху пряма $y=${m}x$, знизу парабола $y=x^2$: «верхня мінус нижня».`,fin:L`<b>Відповідь:</b> $S=${texQ(R)}$ кв. од.`})}},
+  ()=>{const p=ri(1,3),q=ri(1,3),pc=p===1?'':p,qc=q===1?'':q;return{t:'Парність у симетричних межах',q:L`Обчисліть $\int_{-3}^{3}(${pc}x^2+${qc}x^3)\,dx$.`,type:'number',c:18*p,u:'',h:L`Доданок $x^3$ непарний — його внесок дорівнює $0$. Парний доданок: $2\int_{0}^{3}${pc}x^2\,dx$.`,e:LN(L`Межі симетричні. Доданок $${qc}x^3$ непарний, тому $\int_{-3}^{3}${qc}x^3\,dx=0$ — обчислювати не потрібно.`,L`Парний доданок: $\int_{-3}^{3}${pc}x^2\,dx=2\int_{0}^{3}${pc}x^2\,dx=2J$.`)+nlP([0,0,p],0,3,{hd:'J=',fin:I=>L`<b>Відповідь:</b> $2J=2\cdot{}${texP(I)}=${18*p}$.`})+LN(L`<i>Лише для перевірки обчислимо весь інтеграл без властивості:</i>`)+nlP([0,0,p,q],-3,3,{nowhy:true,fin:L`Те саме число $${18*p}$: внесок непарного доданка справді дорівнює нулю.`})}},
+  ()=>{const m=ri(1,3),ans=4*m**3/3;return{t:'Парабола та вісь Ox',q:L`Знайдіть площу фігури, обмеженої графіком $y=x^2-${m*m}$ та віссю $Ox$.`,type:'number',c:ans,u:'кв. од.',h:L`Парабола перетинає $Ox$ у точках $x=\pm${m}$. Між ними графік під віссю, тому $S=\int_{-${m}}^{${m}}(${m*m}-x^2)\,dx$.`,e:nlP([m*m,0,-1],-m,m,{hd:'S=',pre:L`Графік під віссю $Ox$, тому $S=\int\left(0-\left(x^2-${m*m}\right)\right)dx$, тобто під знаком інтеграла стоїть $${m*m}-x^2$.`,fin:L`<b>Відповідь:</b> $S=${texQ(Qi(4*m**3,3))}$ кв. од.`})}},
+  ()=>{const a=ri(1,3),b=a+ri(2,4),o=shuffle([{t:L`$\int_{${a}}^{${b}}\left(f(x)-g(x)\right)dx$`,ok:true},{t:L`$\int_{${a}}^{${b}}\left(f(x)+g(x)\right)dx$`},{t:L`$\int_{${a}}^{${b}}f(x)\,dx\cdot\int_{${a}}^{${b}}g(x)\,dx$`},{t:L`$\int_{${a}}^{${b}}f(x)\,dx+\int_{${a}}^{${b}}g(x)\,dx$`},{t:L`$\int_{${a}}^{${b}}\left(g(x)-f(x)\right)dx$`}]);return{t:'Формула площі',q:L`На $[${a};\,${b}]$ виконується $f(x)\ge g(x)$. Яка формула дає площу фігури між графіками та прямими $x=${a}$, $x=${b}$?`,type:'choice',a:o.map(x=>x.t),c:o.findIndex(x=>x.ok),h:'Від верхнього графіка віднімаємо нижній.',e:LN(L`На $[${a};\,${b}]$ виконується $f(x)\ge g(x)$, тобто графік $f$ — верхній, $g$ — нижній.`,L`Площа між графіками дорівнює площі під верхнім графіком мінус площа під нижнім: $S=\int_{${a}}^{${b}}f(x)\,dx-\int_{${a}}^{${b}}g(x)\,dx$.`,L`Межі однакові, тому записуємо одним інтегралом: <b>$S=\int_{${a}}^{${b}}\left(f(x)-g(x)\right)dx$</b>. Різниця $f(x)-g(x)\ge 0$, тож площа додатна.`,L`Інші варіанти не підходять: сума $f+g$ — це не різниця; добуток інтегралів не має геометричного змісту; $g(x)-f(x)$ дає від’ємну функцію, тобто від’ємну «площу».`)}},
+  ()=>{const p=ri(2,3),q=ri(2,3),A=ri(2,6),B=ri(1,3);return{t:'Сталий множник і сума',q:L`Відомо, що $\int_{0}^{2}f(x)\,dx=${A}$, $\int_{0}^{2}g(x)\,dx=${B}$. Знайдіть $\int_{0}^{2}\left(${p}f(x)-${q}g(x)\right)dx$.`,type:'number',c:p*A-q*B,u:'',h:'Сталий множник виносимо за знак інтеграла, інтеграл різниці — це різниця інтегралів.',e:LN(L`Інтеграл різниці дорівнює різниці інтегралів, а сталі множники виносимо за знак інтеграла: $\int_{0}^{2}\left(${p}f(x)-${q}g(x)\right)dx=${p}\int_{0}^{2}f(x)\,dx-${q}\int_{0}^{2}g(x)\,dx$.`,L`Підставляємо відомі значення: $${p}\cdot{}${A}-${q}\cdot{}${B}=${p*A}-${q*B}$.`,L`<b>Відповідь:</b> $${p*A-q*B}$.`)}},
+  ()=>{const ev=Math.random()<.5,K=ri(2,6);return{t:'Парність',q:L`Функція $f$ ${ev?'парна':'непарна'} на $[-4;\,4]$, $\int_{0}^{4}f(x)\,dx=${K}$. Знайдіть $\int_{-4}^{4}f(x)\,dx$.`,type:'number',c:ev?2*K:0,u:'',h:ev?L`Для парної функції $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$.`:L`Для непарної функції $\int_{-a}^{a}f(x)\,dx=0$.`,e:ev?LN(L`Розбиваємо відрізок у точці $0$: $\int_{-4}^{4}f(x)\,dx=\int_{-4}^{0}f(x)\,dx+\int_{0}^{4}f(x)\,dx$.`,L`Функція парна, її графік симетричний відносно осі $Oy$: ліва частина така сама, як права, тому $\int_{-4}^{0}f(x)\,dx=\int_{0}^{4}f(x)\,dx=${K}$.`,L`<b>Відповідь:</b> $${K}+${K}=${2*K}$.`):LN(L`Розбиваємо відрізок у точці $0$: $\int_{-4}^{4}f(x)\,dx=\int_{-4}^{0}f(x)\,dx+\int_{0}^{4}f(x)\,dx$.`,L`Функція непарна, її графік симетричний відносно початку координат: ліва частина така сама за величиною, але протилежна за знаком, тому $\int_{-4}^{0}f(x)\,dx=-\int_{0}^{4}f(x)\,dx=-${K}$.`,L`<b>Відповідь:</b> $-${K}+${K}=0$.`)}},
+  ()=>{const K=ri(2,6);return{t:'Переставлені межі',q:L`Відомо, що $\int_{1}^{4}f(x)\,dx=${K}$. Знайдіть $\int_{4}^{1}f(x)\,dx$.`,type:'number',c:-K,u:'',h:'Якщо поміняти межі місцями, інтеграл змінює знак.',e:LN(L`Межі $4$ та $1$ стоять навпаки (від більшого до меншого). При зміні меж інтеграл змінює знак: $\int_{4}^{1}f(x)\,dx=-\int_{1}^{4}f(x)\,dx$.`,L`<b>Відповідь:</b> $-\int_{1}^{4}f(x)\,dx=-${K}$.`)}}
+ ],
+ challenge:[
+  ()=>{const k=ri(1,4);return{t:'Площа та зміна знака',q:L`Знайдіть площу фігури, обмеженої графіком $y=\sin x$ та віссю $Ox$ на відрізку $[0;\,${k===1?'':k}\pi]$.`,type:'number',c:2*k,u:'кв. од.',h:L`$\sin x$ змінює знак у точках $\pi,\,2\pi,\dots$ Розбийте відрізок у нулях; де функція під віссю, інтеграл беріть з мінусом. Площа кожної частини між сусідніми нулями $\int_{0}^{\pi}\sin x\,dx=2$.`,e:LN(L`Первісна для $\sin x$ — це $-\cos x$. Нулі $\sin x$: $0,\ \pi,\ 2\pi,\dots$ — вони розбивають відрізок на ${k} ${k===1?'частину':k<5?'частини':'частин'}, у кожній знак функції сталий.`,L`На $[0;\,\pi]$ графік над віссю: $\int_{0}^{\pi}\sin x\,dx=-\cos x\evalat{0}{\pi}=-\cos\pi-\left(-\cos 0\right)=1+1=2$, площа $2$.`,L`На $[\pi;\,2\pi]$ графік під віссю: $\int_{\pi}^{2\pi}\sin x\,dx=-\cos x\evalat{\pi}{2\pi}=-\cos 2\pi-\left(-\cos\pi\right)=-1-1=-2$, площа $2$ (беремо з протилежним знаком).`,L`Кожна наступна частина дає площу $2$.`,L`<b>Відповідь:</b> $S=${k}\cdot 2=${2*k}$ кв. од.`)}},
+  ()=>{const q=ri(1,2),r=ri(1,3),qc=q===1?'':q;return{t:'Парність і сума',q:L`Обчисліть $\int_{-3}^{3}\left(x^5-2x^3+${qc}x^2+${r}\right)dx$.`,type:'number',c:18*q+6*r,u:'',h:L`Непарні доданки $x^5$ та $-2x^3$ дають $0$. Решта: $2\int_{0}^{3}$.`,e:nlP([r,0,q],0,3,{hd:'J=',pre:L`Непарні доданки $x^5$ та $-2x^3$ у симетричних межах дають $0$, тому $\int_{-3}^{3}\left(x^5-2x^3+${qc}x^2+${r}\right)dx=2J$, де $J=\int_{0}^{3}\left(${qc}x^2+${r}\right)dx$.`,fin:I=>L`<b>Відповідь:</b> $2J=2\cdot{}${texP(I)}=${18*q+6*r}$.`})}},
+  ()=>{const m=ri(1,3),ans=8*m**3/3;return{t:'Фігура між двома параболами',q:L`Знайдіть площу фігури, обмеженої параболами $y=${m*m}-x^2$ та $y=x^2-${m*m}$.`,type:'number',c:ans,u:'кв. од.',h:L`Точки перетину: $x=\pm${m}$. Різниця функцій: $(${m*m}-x^2)-(x^2-${m*m})=${2*m*m}-2x^2$. Скористайтеся парністю.`,e:nlP([2*m*m,0,-2],-m,m,{hd:'S=',pre:L`Різниця функцій: $(${m*m}-x^2)-(x^2-${m*m})=${2*m*m}-2x^2$.`,fin:L`<b>Відповідь:</b> $S=${texQ(Qi(8*m**3,3))}$ кв. од.`})}},
+  ()=>{const F=pick([{n:'2x',p:'x^2',pw:2,ri:[2,9]},{n:'3x^2',p:'x^3',pw:3,ri:[2,5]},{n:'4x^3',p:'x^4',pw:4,ri:[2,3]}]),b=ri(F.ri[0],F.ri[1]),v=b**F.pw;return{t:'Зворотна задача',q:L`Знайдіть $b>0$, якщо $\int_{0}^{b}${F.n}\,dx=${v}$.`,type:'number',c:b,u:'',h:L`Первісна для $${F.n}$ — це $${F.p}$. Отримаєте рівняння $b^${F.pw}=${v}$.`,e:LN(L`$\int_{0}^{b}${F.n}\,dx=${F.p}\evalat{0}{b}=${F.p.replace('x','b')}-0=b^${F.pw}$.`,L`За умовою $b^${F.pw}=${v}$, тому $b=${b}$ (бо $b>0$).`)}},
+  ()=>{const m=ri(2,4),A=new Q(m**3,3),B=new Q(m**3,2),R=B.sub(A);return{t:'Парабола та вісь Ox',q:L`Знайдіть площу фігури, обмеженої графіком $y=x^2-${m}x$ та віссю $Ox$.`,type:'number',c:R.num(),u:'кв. од.',h:L`Нулі: $x=0$ та $x=${m}$. Між ними графік під віссю: $S=-\int_{0}^{${m}}(x^2-${m}x)\,dx$.`,e:nlP([0,-m,1],0,m,{hd:'I=',pre:L`Між нулями графік під віссю $Ox$, тому інтеграл $I$ від’ємний, а площа $S=-I$.`,fin:L`<b>Відповідь:</b> $S=-I=-\left(${texQ(R.neg())}\right)=${texQ(R)}$ кв. од.`})}},
+  ()=>{const a=ri(2,3);return{t:'Симетричні межі',q:L`Обчисліть $\int_{-${a}}^{${a}}\left(3x^2+x\right)dx$.`,type:'number',c:2*a**3,u:'',h:L`$3x^2$ — парна функція, $x$ — непарна: непарний доданок дає $0$, парний дає $2\int_{0}^{${a}}3x^2\,dx$.`,e:nlP([0,1,3],-a,a,{fin:L`<b>Відповідь:</b> $${2*a**3}$. Непарний доданок $x$ дав $0$, увесь внесок — від $3x^2$.`})}}
+ ]
+};
+/* ---------- додаткові задачі та пули ---------- */
+const TRI=()=>{const fn=pick(['sin','cos']);const a=ri(0,3),b=ri(a+1,4),F=fn==='sin'?[-1,0,1,0,-1]:[0,1,0,-1,0],R=F[b]-F[a],nm=fn==='sin'?L`\sin x`:L`\cos x`,Fn=fn==='sin'?L`-\cos x`:L`\sin x`;
+ return{t:'Інтеграл від sin x та cos x',q:L`Обчисліть $\int_{${pit(a)}}^{${pit(b)}}${nm}\,dx$.`,type:'number',c:R,u:'',h:L`Первісна: $${Fn}$. Значення $\sin$ і $\cos$ у точках $0,\ \frac{\pi}{2},\ \pi,\ \frac{3\pi}{2},\ 2\pi$ — цілі числа.`,e:LN(L`Первісна для $${nm}$ — це $${Fn}$, бо $\left(${Fn}\right)'=${nm}$.`,L`$\int_{${pit(a)}}^{${pit(b)}}${nm}\,dx=${Fn}\evalat{${pit(a)}}{${pit(b)}}=${Fn.replace(/x$/,pit(b))}-\left(${Fn.replace(/x$/,pit(a))}\right)$`,L`Значення в точках: $${Fn.replace(/x$/,pit(b))}=${F[b]}$, $${Fn.replace(/x$/,pit(a))}=${F[a]}$.`,L`$=${F[b]}-${F[a]<0?'('+F[a]+')':F[a]}=${R}$`),cv:R,chk:()=>simp(x=>fe({k:fn},x),a*Math.PI/2,b*Math.PI/2)}};
+const B3X2=()=>{const a=ri(0,2),b=a+ri(1,2);return{t:'Інтеграл від 3x²',q:L`Обчисліть $\int_{${a}}^{${b}}3x^2\,dx$.`,type:'number',c:b**3-a**3,u:'',h:L`Первісна для $3x^2$ — це $x^3$.`,e:nlP([0,0,3],a,b,{pre:L`Первісна для $3x^2$ — це $x^3$, бо $(x^3)'=3x^2$.`,nowhy:1,fin:L`<b>Відповідь:</b> $${b**3-a**3}$.`}),cv:b**3-a**3,chk:()=>simp(x=>3*x*x,a,b)}};
+POOL.basic.push(TRI,B3X2,asNumber('sqrt'),asNumber('inv2'),SYMB.expk,SYMB.prim);
+POOL.medium.push(asNumber('regA'),asNumber('regB'),asChoice('regA'),SYMB.prop,SYMB.formula,asChoice('hline'),asChoice('ml'),asChoice('cubic'),asChoice('sqrt'),asChoice('inv2'),asChoice('sym'),asChoice('comb'),asNumber('hline'),asNumber('ml'),asChoice('neg'));
+POOL.challenge.push(asNumber('roots'),asNumber('lobes'),asNumber('sqline'),asNumber('trig'),asNumber('param'),asNumber('expln'),asNumber('lnarea'),asChoice('roots'),asChoice('lobes'),asChoice('trig'));
+POOL.nmt=[asChoice('regA'),asChoice('regB'),asChoice('trap'),asChoice('cubic'),asChoice('hline'),asChoice('ml'),asChoice('roots'),asChoice('neg'),asChoice('lobes'),asChoice('sqline'),asChoice('sqrt'),asChoice('inv2'),asChoice('sym'),asChoice('comb'),asChoice('param'),asChoice('expln'),asChoice('lnarea'),asChoice('trig'),SYMB.expk,SYMB.prop,SYMB.formula,SYMB.prim];
+
+/* ---------- вправи: кілька частин, площі частин та інтеграл ---------- */
+const SUBN='₁₂₃₄₅';
+const PTS=[
+ {r:[-2,0,2],a:-2,b:3,v:[-2.8,3.8,-5,16.5]},{r:[0,1,2],a:0,b:2,v:[-.7,2.7,-.85,.85]},{r:[0,1,2],a:-1,b:2,v:[-1.7,2.7,-6.5,1.5]},
+ {r:[-1,0,1],a:-1,b:2,v:[-1.7,2.7,-1.5,6.8]},{r:[-1,1,3],a:-1,b:4,v:[-1.8,4.8,-4.5,16.5]},{r:[-1,1,3],a:-1,b:3,v:[-1.7,3.8,-4.5,5]},{r:[-1,2],a:-2,b:3,v:[-2.8,3.8,-3,5],q:1}];
+const mulPoly=(A,B)=>{const R=Array(A.length+B.length-1).fill(0);A.forEach((x,i)=>B.forEach((y,j)=>R[i+j]+=x*y));return R};
+SPECS.parts=()=>{const T=pick(PTS),co=T.r.reduce((c,r)=>mulPoly(c,[-r,1]),[1]),cuts=[T.a,...T.r.filter(r=>r>T.a&&r<T.b),T.b],C=partsCalc(co,cuts),n=C.parts.length,ft=pxt(co),
+  sg=C.parts.map((q,i)=>`S_{${i+1}}`),d=pp(...co);
+ const fl=C.parts.map(q=>q.s>0?[d,null,q.a,q.b,'bl']:[null,d,q.a,q.b,'rd']);
+ const ex=[C.T,C.T.neg(),C.S.add(Qi(1)),C.S.mul(Qi(2)),C.S.sub(C.parts[0].S)];
+ return{t:'Кілька частин',q:L`На рисунку зображено графік функції $y=${ft}$. Знайдіть площу фігури, обмеженої графіком та віссю $Ox$ на відрізку $[${T.a};\,${T.b}]$.`,R:C.S,ex,
+  h:L`Знайдіть нулі функції та розбийте відрізок у них. Де графік під віссю $Ox$, інтеграл беріть з мінусом: площа завжди додатна.`,
+  e:LN(L`Знаходимо нулі функції: $${T.r.join(',\ ')}$. Вони розбивають відрізок $[${T.a};\,${T.b}]$ на ${n} ${n<5?'частини':'частин'}, на кожній з яких знак функції сталий. Площа — це сума площ частин, а площа кожної частини додатна.`,...C.parts.map((q,i)=>nlF(co,q.a,q.b,L`\left(${ft}\right)`,'I_{'+(i+1)+'}=',i===0)+L`<div class="ln">${q.s>0?L`Графік над віссю, тому $S_{${i+1}}=I_{${i+1}}=${texQ(q.S)}$.`:L`Графік під віссю, тому $S_{${i+1}}=-I_{${i+1}}=${texQ(q.S)}$.`}</div>`),L`<b>Відповідь:</b> $S=${C.parts.map((q,i)=>(i?'+':'')+texQ(q.S)).join('')}=${texQ(C.S)}$ кв. од. (Інтеграл по всьому відрізку дорівнює $${texQ(C.T)}$ — це не площа.)`),
+  fig:{v:T.v,fn:[[d,'bl']],fl,vl:[]},chk:()=>simp(x=>Math.abs(C.p.f(x)),T.a,T.b)}};
+const rnd=(a,b)=>ri(a,b);
+const areasMk=n=>{const st=pick([1,-1]),sgn=Array.from({length:n},(_,i)=>st*(i%2?-1:1)),A=sgn.map(()=>ri(2,6)),I=sgn.reduce((t,s,i)=>t+s*A[i],0),up=A.map((a,i)=>[a,i]).filter(([a,i])=>sgn[i]>0),dn=A.map((a,i)=>[a,i]).filter(([a,i])=>sgn[i]<0);
+ const nm=['першої','другої','третьої','четвертої'];
+ const desc=A.map((a,i)=>`площа ${nm[i]} частини дорівнює ${a} (${sgn[i]>0?'над':'під'} віссю $Ox$)`).join('; ');
+ const pos=up.reduce((t,[a])=>t+a,0),neg=dn.reduce((t,[a])=>t+a,0);
+ return{sgn,A,I,pos,neg,desc,n,tot:pos+neg}};
+const areasInt=n=>()=>{const D=areasMk(n);
+ return{t:'Площа та інтеграл',q:L`Графік неперервної функції $f$ перетинає вісь $Ox$ так, що фігура між графіком і віссю $Ox$ на відрізку $[a;\,b]$ складається з ${n} частин (зліва направо): ${D.desc}. Знайдіть $\int_{a}^{b}f(x)\,dx$.`,R:Qi(D.I),ex:[Qi(D.tot),Qi(-D.I),Qi(D.pos),Qi(D.neg),Qi(D.pos-D.neg+1)],nu:1,
+  h:L`Площа завжди додатна. Інтеграл по частині над віссю $Ox$ дорівнює її площі, а по частині під віссю — площі зі знаком «мінус».`,
+  e:LN(L`Інтеграл по частині над віссю $Ox$ дорівнює площі цієї частини зі знаком «$+$», а по частині під віссю — площі зі знаком «$-$».`,L`Тому ${D.A.map((a,i)=>`$I_{${i+1}}=${D.sgn[i]>0?'':'-'}${a}$`).join(', ')}.`,L`$\int_{a}^{b}f(x)\,dx=${D.A.map((a,i)=>'I_{'+(i+1)+'}').join('+')}=${D.sgn.map((s,i)=>(s>0?(i?'+':''):'-')+D.A[i]).join('')}=${D.I}$.`,L`<b>Відповідь:</b> $${D.I}$. (Сума всіх площ дорівнює ${D.tot} — це площа, а не інтеграл.)`),chk:()=>D.sgn.reduce((t,s,i)=>t+s*D.A[i],0)}};
+SPECS.areasInt2=areasInt(2);SPECS.areasInt3=areasInt(3);SPECS.areasInt4=areasInt(4);
+const intArea=n=>()=>{const D=areasMk(n),I=D.sgn.map((s,i)=>s*D.A[i]),sub=I.map((v,i)=>`$I_{${i+1}}=${v}$`).join(', ');
+ return{t:'Площа та інтеграл',q:L`Відрізок $[a;\,b]$ розбито нулями функції $f$ на ${n} частини, на яких $f$ має сталий знак. Інтеграли по цих частинах (зліва направо): ${sub}. Знайдіть площу фігури, обмеженої графіком $f$ та віссю $Ox$ на $[a;\,b]$.`,R:Qi(D.tot),ex:[Qi(D.I),Qi(-D.I),Qi(D.pos),Qi(D.neg),Qi(D.tot+1)],
+  h:L`Площа кожної частини додатна: якщо інтеграл частини від’ємний, площа дорівнює йому зі знаком «мінус».`,
+  e:LN(L`Площа кожної частини додатна: якщо інтеграл частини додатний, площа дорівнює йому; якщо від’ємний — дорівнює йому зі знаком «$-$».`,L`${I.map((v,i)=>`$S_{${i+1}}=${v<0?'-('+v+')='+Math.abs(v):v}$`).join(', ')}.`,L`$S=${D.A.map((a,i)=>'S_{'+(i+1)+'}').join('+')}=${D.A.join('+')}=${D.tot}$.`,L`<b>Відповідь:</b> $${D.tot}$. (Сам інтеграл по відрізку дорівнює ${D.I}, бо додатні й від’ємні частини частково знищують одна одну.)`),chk:()=>I.reduce((t,v)=>t+Math.abs(v),0)}};
+SPECS.intArea2=intArea(2);SPECS.intArea3=intArea(3);SPECS.intArea4=intArea(4);
+POOL.basic.push(asNumber('areasInt2'),asNumber('intArea2'));
+POOL.medium.push(asNumber('parts'),asChoice('parts'),asNumber('areasInt3'),asChoice('areasInt3'),asNumber('intArea3'));
+POOL.challenge.push(asNumber('parts'),asNumber('areasInt4'),asNumber('intArea4'),asChoice('intArea3'));
+POOL.nmt.push(asChoice('parts'),asChoice('areasInt3'),asChoice('intArea3'),asChoice('areasInt2'));
+const LV={basic:{desc:'Прості числа та пряме застосування формул і властивостей.',n:5},medium:{desc:'Площа між графіками, парність, властивості інтеграла, задачі за малюнком.',n:5},challenge:{desc:'Зміна знака, фігури між кривими, sin x, eˣ, 1/x, зворотні задачі.',n:5},nmt:{desc:'Тест у форматі НМТ: 10 завдань, п’ять варіантів відповіді (А–Д), одна спроба на завдання. Результат і теми для повторення — наприкінці.',n:10}};
+const KEY='integral_trenazher_v4';
+let level='basic',ex=[],ei=0,done=[],sessions={},pr=null;
+const NN=()=>LV[level].n,fixDone=a=>a.map(v=>v===true?true:v==='x'?'x':false),okSet=z=>z&&Array.isArray(z.ex)&&z.ex.length>=1&&z.ex.length<=10&&Array.isArray(z.done)&&z.done.length===z.ex.length;
+function save(){try{sessions[level]={ex,ei,done,pr};localStorage.setItem(KEY,JSON.stringify({level,sessions}));$('saved').textContent='Прогрес збережено в цьому браузері'}catch(e){$('saved').textContent='Браузер не дозволив зберегти прогрес'}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x||!LV[x.level])return false;level=x.level;sessions=x.sessions||{};const z=sessions[level];if(okSet(z)){ex=z.ex;pr=z.pr||null;ei=cl(+z.ei||0,0,ex.length);done=fixDone(z.done);return true}return false}catch(e){return false}}
+function newSet(){pr=null;ex=shuffle(POOL[level]).slice(0,NN()).map(f=>f());ei=0;done=Array(NN()).fill(false);save();renderEx()}
+function levelUI(){document.querySelectorAll('#levelPicker [data-level]').forEach(b=>b.classList.toggle('pri',b.dataset.level===level));$('levelDesc').textContent=LV[level].desc;$('pcn').textContent=NN()+' завдань · нові числа щоразу';$('exHint').hidden=level==='nmt'}
+function markChoices(x,wrongIdx){[...$('exChoices').children].forEach((bb,j)=>{bb.disabled=true;if(j===x.c)bb.classList.add('right');else if(j===wrongIdx)bb.classList.add('wrong')})}
+const THEMES=[
+ {id:'parts',nm:'Площа з кількох частин',tab:7,re:/Кілька частин/,tip:L`Знайдіть нулі функції (або точки перетину графіків) і розбийте відрізок на частини зі сталим знаком. Частини над віссю беріть із «+», під віссю — з «−»: площа $S=S_1+S_2+\dots$ завжди додатна, а інтеграл по всьому відрізку може бути меншим за неї.`},
+ {id:'sign',nm:'Знак функції та площа',tab:1,re:/від’ємн|Знак інтеграла|зміна знака|Дві частини|вісь Ox|Площа та інтеграл/,tip:L`Під віссю $Ox$ інтеграл від’ємний, а площа — ні: $S=-\int_{a}^{b}f(x)\,dx$. Якщо графік перетинає вісь, розбийте відрізок у нулях функції та рахуйте частини окремо.`},
+ {id:'par',nm:'Парність і симетричні межі',tab:3,re:/Парність|Непарна|Симетричн/,tip:L`На відрізку $[-a;\,a]$: для парної функції $\int_{-a}^{a}f(x)\,dx=2\int_{0}^{a}f(x)\,dx$, для непарної він дорівнює $0$. Спершу перевірте, чи $f(-x)=f(x)$ або $f(-x)=-f(x)$.`},
+ {id:'prop',nm:'Властивості інтеграла',tab:6,re:/Властивості|Розбиття|Сталий множник|Переставлені|Знайти межу|Зворотна/,tip:L`Сталий множник виноситься за знак інтеграла; інтеграл суми дорівнює сумі інтегралів; якщо поміняти межі місцями, знак змінюється; $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$.`},
+ {id:'between',nm:'Область між графіками',tab:2,re:/між|Область|Парабола та пряма|Корінь та пряма|Формула площі/,tip:L`Прирівняйте функції й знайдіть точки перетину — це межі $a$ і $b$. За малюнком визначте, яка лінія зверху, і запишіть $S=\int_{a}^{b}\left(y_{верх}-y_{низ}\right)dx$.`},
+ {id:'anti',nm:'Первісні та табличні інтеграли',tab:4,re:/Первісна|Інтеграл від|Обчислення/,tip:L`Таблиця: $x^n\to\frac{x^{n+1}}{n+1}$, $\frac{1}{x}\to\ln x$, $e^{x}\to e^{x}$, $\sin x\to-\cos x$, $\cos x\to\sin x$. Перевірка: $F'(x)=f(x)$. Далі $F(b)-F(a)$. Якщо аргумент $kx+b$: $\int f(kx+b)\,dx=\frac{1}{k}F(kx+b)$, наприклад $\sin 2x\to-\frac{1}{2}\cos 2x$.`},
+ {id:'under',nm:'Площа під графіком',tab:0,re:/./,tip:L`Якщо $f(x)\ge 0$ на $[a;\,b]$, то $S=\int_{a}^{b}f(x)\,dx=F(b)-F(a)$. Межі беріть з умови, а первісну — з таблиці; обчислюйте звичайними дробами.`}];
+const themeOf=t=>THEMES.find(h=>h.re.test(String(t).replace(/\$[^$]*\$/g,'')))||THEMES[5];
+const clean=(x,i)=>done[i]===true&&!x.err;
+const prSize=e=>e>=2?5:3,vp=n=>n===1?'вправу':n<5?'вправи':'вправ';
+function analysis(){const N=ex.length,st={};ex.forEach((x,i)=>{const h=themeOf(x.t),r=st[h.id]||(st[h.id]={h,n:0,ok:0});r.n++;if(clean(x,i))r.ok++});
+ const all=THEMES.map(h=>st[h.id]).filter(Boolean),good=all.filter(r=>r.ok===r.n),weak=all.filter(r=>r.ok<r.n).sort((a,b)=>(b.n-b.ok)-(a.n-a.ok)),sc=ex.filter(clean).length,nxt=id=>THEMES.find(h=>h.id===id);
+ const btn=(r,txt)=>`<button class="nb pri" type="button" data-th="${r.h.id}" data-n="${prSize(r.n-r.ok)}">${txt}</button>`,theory=r=>`<button class="nb" type="button" data-tab="${r.h.tab}">Повторити теорію: «${NAMES[r.h.tab]}»</button>`;
+ let h=`<div class="an">`;
+ if(pr){ // закріплення: результат теми + план з поверненням до списку
+  if(!pr.plan||!pr.plan.length)pr.plan=[{id:pr.cur,n:3,st:0,tries:0}];
+  let it=pr.plan.find(q=>q.id===pr.cur);if(!it){it={id:pr.cur,n:3,st:0,tries:0};pr.plan.push(it)}
+  if(!pr.counted){it.tries++;it.st=sc===N?2:1;if(sc<N)it.n=prSize(N-sc);pr.counted=true;save()}
+  const th=nxt(pr.cur),ok=it.st===2,again=`<button class="nb pri" type="button" data-th="${th.id}" data-n="${it.n}">Ще ${it.n} ${vp(it.n)} на цю тему</button>`,thBtn=(q,p)=>`<button class="nb${p?' pri':''}" type="button" data-tab="${q.tab}">Повторити теорію: «${NAMES[q.tab]}»</button>`;
+  h+=`<p class="anh">Закріплення теми «${th.nm}»: <b>${sc} з ${N}</b> без помилок.</p>`;
+  if(ok)h+=`<div class="an-g"><b>Тему закріплено ✓</b></div>`;
+  else h+=`<div class="an-t"><div class="an-p">${T(th.tip)}</div>${it.tries>=2?`<div class="an-p"><b>Ця тема ще не вийшла без помилок (підходів: ${it.tries}).</b> Спершу повторіть теорію, а потім спробуйте ще раз.</div>`:''}<div class="an-b">${it.tries>=2?thBtn(th,1)+again.replace(' pri',''):again+thBtn(th,0)}</div></div>`;
+  const mk=['○','●','✓'],tx=['ще не проходили','потрібно ще попрацювати','закріплено'],cl=['#64748b','#b3261e','#1b7a3a'];
+  h+=`<div class="an-w"><b>План закріплення</b> (закріплено ${pr.plan.filter(q=>q.st===2).length} з ${pr.plan.length}):</div>`+pr.plan.map(q=>{const t=nxt(q.id);return`<div class="an-row"><span style="color:${cl[q.st]};font-weight:700">${mk[q.st]}</span> <b>${t.nm}</b> — ${tx[q.st]}${q.tries?` (підходів: ${q.tries})`:''}${q.st!==2&&q.id!==pr.cur?` <button class="nb" type="button" data-th="${q.id}" data-n="${q.n}">Вправи (${q.n})</button> <button class="nb" type="button" data-tab="${t.tab}">Теорія</button>`:''}</div>`}).join('');
+  const nt=pr.plan.find(q=>q.st===0);
+  if(nt)h+=`<div class="an-b" style="justify-content:center;margin-top:10px"><button class="nb pri" type="button" data-th="${nt.id}" data-n="${nt.n}">Далі: «${nxt(nt.id).nm}» (${nt.n} ${vp(nt.n)})</button></div>`;
+  else if(pr.plan.every(q=>q.st===2))h+=`<div class="an-g"><b>План закріплення виконано: усі теми закріплено ✓.</b> Пройдіть новий тест, щоб перевірити результат.</div>`;
+  else h+=`<div class="an-g"><b>Ще не закріплено:</b> ${pr.plan.filter(q=>q.st!==2).map(q=>nxt(q.id).nm).join('; ')}. Поверніться до цих тем кнопками вище або повторіть теорію.</div>`;
+  return h+'</div>'}
+ h+=`<p class="anh">Без помилок з першої спроби: <b>${sc} з ${N}</b>.</p>`;
+ if(good.length)h+=`<div class="an-g"><b>Сильні сторони:</b> ${good.map(r=>r.h.nm+' ('+r.ok+' з '+r.n+')').join('; ')}.</div>`;
+ if(weak.length){h+=`<div class="an-w"><b>Над чим попрацювати</b> (від найслабшої теми до сильнішої):</div>`+weak.map(r=>`<div class="an-t"><div class="an-n">${r.h.nm} — ${r.ok} з ${r.n} без помилок</div><div class="an-p">${T(r.h.tip)}</div><div class="an-b">${btn(r,'Закріпити: '+prSize(r.n-r.ok)+' '+vp(prSize(r.n-r.ok))+' на цю тему')}${theory(r)}</div></div>`).join('');
+  if(weak.length>1)h+=`<div class="an-g"><b>План закріплення:</b> ${weak.map(r=>r.h.nm+' ('+prSize(r.n-r.ok)+')').join(' → ')}. Теми проходяться по черзі, кожна — 3–5 вправ; після кожної ви бачите результат і переходите до наступної.</div><div class="an-b" style="justify-content:center"><button class="nb pri" type="button" data-plan="all" data-ids="${weak.map(r=>r.h.id+':'+prSize(r.n-r.ok)).join(',')}">Почати план закріплення</button></div>`}
+ else h+=`<div class="an-g"><b>Помилок не було.</b> Спробуйте вищий рівень${level==='nmt'?'':' або режим «НМТ»'}.</div>`;
+ return h+'</div>'}
+function themeSet(id,size){const gens=[];['basic','medium','challenge','nmt'].forEach(k=>POOL[k].forEach(g=>{if(!gens.includes(g)&&(k!=='nmt'||level==='nmt'))gens.push(g)}));
+ let mine=[];gens.forEach(g=>{try{const t=g();if(themeOf(t.t).id===id)mine.push({g,t:t.t})}catch(e){}});
+ if(level==='nmt'){const m2=mine.filter(o=>POOL.nmt.includes(o.g));if(m2.length>=2)mine=m2}
+ const out=[],used=new Set();let pool=shuffle(mine);
+ for(const o of pool){if(out.length>=size)break;if(!used.has(o.t)){used.add(o.t);out.push(o.g())}}
+ for(const o of shuffle(mine)){if(out.length>=size)break;out.push(o.g())}
+ while(out.length<size)out.push(mine[ri(0,mine.length-1)].g());return out}
+function renderEx(){const N=ex.length,fin=ei>=N;$('exDone').hidden=!fin;$('exBody').hidden=fin;$('exProg').style.width=(Math.min(ei,N)/N*100)+'%';
+ if(fin){$('exCount').textContent='Готово';$('exScore').textContent=ex.filter(clean).length+' / '+N;$('exReview').innerHTML=analysis();renderShare();return}
+ const x=ex[ei];$('exCount').textContent=(pr?'Закріплення · ':'')+`Вправа ${ei+1} із ${N}`;$('exTopic').innerHTML=T(x.t);$('exQ').innerHTML=T(x.q);
+ const fc=$('exFig');if(x.fig){fc.hidden=false;drawFig(fc,x.fig)}else fc.hidden=true;
+ $('exFb').className='fb';$('exFb').innerHTML='';$('exHintBox').hidden=true;$('exHintBox').innerHTML='Підказка: '+T(x.h);$('exAns').value='';$('exUnit').textContent=x.u||'';
+ $('exInRow').hidden=x.type!=='number';$('exCheck').hidden=x.type!=='number';$('exChoices').hidden=x.type!=='choice';$('exChoices').innerHTML='';$('exNext').disabled=done[ei]===false;updSkip();
+if(x.type==='number'&&done[ei]!==false){$('exFb').className='fb '+(done[ei]===true?'ok':'bad');$('exFb').innerHTML=(done[ei]!==true&&(x.err||0)>=2&&level!=='nmt'?'<div class="ln"><i>Після двох помилок показуємо розв’язання. Уважно прочитайте його й переходьте до наступного завдання.</i></div>':'')+'<b>'+(done[ei]===true?'Правильно!':'Правильна відповідь: '+(Number.isInteger(x.c)?x.c:(Math.round(x.c*100)/100+'').replace('.',','))+(x.u?' '+x.u:'')+(x.u&&/\.$/.test(x.u)?'':'.'))+'</b> '+T(x.e)}
+ if(x.type==='choice'){$('exChoices').classList.toggle('col',Math.max(...x.a.map(t=>t.replace(/\\[a-z]+|[{}$]/g,'').length))>16);x.a.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML='<b class="lt">'+LET[i]+'</b><span class="ot">'+T(t)+'</span>';b.onclick=()=>pickChoice(i,b);$('exChoices').appendChild(b)});
+  if(done[ei]!==false){markChoices(x,-1);$('exFb').className='fb '+(done[ei]===true?'ok':'bad');$('exFb').innerHTML=(done[ei]!==true&&(x.err||0)>=2&&level!=='nmt'?'<div class="ln"><i>Після двох помилок показуємо розв’язання. Уважно прочитайте його й переходьте до наступного завдання.</i></div>':'')+'<b>'+(done[ei]===true?'Правильно!':'Правильна відповідь: '+LET[x.c]+'.')+'</b> '+T(x.e)}}}
+function pickChoice(i,b){const x=ex[ei],ok=i===x.c;
+ if(level==='nmt'){if(done[ei]!==false)return;done[ei]=ok?true:'x';if(!ok)x.err=1;save();markChoices(x,ok?-1:i);$('exFb').className='fb '+(ok?'ok':'bad');$('exFb').innerHTML='<b>'+(ok?'Правильно!':'Неправильно. Правильна відповідь: '+LET[x.c]+'.')+'</b> '+T(x.e);$('exNext').disabled=false;return}
+ if(ok){done[ei]=true;save();markChoices(x,-1)}else{x.err=(x.err||0)+1;save();b.classList.add('wrong');b.disabled=true;updSkip();if((x.err||0)>=2){revealNow();return}}
+ $('exFb').className='fb '+(ok?'ok':'bad');$('exFb').innerHTML='<b>'+(ok?'Правильно!':'Спробуйте ще раз.')+'</b> '+(ok?T(x.e):((x.err||0)>=2?'Можна переглянути розв’язання: натисніть «Показати розв’язання й перейти далі».':''));$('exNext').disabled=!ok}
+function updSkip(){const x=ex[ei];$('exSkip').hidden=!(x&&done[ei]!==true&&done[ei]!=='x'&&(x.err||0)>=2)}
+function revealNow(){const x=ex[ei];if(!x||done[ei]===true||done[ei]==='x')return;done[ei]='x';x.err=Math.max(x.err||0,2);save();renderEx()}
+$('exSkip').onclick=revealNow;
+function parseAns(raw){raw=raw.replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-');if(raw.indexOf('/')>0){const[a,b]=raw.split('/');return Number(a)/Number(b)}return Number(raw)}
+$('exCheck').onclick=()=>{const x=ex[ei];if(!x||x.type!=='number')return;const raw=$('exAns').value,v=parseAns(raw);
+ if(raw.trim()===''||!isFinite(v)){$('exFb').className='fb bad';$('exFb').textContent='Введіть число або дріб (наприклад, 9/2 чи 4,5).';return}
+ const ok=Math.abs(v-x.c)<.011;if(ok){done[ei]=true}else x.err=(x.err||0)+1;save();updSkip();if(!ok&&(x.err||0)>=2){revealNow();return}$('exFb').className='fb '+(ok?'ok':'bad');$('exFb').innerHTML='<b>'+(ok?'Правильно!':'Поки що ні.')+'</b> '+(ok?T(x.e):'Перевірте обчислення або скористайтеся підказкою.'+((x.err||0)>=2?' Можна також переглянути розв’язання: натисніть «Показати розв’язання й перейти далі».':''));$('exNext').disabled=!ok};
+$('exAns').addEventListener('keydown',e=>{if(e.key==='Enter')$('exCheck').click()});
+$('exHint').onclick=()=>{$('exHintBox').hidden=!$('exHintBox').hidden};
+$('exNext').onclick=()=>{if(done[ei]===false)return;ei++;save();renderEx()};
+$('exReview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const go=(id,n,plan)=>{pr={cur:id,plan,counted:false};ex=themeSet(id,n);ei=0;done=Array(ex.length).fill(false);save();renderEx();$('exBody').scrollIntoView({behavior:'smooth',block:'start'})};
+ if(b.dataset.plan==='all'){const L2=b.dataset.ids.split(',').map(x=>x.split(':')),plan=L2.map(([id,n])=>({id,n:+n,st:0,tries:0}));go(plan[0].id,plan[0].n,plan)}
+ else if(b.dataset.th){const id=b.dataset.th,n=+b.dataset.n||3;let plan=pr&&pr.plan;
+  if(!plan)plan=[...document.querySelectorAll('#exReview [data-th]')].reduce((a,x)=>{if(!a.some(q=>q.id===x.dataset.th))a.push({id:x.dataset.th,n:+x.dataset.n||3,st:0,tries:0});return a},[]);
+  if(!plan.some(q=>q.id===id))plan.push({id,n,st:0,tries:0});go(id,n,plan)}
+ else if(b.dataset.tab){setTab(+b.dataset.tab);window.scrollTo({top:0,behavior:'smooth'})}});
+$('exRestart').onclick=newSet;$('exAgain').onclick=newSet;
+$('levelPicker').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(!b||b.dataset.level===level)return;save();level=b.dataset.level;const z=sessions[level];if(okSet(z)){ex=z.ex;pr=z.pr||null;ei=cl(+z.ei||0,0,ex.length);done=fixDone(z.done);renderEx()}else newSet();levelUI();save()});
+$('clearP').onclick=()=>{if(confirm('Скинути збережений прогрес вправ?')){try{localStorage.removeItem(KEY)}catch(e){}sessions={};level='basic';levelUI();newSet();$('saved').textContent='Прогрес скинуто'}};
+
+
+/* ---------- результат для вчителя ---------- */
+const LVN={basic:'Базовий',medium:'Середній',challenge:'Трохи подумати',nmt:'Тест НМТ'},NKEY='integral_trenazher_name';
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+function resultObj(name){const th={};ex.forEach((x,i)=>{const h=themeOf(x.t),r=th[h.id]||(th[h.id]=[0,0]);r[1]++;if(clean(x,i))r[0]++});
+ return{v:1,nm:name,d:(()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate())+'T'+z(t.getHours())+':'+z(t.getMinutes())})(),lv:level,n:ex.length,sc:ex.filter(clean).length,th,pr:pr?pr.cur:null}}
+function resultText(name){const o=resultObj(name),dt=new Date().toLocaleDateString('uk-UA'),parts=THEMES.filter(h=>o.th[h.id]).map(h=>h.nm+' '+o.th[h.id][0]+'/'+o.th[h.id][1]);
+ return (name||'Без імені')+' · '+dt+' · '+(o.pr?'Закріплення · ':'')+LVN[level]+' · '+o.sc+' з '+o.n+' без помилок\nТеми: '+parts.join('; ')+'\nINT1:'+enc(o)}
+function renderShare(){const el=$('exShare');let nm='';try{nm=localStorage.getItem(NKEY)||''}catch(e){}
+ el.innerHTML='<label for="stName">Прізвище та клас:</label><input type="text" id="stName" maxlength="40" value="'+nm.replace(/"/g,'&quot;')+'" placeholder="напр. Коваленко 9-Б"><button class="nb pri" id="stCopy" type="button">Скопіювати результат для вчителя</button><textarea id="stOut" rows="4" readonly></textarea><div class="sm" id="stMsg">Надішліть це повідомлення вчителю (воно містить код результату).</div>';
+ const upd=()=>{const n=$('stName').value.trim();try{localStorage.setItem(NKEY,n)}catch(e){}$('stOut').value=resultText(n);$('stMsg').textContent=n?'Надішліть це повідомлення вчителю (воно містить код результату).':'Введіть прізвище та клас — інакше вчитель побачить результат «Без імені».'};upd();$('stName').oninput=upd;
+ $('stCopy').onclick=()=>{upd();const t=$('stOut').value,ok=()=>{$('stMsg').textContent='Скопійовано. Вставте повідомлення вчителю.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{$('stOut').select();document.execCommand('copy');ok()});else{$('stOut').select();try{document.execCommand('copy');ok()}catch(e){$('stMsg').textContent='Виділіть текст у полі та скопіюйте вручну.'}}}}
+let tRows=[],TST=[];const TKEY='integral_trenazher_klas_v1';
+try{TST=JSON.parse(localStorage.getItem(TKEY)||'[]')||[]}catch(e){TST=[]}
+const tSave=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TST))}catch(e){}};
+function parseCodes(txt){const out=[],re=/INT1:[A-Za-z0-9_-]+/g;let m,prev=0;
+ while((m=re.exec(txt))){const seg=txt.slice(prev,m.index);prev=m.index+m[0].length;let nm='';
+  const ln=seg.split(/\r?\n/).map(x=>x.trim()).find(x=>x.indexOf(' · ')>0);if(ln){const c=ln.split(' · ')[0].trim();if(c&&c!=='Без імені')nm=c}
+  out.push({c:m[0],nm})}return out}
+const pc=(a,b)=>b?Math.round(100*a/b):0,esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function teacherRows(){const rows=[];TST.forEach((e,idx)=>{try{const o=dec(e.c.slice(5));if(o&&o.v===1&&o.th){o.nm=e.nm||o.nm||'';o._i=idx;rows.push(o)}}catch(x){}});return rows}
+function teacherAdd(){const found=parseCodes($('tIn').value),msg=$('tMsg');let add=0,dup=0,upd=0;
+ found.forEach(f=>{const ex1=TST.find(e=>e.c===f.c);if(ex1){if(f.nm&&ex1.nm!==f.nm){ex1.nm=f.nm;upd++}else dup++}else{TST.push({c:f.c,nm:f.nm});add++}});
+ tSave();if(!found.length)msg.textContent='Кодів результатів не знайдено. Вставте повідомлення цілком (з рядком, що починається з INT1:).';
+ else{msg.textContent='Додано нових: '+add+(dup?'; уже були в таблиці: '+dup:'')+(upd?'; оновлено імен: '+upd:'')+'.';$('tIn').value=''}
+ renderTeacher()}
+const clsOf=nm=>{const m=String(nm||'').trim().match(/(\d{1,2})\s*[-–]?\s*([A-Za-zА-Яа-яІіЇїЄєҐґ])?\s*$/);return m?m[1]+(m[2]?'-'+m[2].toUpperCase():''):'Без класу'};
+function tTable(rows,showName){const hdr=(showName?'<th>Учень</th>':'')+'<th>Дата</th><th>Рівень</th><th>Результат</th><th>Теми, де були помилки</th><th></th>';
+ return'<div class="wrap"><table><tr>'+hdr+'</tr>'+rows.map(o=>{const weak=THEMES.filter(t=>o.th[t.id]&&o.th[t.id][0]<o.th[t.id][1]).map(t=>t.nm+' ('+o.th[t.id][0]+'/'+o.th[t.id][1]+')'),p=pc(o.sc,o.n);
+  return'<tr>'+(showName?'<td>'+esc(o.nm||'Без імені')+'</td>':'')+'<td>'+esc(o.d.replace('T',' '))+'</td><td>'+esc((o.pr?'Закріплення · ':'')+LVN[o.lv])+'</td><td><span class="bar2" style="width:'+p*0.6+'px"></span>'+o.sc+' з '+o.n+' ('+p+'%)</td><td>'+(weak.length?esc(weak.join('; ')):'<span class="gd">без помилок</span>')+'</td><td><button class="nb" type="button" data-del="'+o._i+'" title="Видалити запис" style="padding:3px 9px">✕</button></td></tr>'}).join('')+'</table></div>'}
+function tTopics(rows){const agg={};THEMES.forEach(h=>agg[h.id]=[0,0]);rows.forEach(o=>THEMES.forEach(h=>{if(o.th[h.id]){agg[h.id][0]+=o.th[h.id][0];agg[h.id][1]+=o.th[h.id][1]}}));
+ const ts=THEMES.filter(t=>agg[t.id][1]>0).sort((a,b)=>pc(agg[a.id][0],agg[a.id][1])-pc(agg[b.id][0],agg[b.id][1]));
+ let h='<div class="wrap"><table><tr><th>Тема</th><th>Без помилок з першої спроби</th><th>Вправ</th></tr>'+ts.map(t=>{const p=pc(agg[t.id][0],agg[t.id][1]);return'<tr><td>'+t.nm+'</td><td><span class="bar2" style="width:'+p*1.2+'px"></span><span class="'+(p<60?'rd':p>=85?'gd':'')+'">'+p+'%</span></td><td>'+agg[t.id][1]+'</td></tr>'}).join('')+'</table></div>';
+ const hard=ts.filter(t=>pc(agg[t.id][0],agg[t.id][1])<60);return h+(hard.length?'<p><b>Рекомендація:</b> повторити — '+hard.map(t=>'«'+t.nm+'»').join(', ')+'.</p>':'<p><b>Усі теми засвоєно на 60% і більше.</b></p>')}
+function renderTeacher(){tRows=teacherRows().sort((a,b)=>(a.nm||'').localeCompare(b.nm||'','uk')||a.d.localeCompare(b.d));const out=$('tOut');$('tCsv').disabled=!tRows.length;$('tClr').disabled=!TST.length;
+ const fl=$('tFLv').value,fc=$('tFCl').value,mode=$('tView').value;
+ const classes=[...new Set(tRows.map(o=>clsOf(o.nm)))].sort((a,b)=>a.localeCompare(b,'uk',{numeric:true}));
+ const cur=$('tFCl').value;$('tFCl').innerHTML='<option value="">Усі класи</option>'+classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');$('tFCl').value=classes.includes(cur)?cur:'';
+ const rows=tRows.filter(o=>(!fl||o.lv===fl)&&(!$('tFCl').value||clsOf(o.nm)===$('tFCl').value));
+ if(!tRows.length){out.innerHTML='<p style="color:var(--mut)">У таблиці поки немає результатів.</p>';return}
+ if(!rows.length){out.innerHTML='<p>За вибраними фільтрами результатів немає.</p>';return}
+ let h='';const H=t=>'<h3 style="margin:16px 0 4px">'+t+'</h3>';
+ if(mode==='flat')h=H('Результати ('+rows.length+')')+tTable(rows,true)+H('Теми — від найскладніших до найлегших')+tTopics(rows);
+ else{const key=mode==='level'?(o=>o.lv):mode==='class'?(o=>clsOf(o.nm)):(o=>o.nm||'Без імені'),groups={};rows.forEach(o=>{(groups[key(o)]=groups[key(o)]||[]).push(o)});
+  let ks=Object.keys(groups);if(mode==='level')ks.sort((a,b)=>Object.keys(LVN).indexOf(a)-Object.keys(LVN).indexOf(b));else ks.sort((a,b)=>a.localeCompare(b,'uk',{numeric:true}));
+  ks.forEach(k=>{const g=groups[k],t=mode==='level'?'Рівень: '+LVN[k]:mode==='class'?'Клас: '+k:'Учень: '+k;h+=H(t+' ('+g.length+')')+tTable(g,mode!=='student')+(mode==='student'&&g.length<2?'':tTopics(g))})}
+ out.innerHTML=h}
+function teacherCsv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',head=['Учень','Клас','Дата','Рівень','Без помилок','Усього','%'].concat(THEMES.map(t=>t.nm)),lines=[head.map(q).join(';')];
+ tRows.forEach(o=>lines.push([o.nm||'Без імені',clsOf(o.nm),o.d.replace('T',' '),(o.pr?'Закріплення · ':'')+LVN[o.lv],o.sc,o.n,pc(o.sc,o.n)].concat(THEMES.map(t=>o.th[t.id]?o.th[t.id][0]+'/'+o.th[t.id][1]:'')).map(q).join(';')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='rezultaty_klasu.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('tBuild').onclick=teacherAdd;$('tCsv').onclick=teacherCsv;
+let clrT=0;$('tClr').onclick=()=>{const b=$('tClr');if(!clrT){b.textContent='Так, видалити все (натисніть ще раз)';clrT=setTimeout(()=>{clrT=0;b.textContent='Очистити таблицю'},5000);return}
+ clearTimeout(clrT);clrT=0;b.textContent='Очистити таблицю';TST=[];tSave();try{localStorage.removeItem(TKEY)}catch(e){}$('tMsg').textContent='Таблицю очищено.';renderTeacher()};
+$('tOut').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;TST.splice(+b.dataset.del,1);tSave();renderTeacher()});
+['tView','tFLv','tFCl'].forEach(id=>$(id).onchange=renderTeacher);
+renderTeacher();
+
+/* ---------- старт ---------- */
+size();
+SC[2].st.a=PAIRS[0].roots[0];SC[2].st.b=PAIRS[0].roots[1];
+/* ===== Докладніше: накопичення площі, властивості, складніші приклади, типові помилки, самоперевірка ===== */
+const dq=(q,a,fig)=>`<details class="dq"><summary>${q}</summary><div class="dqa">${fig?fig.split(',').map(f=>`<canvas class="exfig" data-fig="${f}"></canvas>`).join(''):''}${a}</div></details>`;
+const MORE_SEC=[['acc','Ідея накопичення площі'],['prop','Властивості через накопичення'],['ex','Складніші приклади'],['err','Типові помилки'],['try','Спробуйте самі']];
+const accF=x=>x/2+1;
+const MORE={
+ acc:L`<p><b>Звідки береться формула $F(b)-F(a)$?</b> Нехай $f(x)\ge 0$. Позначимо через $A(x)$ площу фігури під графіком від початку відрізка до точки $x$. Коли $x$ рухається вправо, площа «накопичується». Пересувайте повзунок.</p>
+  <canvas id="accCv"></canvas>
+  <div class="row"><label class="rl" style="min-width:260px"><span>Точка $x$: <b id="accO"></b></span><input type="range" id="accR" min="0" max="8" step="1" value="4"></label></div>
+  <div class="hint" id="accT"></div>
+  <p><b>Крок 1.</b> Збільшимо $x$ на малу величину $h$. До фігури додасться вузька смужка (на малюнку червона) висотою приблизно $f(x)$ і шириною $h$. Тому $A(x+h)-A(x)\approx f(x)\cdot h$.</p>
+  <p><b>Крок 2.</b> Поділимо на $h$: швидкість зростання площі дорівнює висоті графіка, тобто $A'(x)=f(x)$. Отже, $A$ — це первісна для $f$.</p>
+  <p><b>Крок 3.</b> Усі первісні відрізняються на число: $A(x)=F(x)+C$. На початку відрізка площа ще нуль: $A(a)=0$, тому $C=-F(a)$.</p>
+  <p><b>Крок 4.</b> Тоді площа до точки $b$ дорівнює $A(b)=F(b)-F(a)$. Це формула Ньютона–Лейбніца: $\int_{a}^{b}f(x)\,dx=F(b)-F(a)$.</p>`,
+ prop:L`<p>Нехай $F$ — первісна функції $f$, тобто $\int_{a}^{b}f(x)\,dx=F(b)-F(a)$ — «скільки накопичилося від $a$ до $b$». Тоді кожна властивість — це просто дія з числами.</p>
+  <ul><li><b>Розбиття.</b> Скільки накопичилося до $c$, плюс скільки далі: $\left(F(c)-F(a)\right)+\left(F(b)-F(c)\right)=F(b)-F(a)$. Доданки $F(c)$ і $-F(c)$ взаємно знищуються.</li>
+  <li><b>Сума.</b> Якщо $F$ — первісна для $f$, а $G$ — для $g$, то $F+G$ — первісна для $f+g$. Тому інтеграл суми — це сума інтегралів. З різницею так само.</li>
+  <li><b>Сталий множник.</b> Якщо $F$ — первісна для $f$, то $kF$ — первісна для $kf$. Тому $k$ виноситься за знак інтеграла.</li>
+  <li><b>Зміна меж.</b> $F(a)-F(b)=-\left(F(b)-F(a)\right)$: якщо йти від $b$ до $a$, накопичення береться з протилежним знаком.</li>
+  <li><b>Однакові межі.</b> $F(a)-F(a)=0$: ширини немає — нічого не накопичилося.</li>
+  <li><b>Знак.</b> Якщо $f(x)\ge 0$, то $A$ не спадає: що далі вправо, то більше площі, тому інтеграл не від’ємний. Якщо $f(x)\le 0$, то накопичення йде «в мінус».</li>
+  <li><b>Порівняння.</b> Якщо $f(x)\ge g(x)$, то $f(x)-g(x)\ge 0$, тому $\int_{a}^{b}\left(f(x)-g(x)\right)dx\ge 0$. За властивістю суми й різниці це означає $\int_{a}^{b}f(x)\,dx\ge\int_{a}^{b}g(x)\,dx$.</li>
+  <li><b>Парна й непарна функції.</b> Для парної функції ліва й права половини накопичують однаково, тому $\int_{-a}^{a}=2\int_{0}^{a}$. Для непарної зліва накопичується стільки ж, але з мінусом, тому разом виходить $0$.</li></ul>`,
+ ex:L`<p>Натискайте на умови, щоб побачити розв’язання.</p>`+
+  dq(L`<b>1.</b> Обчисліть $\int_{-2}^{2}\left(x^3+3x^2-x+1\right)dx$.`,L`<p>Межі симетричні. Доданки $x^3$ і $-x$ непарні, їхній внесок $0$. Парні доданки: $3x^2+1$.</p><p>$\int_{-2}^{2}\left(3x^2+1\right)dx=2\int_{0}^{2}\left(3x^2+1\right)dx=2\left(x^3+x\right)\evalat{0}{2}=2\cdot(8+2)=20$.</p>`)+
+  dq(L`<b>2.</b> Відомо, що $\int_{0}^{5}f(x)\,dx=7$, $\int_{2}^{5}f(x)\,dx=3$, $\int_{0}^{2}g(x)\,dx=1$. Знайдіть $\int_{0}^{2}\left(3f(x)+2g(x)\right)dx$.`,L`<p>Розбиття: $\int_{0}^{2}f(x)\,dx=\int_{0}^{5}f(x)\,dx-\int_{2}^{5}f(x)\,dx=7-3=4$.</p><p>Сума й множник: $3\cdot 4+2\cdot 1=14$.</p>`)+
+  dq(L`<b>3.</b> Знайдіть площу фігури, обмеженої графіком $y=x^2-4x+3$ та віссю $Ox$ на відрізку $[0;\,3]$. Порівняйте її з інтегралом.`,L`<p>Нулі: $x^2-4x+3=0$, тому $x=1$ і $x=3$. На $[0;\,1]$ графік над віссю, на $[1;\,3]$ — під віссю.</p><p>$I_1=\int_{0}^{1}\left(x^2-4x+3\right)dx=\left(\frac{x^3}{3}-2x^2+3x\right)\evalat{0}{1}=\frac{1}{3}-2+3=\frac{4}{3}$.</p><p>$I_2=\int_{1}^{3}\left(x^2-4x+3\right)dx=\left(\frac{x^3}{3}-2x^2+3x\right)\evalat{1}{3}=(9-18+9)-\frac{4}{3}=0-\frac{4}{3}=-\frac{4}{3}$.</p><p>$S=I_1-I_2=\frac{4}{3}+\frac{4}{3}=\frac{8}{3}$, а $\int_{0}^{3}\left(x^2-4x+3\right)dx=I_1+I_2=0$. Площа $\frac{8}{3}$, інтеграл $0$.</p>`,'3')+
+  dq(L`<b>4.</b> Знайдіть площу фігури між параболою $y=x^2$ та параболою $y=2x-x^2$.`,L`<p>Точки перетину: $x^2=2x-x^2$, тому $2x^2-2x=0$, звідки $x=0$ і $x=1$. На $[0;\,1]$ вища парабола $y=2x-x^2$ (наприклад, при $x=\frac{1}{2}$: $\frac{3}{4}>\frac{1}{4}$).</p><p>$S=\int_{0}^{1}\left(2x-x^2-x^2\right)dx=\int_{0}^{1}\left(2x-2x^2\right)dx=\left(x^2-\frac{2x^3}{3}\right)\evalat{0}{1}=1-\frac{2}{3}=\frac{1}{3}$.</p>`,'4')+
+  dq(L`<b>5.</b> Знайдіть $\int_{0}^{\pi}\sin x\,dx$ та площу фігури, обмеженої графіком $y=\sin x$ і віссю $Ox$ на $[0;\,2\pi]$.`,L`<p>$\int_{0}^{\pi}\sin x\,dx=-\cos x\evalat{0}{\pi}=-\cos\pi+\cos 0=1+1=2$.</p><p>На $[\pi;\,2\pi]$ графік під віссю: $\int_{\pi}^{2\pi}\sin x\,dx=-\cos 2\pi+\cos\pi=-1-1=-2$. Тому $S=2+2=4$, а $\int_{0}^{2\pi}\sin x\,dx=0$.</p>`,'5')+
+  dq(L`<b>6.</b> Знайдіть $\int_{1}^{e}\frac{dx}{x}$ та $\int_{0}^{\ln 3}e^{x}\,dx$.`,L`<p>$\int_{1}^{e}\frac{dx}{x}=\ln x\evalat{1}{e}=\ln e-\ln 1=1-0=1$.</p><p>$\int_{0}^{\ln 3}e^{x}\,dx=e^{x}\evalat{0}{\ln 3}=e^{\ln 3}-e^{0}=3-1=2$.</p>`,'6a,6b'),
+ err:L`<p><b>Перевірте себе перед відповіддю.</b></p>
+  <ul><li><b>Графік під віссю $Ox$?</b> Площа дорівнює інтегралу <b>з мінусом</b>. Площа ніколи не буває від’ємною.</li>
+  <li><b>Графік перетинає вісь $Ox$ усередині відрізка?</b> Не беріть один інтеграл: знайдіть нулі, розбийте відрізок на частини й додайте площі частин.</li>
+  <li><b>Між двома графіками.</b> Знайшли <b>всі</b> точки перетину? Від верхнього графіка віднімаємо нижній, а не навпаки.</li>
+  <li><b>Підстановка меж.</b> Спочатку верхня межа, потім нижня: $F(b)-F(a)$. Якщо $F(a)$ від’ємне, то $-(-2)=+2$.</li>
+  <li><b>Інтеграл добутку.</b> $\int_{a}^{b}f(x)\,g(x)\,dx$ не дорівнює добутку інтегралів. Розкривайте дужки й інтегруйте кожен доданок.</li>
+  <li><b>Непарна функція на симетричних межах.</b> Інтеграл $0$, але площа фігури не $0$.</li>
+  <li><b>Обчислення.</b> Рахуйте звичайними дробами, скорочуйте, а десятковий запис залишайте наприкінці.</li></ul>`,
+ try:L`<p>Спробуйте відповісти усно, а потім натисніть на запитання.</p>`+
+  dq(L`Що станеться з $\int_{a}^{b}f(x)\,dx$, якщо поміняти межі місцями?`,L`Інтеграл змінить знак: $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$.`)+
+  dq(L`$f(x)\ge 0$ на $[2;\,7]$ і $\int_{2}^{7}f(x)\,dx=9$. Чому дорівнює площа? А якщо $f(x)\le 0$ і інтеграл $-9$?`,L`У першому випадку $S=9$. У другому $S=-(-9)=9$. Площа в обох випадках додатна.`)+
+  dq(L`Чому $\int_{-3}^{3}x^5\,dx=0$?`,L`Функція $x^5$ непарна, межі симетричні: права частина накопичує стільки ж, скільки ліва, але з протилежним знаком.`)+
+  dq(L`$\int_{0}^{4}f(x)\,dx=6$ і $\int_{0}^{1}f(x)\,dx=2$. Знайдіть $\int_{1}^{4}f(x)\,dx$.`,L`$6-2=4$ (розбиття відрізка).`)+
+  dq(L`Чи може інтеграл по відрізку бути меншим за площу фігури?`,L`Так. Частини під віссю входять в інтеграл зі знаком «мінус», а в площу — зі знаком «плюс». Наприклад, для $y=x^2-4$ на $[-3;\,3]$ площа $\frac{46}{3}$, а інтеграл $-6$.`)+
+  dq(L`$f(x)\ge g(x)$ на $[a;\,b]$. Що можна сказати про $\int_{a}^{b}f(x)\,dx$ і $\int_{a}^{b}g(x)\,dx$?`,L`$\int_{a}^{b}f(x)\,dx\ge\int_{a}^{b}g(x)\,dx$.`)+
+  dq(L`Знайдіть $\int_{0}^{2}3x\,dx$ двома способами.`,L`Через первісну: $\frac{3x^2}{2}\evalat{0}{2}=6$. Через властивість: $3\int_{0}^{2}x\,dx=3\cdot 2=6$.`)
+};
+const EXF=(()=>{const P=Math.PI,q=pp(3,-4,1),g1=pp(0,0,1),g2=pp(0,2,-1),iv={k:'inv'},ex={k:'exp'};return{
+ '3':{v:[-.6,3.7,-1.5,3.7],fn:[[q,'bl']],fl:[[q,null,0,1,'bl'],[null,q,1,3,'rd']],vl:[[0,q],[3,q]]},
+ '4':{v:[-.5,1.6,-.35,1.3],fn:[[g1,'bl'],[g2,'gr']],fl:[[g2,g1,0,1,'bl']]},
+ '5':{v:[-.5,6.9,-1.5,1.5],pi:1,fn:[[FSIN,'bl']],fl:[[FSIN,null,0,P,'bl'],[null,FSIN,P,2*P,'rd']]},
+ '6a':{v:[.4,3.2,-.25,1.3],fn:[[iv,'bl']],fl:[[iv,null,1,Math.E,'bl']],vl:[[1,iv],[Math.E,iv]]},
+ '6b':{v:[-.6,1.5,-.4,3.6],fn:[[ex,'bl']],fl:[[ex,null,0,Math.log(3),'bl']],vl:[[0,ex],[Math.log(3),ex]]}}})();
+const exFigs=()=>$('moreBody').querySelectorAll('canvas.exfig').forEach(c=>{const sp=EXF[c.dataset.fig];if(sp)drawFig(c,sp)});
+let moreKey='acc';
+function accDraw(){const k=+$('accR').value,x=k/2,f=accF,c=$('accCv');
+ const d=pp(1,.5);drawFig(c,{v:[-.5,4.9,-.7,3.7],fn:[[d,'bl']],fl:[[d,null,0,x,'bl'],...(x<4?[[d,null,x,x+.5,'rd']]:[])],vl:[[x,d]]});
+ const A=Qi(k*k+8*k,16),fx=Qi(k+4,4);$('accO').textContent=(k/2).toString().replace('.',',');
+ $('accT').innerHTML=T(L`$A(x)=\frac{x^2}{4}+x$ — площа під графіком $f(x)=\frac{x}{2}+1$ від $0$ до $x$. Зараз $x=${texQ(Qi(k,2))}$: $f(x)=${texQ(fx)}$, $A(x)=${texQ(A)}$.${x<4?L` Червона смужка шириною $h=\frac{1}{2}$ додає приблизно $f(x)\cdot h=${texQ(fx.mul(Qi(1,2)))}$ площі.`:''}`)}
+function showMore(key){moreKey=key;$('moreTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('pri',b.dataset.more===key));$('moreBody').innerHTML=T(MORE[key]);
+ if(key==='acc'){$('accR').addEventListener('input',accDraw);accDraw()}
+ if(key==='ex')exFigs()}
+(function(){const w=$('moreWrap');w.innerHTML=`<div id="moreBox" hidden><div class="row" id="moreTabs" style="margin-top:12px">${MORE_SEC.map(([k,t])=>`<button type="button" class="nb" data-more="${k}">${t}</button>`).join('')}</div><div id="moreBody" class="mbody"></div></div>`;
+ const tb=document.createElement('button');tb.type='button';tb.className='tab more';tb.id='topMore';tb.textContent='Докладніше';$('tabs').appendChild(tb);
+ tb.onclick=()=>{const b=$('moreBox'),o=b.hidden;b.hidden=!o;tb.classList.toggle('active',o);if(o){showMore(moreKey);$('moreWrap').scrollIntoView({behavior:'smooth',block:'start'})}};
+ $('moreTabs').onclick=e=>{const b=e.target.closest('button[data-more]');if(b)showMore(b.dataset.more)};
+ const xb=document.createElement('button');xb.type='button';xb.className='tab more';xb.id='topEx';xb.textContent='Вправи';$('tabs').appendChild(xb);
+ xb.onclick=()=>{const p=$('practice');p.scrollIntoView({behavior:'smooth',block:'start'});p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),1400)}})();
+
+setTab(ORDER[0]);
+const restored=load();levelUI();if(restored){renderEx();$('saved').textContent='Відновлено попередній прогрес'}else newSet();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
